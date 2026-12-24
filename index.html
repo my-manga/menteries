@@ -74,7 +74,7 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:900}
 </head>
 <body>
 <main id="app" aria-live="polite"><div class="hero"><h1>Menteries</h1><p>Chargement…</p></div></main>
-<script src="lib/peerjs-1.5.5.min.js"></script><script src="lib/qrcode-generator-1.4.4.js"></script>
+<script src="lib/mqtt-5.17.0.min.js"></script><script src="lib/qrcode-generator-1.4.4.js"></script>
 <script>
 const BANK=[
 {q:"Les wombats font des crottes en forme de ____.",a:"cubes",x:["cube","carrés","carré"],d:"cœurs",dd:["triangles", "étoiles", "spirales"]},
@@ -172,63 +172,69 @@ const BANK=[
 {q:"Le Stade olympique de Montréal est surnommé le Big ____.",a:"O",x:["owe"],d:"Donut",dd:["Toaster", "Bol", "Champignon"]}
 ];
 const P2P=(()=>{
-  if(self.claude?.use||typeof Peer==='undefined')return null;
-  const OPT={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'}]}};
+  if(self.claude?.use||typeof mqtt==='undefined')return null;
+  const BROKERS=self.MENTERIES_BROKERS||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+  const rid=()=>Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6);
   const merge=(o,patch)=>{for(const k in patch){if(patch[k]===null)delete o[k];else o[k]=patch[k]}};
   const mk=(id,pres,isMe)=>Object.freeze({peer:id,by:null,isMe,sameTab:isMe,kind:'viewer',guest:false,presence:Object.freeze({...pres}),updatedAt:Date.now()});
+  const parse=b=>{try{const s=typeof b==='string'?b:new TextDecoder().decode(b);return s?JSON.parse(s):null}catch(e){return null}};
   function join(name,role){
     return new Promise((res,rej)=>{
-      const ls=[],me={};let peers=[],myId=null,dead=false,ok=false;
+      const base='menteries-qc-v1/'+name,UP=base+'/up',DOWN=base+'/down';
+      const myId=rid(),ls=[],me={};let peers=[mk(myId,{},true)],dead=false,ok=false,seq=0;
       const fire=()=>{const snap=Object.freeze(peers.slice());for(const f of ls)setTimeout(()=>{if(!dead)f({peers:snap,joined:[],left:[],updated:[]})},0)};
+      const host=role==='host';
+      const will=host?{topic:DOWN,payload:'',retain:true,qos:0}:{topic:UP,payload:JSON.stringify({t:'bye',id:myId}),qos:0,retain:false};
+      const clients=BROKERS.map((u,i)=>{try{return mqtt.connect(u,{clientId:'mnt'+myId+i,clean:true,connectTimeout:8000,reconnectPeriod:2500,keepalive:30,will,timerVariant:self.MENTERIES_TIMERS||'auto'})}catch(e){return null}}).filter(Boolean);
+      const pub=(topic,obj,retain)=>{const s=obj===''?'':JSON.stringify(obj);for(const c of clients)if(c.connected)try{c.publish(topic,s,{qos:0,retain:!!retain})}catch(e){}};
       const api={name,peers:()=>peers,emit:async()=>{},on:()=>()=>{},onConnection:()=>()=>{},
-        onPeers:f=>{ls.push(f);setTimeout(()=>{if(!dead)f({peers,joined:peers,left:[],updated:[]})},0);return()=>{}}};
-      const timer=setTimeout(()=>{if(!ok){dead=true;try{peer.destroy()}catch(e){}rej({code:'upstream_error',message:'timeout'})}},15000);
-      let peer;
-      if(role==='host'){
-        const conns=new Map(),pres=new Map();
-        peer=new Peer(name,OPT);
+        onPeers:f=>{ls.push(f);setTimeout(()=>{if(!dead)f({peers,joined:peers,left:[],updated:[]})},0);return()=>{}},
+        connected:()=>clients.some(c=>c.connected)};
+      let timers=[];
+      const fail=(code,msg)=>{if(ok)return;ok=true;dead=true;timers.forEach(clearInterval);for(const c of clients)try{c.end(true)}catch(e){}rej({code,message:msg})};
+      const begin=()=>{if(ok||dead)return;ok=true;clearTimeout(to);res(api)};
+      const to=setTimeout(()=>fail('upstream_error','aucun serveur de relais joignable'),12000);
+      if(host){
+        const pres=new Map();let dirty=false,foreign=null;
         const rebuild=()=>{
-          peers=[mk(myId,me,true),...[...pres].map(([id,p])=>mk(id,p,false))];
-          const l=peers.map(p=>({id:p.peer,p:p.presence}));
-          for(const c of conns.values())if(c.open)try{c.send({t:'peers',l})}catch(e){}
-          fire();
+          const now=Date.now();for(const [id,v] of pres)if(now-v.at>20000)pres.delete(id);
+          peers=[mk(myId,me,true),...[...pres].map(([id,v])=>mk(id,v.p,false))];fire();
+          if(!dirty){dirty=true;setTimeout(()=>{dirty=false;if(dead)return;pub(DOWN,{t:'peers',h:myId,s:++seq,ts:Date.now(),l:peers.map(p=>({id:p.peer,p:p.presence}))},true)},60)}
         };
-        peer.on('open',id=>{myId=id;ok=true;clearTimeout(timer);rebuild();res(api)});
-        peer.on('error',e=>{if(!ok){ok=true;clearTimeout(timer);dead=true;try{peer.destroy()}catch(x){}rej({code:e.type==='unavailable-id'?'taken':'upstream_error',message:String(e.type||e)})}});
-        peer.on('disconnected',()=>{if(!dead)setTimeout(()=>{try{if(!dead&&peer.disconnected)peer.reconnect()}catch(e){}},1000)});
-        peer.on('connection',c=>{
-          conns.set(c.peer,c);
-          c.on('open',rebuild);
-          c.on('data',m=>{if(m&&m.t==='pres'&&m.p&&typeof m.p==='object'&&JSON.stringify(m.p).length<=4096){pres.set(c.peer,m.p);rebuild()}});
-          const gone=()=>{if(conns.get(c.peer)===c){conns.delete(c.peer);pres.delete(c.peer);rebuild()}};
-          c.on('close',gone);c.on('error',gone);
-        });
+        for(const c of clients){
+          c.on('connect',()=>{c.subscribe([UP,DOWN],{qos:0},()=>{})});
+          c.on('message',(t,b)=>{const m=parse(b);if(!m)return;
+            if(t===DOWN){if(m.h&&m.h!==myId&&Date.now()-(m.ts||0)<15000)foreign=m.h;return}
+            if(t!==UP||typeof m.id!=='string'||m.id===myId)return;
+            if(m.t==='bye'){if(pres.delete(m.id))rebuild();return}
+            if(m.t==='pres'&&m.p&&typeof m.p==='object'&&JSON.stringify(m.p).length<=4096){
+              const cur=pres.get(m.id);if(cur&&cur.s>=m.s){cur.at=Date.now();return}
+              pres.set(m.id,{p:m.p,s:m.s||0,at:Date.now()});rebuild()}
+          });
+        }
+        // attendre la connexion, puis vérifier qu'aucun autre hôte n'utilise ce code
+        const wait=setInterval(()=>{if(clients.some(c=>c.connected)){clearInterval(wait);setTimeout(()=>{if(foreign)return fail('taken','code déjà pris');begin();rebuild()},1500)}},200);
+        timers.push(wait,setInterval(()=>{if(!dead&&ok)rebuild()},4000));
         api.presence=async p=>{merge(me,p);rebuild()};
-        api.connected=()=>!peer.disconnected;
+        api.leave=async()=>{pub(DOWN,'',true);dead=true;timers.forEach(clearInterval);setTimeout(()=>{for(const c of clients)try{c.end()}catch(e){}},300)};
       } else {
-        peer=new Peer(OPT);let conn=null,tries=0;
+        let lastS=-1,lastHost=0,lastH=null;
         const self_=()=>mk(myId,me,true);
-        const send=()=>{if(conn&&conn.open)try{conn.send({t:'pres',p:{...me}})}catch(e){}};
-        const retry=()=>{if(dead)return;peers=[self_()];fire();if(tries++<40)setTimeout(connect,1500)};
-        const connect=()=>{
-          if(dead)return;
-          const c=peer.connect(name,{reliable:true,serialization:'json'});conn=c;
-          c.on('open',()=>{tries=0;send()});
-          c.on('data',m=>{if(conn!==c||!m||m.t!=='peers'||!Array.isArray(m.l))return;
+        const send=()=>pub(UP,{t:'pres',id:myId,s:++seq,p:{...me}});
+        for(const c of clients){
+          c.on('connect',()=>{c.subscribe(DOWN,{qos:0},()=>{});send()});
+          c.on('message',(t,b)=>{if(t!==DOWN)return;const m=parse(b);
+            if(!m||m.t!=='peers'||!Array.isArray(m.l)||Date.now()-(m.ts||0)>30000)return;
+            if(m.h!==lastH){lastH=m.h;lastS=-1}
+            if(m.s<=lastS)return;lastS=m.s;lastHost=Date.now();
             peers=m.l.filter(x=>x&&typeof x.id==='string').map(x=>mk(x.id,x.p&&typeof x.p==='object'?x.p:{},x.id===myId));
             if(!peers.some(p=>p.isMe))peers.push(self_());fire()});
-          c.on('close',()=>{if(conn===c)retry()});
-        };
-        peer.on('open',id=>{myId=id;ok=true;clearTimeout(timer);peers=[self_()];connect();res(api)});
-        peer.on('error',e=>{
-          if(e.type==='peer-unavailable'){retry();return}
-          if(!ok){ok=true;clearTimeout(timer);dead=true;try{peer.destroy()}catch(x){}rej({code:'upstream_error',message:String(e.type||e)})}
-        });
-        peer.on('disconnected',()=>{if(!dead)setTimeout(()=>{try{if(!dead&&peer.disconnected)peer.reconnect()}catch(e){}},1000)});
+        }
+        const wait=setInterval(()=>{if(clients.some(c=>c.connected)){clearInterval(wait);begin()}},200);
+        timers.push(wait,setInterval(()=>{if(dead)return;send();if(lastHost&&Date.now()-lastHost>16000){lastHost=0;peers=[self_()];fire()}},4000));
         api.presence=async p=>{merge(me,p);peers=peers.map(x=>x.isMe?self_():x);send()};
-        api.connected=()=>!!(conn&&conn.open);
+        api.leave=async()=>{pub(UP,{t:'bye',id:myId});dead=true;timers.forEach(clearInterval);setTimeout(()=>{for(const c of clients)try{c.end()}catch(e){}},300)};
       }
-      api.leave=async()=>{dead=true;try{peer.destroy()}catch(e){}};
     });
   }
   return {join};
@@ -299,7 +305,7 @@ function render(){
   app.className=(H&&S.v==='host')?'tv':'';
   const f=VIEWS[S.v]||VIEWS.home;app.innerHTML=f();
   const qr=app.querySelector('#qr');
-  if(qr&&H&&typeof qrcode!=='undefined'){try{const g=qrcode(0,'M');g.addData(location.origin+location.pathname+'?c='+encodeURIComponent(H.c));g.make();qr.innerHTML=g.createSvgTag({cellSize:4,margin:0});const sv=qr.querySelector('svg');if(sv){sv.style.width='150px';sv.style.height='150px'}}catch(e){qr.remove()}}else if(qr)qr.remove();
+  if(qr&&H&&typeof qrcode!=='undefined'){try{const g=qrcode(0,'M');g.addData(location.origin+location.pathname.replace(/[^/]*$/,'')+'?c='+encodeURIComponent(H.c));g.make();qr.innerHTML=g.createSvgTag({cellSize:4,margin:0});const sv=qr.querySelector('svg');if(sv){sv.style.width='150px';sv.style.height='150px'}}catch(e){qr.remove()}}else if(qr)qr.remove();
   app.querySelector('[autofocus]')?.focus();
 }
 function go(v,extra){Object.assign(S,extra||{});S.v=v;render();window.scrollTo?.(0,0)}
@@ -508,7 +514,7 @@ function hostView(){
   const code=`<span class="tag">Code : ${esc(H.c)}</span>`,chips=H.pl.map(p=>`<span class="chip ${p.gone?'off':''} ${(H.ph==='write'&&H.ans[p.p])||(H.ph==='vote'&&H.votes[p.p]!==undefined)?'ok':''}">${esc(p.n)}${H.redo[p.p]?' ✋':''}</span>`).join('');
   const Q=BANK[H.qs[H.qn-1]];
   if(H.ph==='lobby')return `${topBar(code)}<div class="grid2"><div class="hero">${MOOSE}<h1>Menteries</h1></div>
-<div class="card"><h2>Rejoignez la partie</h2>${SITE?`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div id="qr" style="background:#fff;padding:10px;border-radius:12px;line-height:0"></div><p style="flex:1 1 200px">Scannez le code avec votre cell, ou allez sur <b>${esc(location.host+location.pathname)}</b>, touchez <b>Rejoindre</b> et entrez :</p></div>`:'<p>Sur votre cell, ouvrez cette même page, touchez <b>Rejoindre avec un code</b> et entrez :</p>'}<div class="big" style="color:var(--bad)">${esc(H.c)}</div>
+<div class="card"><h2>Rejoignez la partie</h2>${SITE?`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div id="qr" style="background:#fff;padding:10px;border-radius:12px;line-height:0"></div><p style="flex:1 1 200px">Scannez le code avec votre cell, ou allez sur <b>${esc(location.host+location.pathname.replace(/index\.html$/,''))}</b>, touchez <b>Rejoindre</b> et entrez :</p></div>`:'<p>Sur votre cell, ouvrez cette même page, touchez <b>Rejoindre avec un code</b> et entrez :</p>'}<div class="big" style="color:var(--bad)">${esc(H.c)}</div>
 <p class="mute">${active().length} joueur${active().length>1?'s':''} sur 8 · minimum 3</p><div class="pl" style="color:var(--ink)">${active().map(p=>`<span class="chip" style="background:var(--yel);color:var(--yel-ink)">${esc(p.n)}</span>`).join('')||'<span class="mute">En attente de joueurs…</span>'}</div>
 <p><b>Longueur</b></p><div class="row">${[4,7,10].map(k=>`<button class="${H.tot===k?'':'alt'}" data-a="htot" data-i="${k}">${k} questions</button>`).join('')}</div>
 <p style="margin-top:14px"><button data-a="hstart" ${active().length<3?'disabled':''}>Partir la partie</button></p>
@@ -538,10 +544,11 @@ async function startPlayer(code,name){
     const me=ch.peers.find(p=>p.sameTab);if(me)P.me=me.peer;
     const h=ch.peers.find(p=>p.presence?.r==='h'&&p.presence.s&&String(p.presence.s.c).toLowerCase()===String(code).toLowerCase());
     const prev=P.hs;P.hs=h?h.presence.s:null;if(h)P.found=true;
+    if(S.v==='wait'&&!P.found)return;
     if(S.v==='player'||S.v==='wait'){ if(!sameView(prev,P.hs))go('player'); }
   });
   PR.presence({r:'p',n:name}).catch(()=>{});
-  setTimeout(()=>{if(P&&!P.found&&S.v!=='player'){go('player')}},7000);
+  setTimeout(()=>{if(P&&!P.found&&S.v==='wait'){go('player')}},10000);
 }
 function sameView(a,b){ // évite de redessiner le champ texte pendant qu'on écrit
   if(!a||!b)return false;
