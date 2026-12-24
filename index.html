@@ -173,7 +173,7 @@ const BANK=[
 ];
 const P2P=(()=>{
   if(self.claude?.use||typeof mqtt==='undefined')return null;
-  const BROKERS=self.MENTERIES_BROKERS||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+  const BROKERS=self.MENTERIES_BROKERS||['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
   const rid=()=>Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6);
   const merge=(o,patch)=>{for(const k in patch){if(patch[k]===null)delete o[k];else o[k]=patch[k]}};
   const mk=(id,pres,isMe)=>Object.freeze({peer:id,by:null,isMe,sameTab:isMe,kind:'viewer',guest:false,presence:Object.freeze({...pres}),updatedAt:Date.now()});
