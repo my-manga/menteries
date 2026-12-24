@@ -178,7 +178,8 @@ const P2P=(()=>{
   const merge=(o,patch)=>{for(const k in patch){if(patch[k]===null)delete o[k];else o[k]=patch[k]}};
   const mk=(id,pres,isMe)=>Object.freeze({peer:id,by:null,isMe,sameTab:isMe,kind:'viewer',guest:false,presence:Object.freeze({...pres}),updatedAt:Date.now()});
   const parse=b=>{try{const s=typeof b==='string'?b:new TextDecoder().decode(b);return s?JSON.parse(s):null}catch(e){return null}};
-  function join(name,role){
+  function join(name,role,opt){
+    opt=opt||{};
     return new Promise((res,rej)=>{
       const base='menteries-qc-v1/'+name,UP=base+'/up',DOWN=base+'/down';
       const myId=rid(),ls=[],me={};let peers=[mk(myId,{},true)],dead=false,ok=false,seq=0;
@@ -195,15 +196,15 @@ const P2P=(()=>{
       const begin=()=>{if(ok||dead)return;ok=true;clearTimeout(to);res(api)};
       const to=setTimeout(()=>fail('upstream_error','aucun serveur de relais joignable'),12000);
       if(host){
-        const pres=new Map();let dirty=false,foreign=null;
+        const pres=new Map();let dirty=false,foreign=null,lastRx=0;
         const rebuild=()=>{
-          const now=Date.now();for(const [id,v] of pres)if(now-v.at>20000)pres.delete(id);
+          const now=Date.now();if(now-lastRx<6000)for(const [id,v] of pres)if(now-v.at>45000)pres.delete(id);
           peers=[mk(myId,me,true),...[...pres].map(([id,v])=>mk(id,v.p,false))];fire();
           if(!dirty){dirty=true;setTimeout(()=>{dirty=false;if(dead)return;pub(DOWN,{t:'peers',h:myId,s:++seq,ts:Date.now(),l:peers.map(p=>({id:p.peer,p:p.presence}))},true)},60)}
         };
         for(const c of clients){
           c.on('connect',()=>{c.subscribe([UP,DOWN],{qos:0},()=>{})});
-          c.on('message',(t,b)=>{const m=parse(b);if(!m)return;
+          c.on('message',(t,b)=>{const m=parse(b);if(!m)return;lastRx=Date.now();
             if(t===DOWN){if(m.h&&m.h!==myId&&Date.now()-(m.ts||0)<15000)foreign=m.h;return}
             if(t!==UP||typeof m.id!=='string'||m.id===myId)return;
             if(m.t==='bye'){if(pres.delete(m.id))rebuild();return}
@@ -213,7 +214,7 @@ const P2P=(()=>{
           });
         }
         // attendre la connexion, puis vérifier qu'aucun autre hôte n'utilise ce code
-        const wait=setInterval(()=>{if(clients.some(c=>c.connected)){clearInterval(wait);setTimeout(()=>{if(foreign)return fail('taken','code déjà pris');begin();rebuild()},1500)}},200);
+        const wait=setInterval(()=>{if(clients.some(c=>c.connected)){clearInterval(wait);setTimeout(()=>{if(foreign&&!opt.force)return fail('taken','code déjà pris');begin();rebuild()},1500)}},200);
         timers.push(wait,setInterval(()=>{if(!dead&&ok)rebuild()},4000));
         api.presence=async p=>{merge(me,p);rebuild()};
         api.leave=async()=>{pub(DOWN,'',true);dead=true;timers.forEach(clearInterval);setTimeout(()=>{for(const c of clients)try{c.end()}catch(e){}},300)};
@@ -248,7 +249,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--
 const mult=(qn,tot)=>qn===tot?3:(qn<=Math.ceil((tot-1)/2)?1:2);
 const multTxt=m=>m===3?'Finale · points ×3':m===2?'Points ×2':'Points ×1';
 const promptHTML=q=>esc(q).replace('____','<span class="blank">____</span>');
-const MAXLEN=40,MINOPT=5;
+const MAXLEN=40,MINOPT=5,ME='hote-joueur';
 const WRITE_S=80,VOTE_S=45,REVEAL_MS=4200,SCORE_S=14;
 const LSK='menteries-vues';
 function pickQs(n){
@@ -301,9 +302,24 @@ let tick=null,roomNS=null;
 const hot=self.claude?.hot;
 hot?.snapshot?.(()=>({S,H:H&&{...H},P:P&&{code:P.code,name:P.name}}));
 
-function render(){
+let lastCellS=null;
+function render(force){
+  if(S.v==='host'&&H&&H.self){
+    const s=buildState();
+    if(!P||P.code!==H.c)P={code:H.c,my:{},vote:{},found:true};
+    P.me=ME;P.name=H.self.name;P.hs=s;
+    if(!force&&lastCellS&&sameView(lastCellS,s)){lastCellS=s;updTimer();return}
+    lastCellS=s;app.className='';app.innerHTML=hostCellView();afterRender();return;
+  }
+  lastCellS=null;
   app.className=(H&&S.v==='host')?'tv':'';
   const f=VIEWS[S.v]||VIEWS.home;app.innerHTML=f();
+  afterRender();
+}
+function updTimer(){
+  if(!H)return;const b=app.querySelector('#tbar');if(b)b.style.width=(100*H.t/(H.tmax||1))+'%';const t=app.querySelector('#tsec');if(t)t.textContent=H.t;
+}
+function afterRender(){
   const qr=app.querySelector('#qr');
   if(qr&&H&&typeof qrcode!=='undefined'){try{const g=qrcode(0,'M');g.addData(location.origin+location.pathname.replace(/[^/]*$/,'')+'?c='+encodeURIComponent(H.c));g.make();qr.innerHTML=g.createSvgTag({cellSize:4,margin:0});const sv=qr.querySelector('svg');if(sv){sv.style.width='150px';sv.style.height='150px'}}catch(e){qr.remove()}}else if(qr)qr.remove();
   app.querySelector('[autofocus]')?.focus();
@@ -318,15 +334,22 @@ home:()=>`<div class="hero">${MOOSE}<h1>Menteries</h1>
 <div class="card"><div class="row" style="flex-direction:column">
 <button data-a="setup">Jouer sur un seul téléphone</button>
 <button class="alt" data-a="host">Créer une partie (écran télé)</button>
+<button class="alt" data-a="hostcellform">Créer une partie, tout le monde sur son cell</button>
 <button class="alt" data-a="joinform">Rejoindre avec un code</button></div>
 <details><summary>Comment on joue</summary>
 <ol><li>Une question bizarre mais vraie apparaît, avec un trou.</li><li>Chaque joueur écrit en cachette une fausse réponse crédible.</li><li>On mélange les menteries avec la vraie réponse. Tout le monde vote pour celle qu'il pense vraie.</li><li><b>1000 pts</b> si tu trouves la vraie. <b>500 pts</b> par joueur qui tombe dans ta menterie. La 2e moitié vaut double, la finale triple.</li></ol>
 <p class="small mute">Sur un seul téléphone, vous vous le passez. En mode écran télé, chaque joueur rejoint sur son cell avec le code${SITE?', sans compte.':' : il faut que chaque joueur ait un compte Claude et soit invité sur cette page.'}</p></details>
-${S.err?`<p class="err">${esc(S.err)}</p>`:''}</div>`,
+${S.err?`<p class="err">${esc(S.err)}</p>`:''}</div>
+${resumeHTML()}`,
 
-setup:()=>{const n=S.names||['','',''];return `${topBar('<button class="ghost" style="width:auto" data-a="home">Menu</button>')}
-<div class="card"><h2>Qui joue?</h2><p class="mute">3 à 8 joueurs.</p>
-<form id="fnames">${n.map((v,i)=>`<div class="row" style="margin:8px 0;flex-wrap:nowrap"><input id="pn${i}" maxlength="14" placeholder="Joueur ${i+1}" value="${esc(v)}" ${i===0&&!v?'autofocus':''}>${n.length>3?`<button type="button" class="ghost" style="flex:0 0 52px;width:52px;padding:0" data-a="rm" data-i="${i}" aria-label="Retirer">✕</button>`:''}</div>`).join('')}
+hostcellform:()=>`${topBar('<button class="ghost" style="width:auto" data-a="home">Menu</button>')}
+<div class="card"><h2>Partie sur les cells</h2><p class="mute">Pas de télé : chaque joueur, toi compris, joue sur son cell. Ton cell tient la partie, alors garde-le allumé avec la page ouverte.</p>
+<form id="fhc"><p><label for="hcn" class="small mute">Ton nom</label><input id="hcn" maxlength="14" autocomplete="off" value="${esc(S.jn||'')}" autofocus></p>
+${S.err?`<p class="err">${esc(S.err)}</p>`:''}<button type="submit">Ouvrir la partie</button></form></div>`,
+
+setup:()=>{const n=S.names||['',''];return `${topBar('<button class="ghost" style="width:auto" data-a="home">Menu</button>')}
+<div class="card"><h2>Qui joue?</h2><p class="mute">2 à 8 joueurs.</p>
+<form id="fnames">${n.map((v,i)=>`<div class="row" style="margin:8px 0;flex-wrap:nowrap"><input id="pn${i}" maxlength="14" placeholder="Joueur ${i+1}" value="${esc(v)}" ${i===0&&!v?'autofocus':''}>${n.length>2?`<button type="button" class="ghost" style="flex:0 0 52px;width:52px;padding:0" data-a="rm" data-i="${i}" aria-label="Retirer">✕</button>`:''}</div>`).join('')}
 ${n.length<8?`<button type="button" class="ghost" data-a="addp">+ Ajouter un joueur</button>`:''}
 <p style="margin-top:16px"><b>Longueur</b></p>
 <div class="row">${[[4,'Courte · 4'],[7,'Normale · 7'],[10,'Longue · 10']].map(([k,l])=>`<button type="button" class="${(S.len||7)===k?'':'alt'}" data-a="len" data-i="${k}">${l}</button>`).join('')}</div>
@@ -417,22 +440,29 @@ const newCode=()=>WORDS[Math.random()*WORDS.length|0].slice(0,6)+(10+Math.random
 const roomName=c=>(SITE?'menteries-qc-':'menteries-')+String(c).toLowerCase().replace(/[^a-z0-9]/g,'');
 
 // ---------- hôte ----------
-async function startHost(restore){
+async function startHost(restore,selfName){
   go('wait',{msg:'Ouverture de la salle…'});
   const room=await getRoom();
   if(!room){go('home',{err:SITE?'Impossible de charger le module de connexion. Vérifie ta connexion Internet.':'Le mode écran télé marche pas dans cette vue. Joue sur un seul téléphone, ou ouvre la page dans claude.ai.'});return}
   H=restore||{c:newCode(),ph:'lobby',pl:[],qs:[],qn:0,tot:7,ans:{},redo:{},opts:[],votes:{},rv:[],st:0,t:0,seen:{}};
+  if(selfName&&!restore){H.self={name:selfName};H.selfPres={};H.pl.push({p:ME,n:selfName,s:0,d:0})}
+  if(H.self&&!H.selfPres)H.selfPres={};
   for(let k=0;;k++){
-    try{HR=await room.join(roomName(H.c),'host');break}
+    try{HR=await room.join(roomName(H.c),'host',{force:!!restore});break}
     catch(e){if(e?.code==='taken'&&k<4&&!restore){H.c=newCode();continue}
       H=null;go('home',{err:'Impossible d’ouvrir une salle de jeu ('+(e?.message||e?.code||'erreur')+'). Vérifie ta connexion pis réessaie.'});return}
   }
-  HR.onPeers(ch=>hostPeers(ch.peers));
-  S.v='host';pushHost();render();
+  HR.onPeers(ch=>{lastPeers=ch.peers;hostPeers(ch.peers)});
+  S.v='host';pushHost();render(true);wake();
   clearInterval(tick);tick=setInterval(hostTick,1000);
 }
-function hostPeers(peers){
-  if(!H)return;let changed=false;
+let lastPeers=[];
+function selfSend(patch){
+  if(!H||!H.self)return;Object.assign(H.selfPres,patch);hostPeers(lastPeers,true);
+}
+function hostPeers(peers,mine){
+  if(!H)return;let changed=!!mine;
+  if(H.self)peers=[...peers,{peer:ME,isMe:false,presence:{r:'p',n:H.self.name,...H.selfPres}}];
   const live=new Set();
   for(const p of peers){
     const pr=p.presence||{};if(p.isMe||pr.r!=='p'||typeof pr.n!=='string')continue;
@@ -458,9 +488,10 @@ function hostPeers(peers){
   }
   for(const pl of H.pl)if(!pl.gone&&!live.has(pl.p)){pl.gone=true;changed=true}
   if(changed){
-    if(H.ph==='write'&&active().every(p=>H.ans[p.p]))return hostToVote();
-    if(H.ph==='vote'&&active().every(p=>H.votes[p.p]!==undefined))return hostToReveal();
-    pushHost();render();
+    const act=active();
+    if(H.ph==='write'&&act.length&&act.every(p=>H.ans[p.p]))return hostToVote();
+    if(H.ph==='vote'&&act.length&&act.every(p=>H.votes[p.p]!==undefined))return hostToReveal();
+    pushHost();render(!!mine);
   }
 }
 const active=()=>H.pl.filter(p=>!p.gone);
@@ -476,7 +507,7 @@ function hostTick(){
   }
 }
 function hostStart(){
-  if(active().length<3)return;
+  if(active().length<2)return;
   H.pl=active();H.pl.forEach(p=>{p.s=0;p.d=0});
   H.qs=pickQs(H.tot);H.qn=0;hostNextQ();
 }
@@ -496,15 +527,23 @@ function hostToReveal(){
   H.rv=sc.order.map(i=>revealItem(H.opts[i],sc.fooled[i],nm,m));H.st=0;H.rt=0;H.ph='reveal';pushHost();render();
 }
 function hostToScores(){H.pl.forEach(p=>p.s+=p.d);H.ph='scores';H.t=H.tmax=SCORE_S;pushHost();render()}
+function buildState(){
+  const Q=BANK[H.qs[H.qn-1]],s={c:H.c,ph:H.ph,qn:H.qn,tot:H.tot,m:mult(H.qn||1,H.tot),t:H.t,
+    pl:H.pl.map(p=>({p:p.p,n:p.n,s:p.s,d:p.d,g:p.gone?1:0,ok:H.ph==='write'?(H.ans[p.p]?1:0):H.ph==='vote'?(H.votes[p.p]!==undefined?1:0):0,x:H.redo[p.p]?1:0}))};
+  if(Q&&H.ph!=='lobby'&&H.ph!=='end')s.q=Q.q;
+  if(H.ph==='vote')s.o=H.opts.map(o=>o.t);
+  if(H.ph==='reveal'){s.rc=H.rv[H.st];s.st=H.st;s.sn=H.rv.length}
+  return s;
+}
 let pushQ=false;
+const HKEY='menteries-hote',PKEY='menteries-joueur';
+function saveLS(k,v){try{v?localStorage.setItem(k,JSON.stringify({...v,ts:Date.now()})):localStorage.removeItem(k)}catch(e){}}
+function loadLS(k,maxAge){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&Date.now()-v.ts<maxAge?v:null}catch(e){return null}}
 function pushHost(){
   if(!HR||pushQ)return;pushQ=true;
   queueMicrotask(()=>{pushQ=false;if(!H||!HR)return;
-    const Q=BANK[H.qs[H.qn-1]],s={c:H.c,ph:H.ph,qn:H.qn,tot:H.tot,m:mult(H.qn||1,H.tot),t:H.t,
-      pl:H.pl.map(p=>({p:p.p,n:p.n,s:p.s,d:p.d,g:p.gone?1:0,ok:H.ph==='write'?(H.ans[p.p]?1:0):H.ph==='vote'?(H.votes[p.p]!==undefined?1:0):0,x:H.redo[p.p]?1:0}))};
-    if(Q&&H.ph!=='lobby'&&H.ph!=='end')s.q=Q.q;
-    if(H.ph==='vote')s.o=H.opts.map(o=>o.t);
-    if(H.ph==='reveal'){s.rc=H.rv[H.st];s.st=H.st;s.sn=H.rv.length}
+    const s=buildState();
+    if(SITE)saveLS(HKEY,H.ph==='end'?null:{H});
     let body={r:'h',s};
     if(new TextEncoder().encode(JSON.stringify(body)).length>3900&&s.rc){s.rc={...s.rc,f:s.rc.f.slice(0,4),by:s.rc.by.slice(0,4)}}
     HR.presence(body).catch(()=>{});
@@ -515,9 +554,9 @@ function hostView(){
   const Q=BANK[H.qs[H.qn-1]];
   if(H.ph==='lobby')return `${topBar(code)}<div class="grid2"><div class="hero">${MOOSE}<h1>Menteries</h1></div>
 <div class="card"><h2>Rejoignez la partie</h2>${SITE?`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div id="qr" style="background:#fff;padding:10px;border-radius:12px;line-height:0"></div><p style="flex:1 1 200px">Scannez le code avec votre cell, ou allez sur <b>${esc(location.host+location.pathname.replace(/index\.html$/,''))}</b>, touchez <b>Rejoindre</b> et entrez :</p></div>`:'<p>Sur votre cell, ouvrez cette même page, touchez <b>Rejoindre avec un code</b> et entrez :</p>'}<div class="big" style="color:var(--bad)">${esc(H.c)}</div>
-<p class="mute">${active().length} joueur${active().length>1?'s':''} sur 8 · minimum 3</p><div class="pl" style="color:var(--ink)">${active().map(p=>`<span class="chip" style="background:var(--yel);color:var(--yel-ink)">${esc(p.n)}</span>`).join('')||'<span class="mute">En attente de joueurs…</span>'}</div>
+<p class="mute">${active().length} joueur${active().length>1?'s':''} sur 8 · minimum 2</p><div class="pl" style="color:var(--ink)">${active().map(p=>`<span class="chip" style="background:var(--yel);color:var(--yel-ink)">${esc(p.n)}</span>`).join('')||'<span class="mute">En attente de joueurs…</span>'}</div>
 <p><b>Longueur</b></p><div class="row">${[4,7,10].map(k=>`<button class="${H.tot===k?'':'alt'}" data-a="htot" data-i="${k}">${k} questions</button>`).join('')}</div>
-<p style="margin-top:14px"><button data-a="hstart" ${active().length<3?'disabled':''}>Partir la partie</button></p>
+<p style="margin-top:14px"><button data-a="hstart" ${active().length<2?'disabled':''}>Partir la partie</button></p>
 ${SITE?'<p class="small mute">Gardez cet écran ouvert et allumé pendant toute la partie.</p>':'<p class="small mute">Chaque joueur doit être connecté à Claude et invité sur cette page (bouton Partager).</p>'}</div></div>`;
   if(H.ph==='write'||H.ph==='vote')return `${topBar(code)}<p class="tag w">Question ${H.qn}/${H.tot} · ${multTxt(mult(H.qn,H.tot))}</p>
 <div class="card pop"><div class="prompt">${promptHTML(Q.q)}</div></div>
@@ -533,6 +572,34 @@ ${H.ph==='vote'?`<div class="opts">${H.opts.map(o=>`<div class="btn opt" style="
   return '';
 }
 
+function hostCellView(){
+  const code=`<span class="tag">Code : ${esc(H.c)}</span>`;
+  if(H.ph==='lobby'){
+    const n=active().length;
+    return `${topBar(code)}<div class="card"><h2>Fais embarquer ta gang</h2>${SITE?`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div id="qr" style="background:#fff;padding:10px;border-radius:12px;line-height:0"></div><p style="flex:1 1 180px">Les autres scannent ce code, ou vont sur <b>${esc(location.host+location.pathname.replace(/index\.html$/,''))}</b>, touchent <b>Rejoindre</b> et entrent :</p></div>`:'<p>Les autres ouvrent cette page, touchent <b>Rejoindre avec un code</b> et entrent :</p>'}
+<div class="big" style="color:var(--bad)">${esc(H.c)}</div>
+<p class="mute">${n} joueur${n>1?'s':''} sur 8, toi compris · minimum 2</p><div class="pl" style="color:var(--ink)">${active().map(p=>`<span class="chip" style="background:var(--yel);color:var(--yel-ink)">${esc(p.n)}</span>`).join('')}</div>
+<p><b>Longueur</b></p><div class="row">${[4,7,10].map(k=>`<button class="${H.tot===k?'':'alt'}" data-a="htot" data-i="${k}">${k} questions</button>`).join('')}</div>
+<p style="margin-top:14px"><button data-a="hstart" ${n<2?'disabled':''}>Partir la partie</button></p>
+<p class="small mute">Garde ton cell allumé avec cette page ouverte : c'est lui qui tient la partie. Si tu changes d'app un instant, la partie t'attend.</p></div>`;
+  }
+  let extra='';
+  if(H.ph==='write'||H.ph==='vote')extra=`<div class="bar"><i id="tbar" style="width:${100*H.t/(H.tmax||1)}%"></i></div><p class="small" style="opacity:.85"><span id="tsec">${H.t}</span> s · Hôte : <button class="ghost" style="width:auto;min-height:40px;padding:6px 14px;font-size:15px" data-a="hskip">Passer à la suite</button></p>`;
+  if(H.ph==='scores')extra=`<button data-a="hnext">${H.qn>=H.tot?'Résultats finaux':'Question suivante'}</button>`;
+  if(H.ph==='end')extra=`<div class="row"><button data-a="hagain">Rejouer avec la même gang</button><button class="alt" data-a="hquit">Fermer la partie</button></div>`;
+  return playerView()+extra;
+}
+let wl=null;
+async function wake(){try{if(navigator.wakeLock&&document.visibilityState==='visible'&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener?.('release',()=>{wl=null})}}catch(e){wl=null}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(H||P))wake()});
+function resumeHTML(){
+  if(!SITE)return '';
+  const h=loadLS(HKEY,20*60000),p=loadLS(PKEY,20*60000);
+  if(h&&h.H&&h.H.c)return `<div class="card"><p>Ta partie <b>${esc(h.H.c)}</b> était encore ouverte.</p><button data-a="hresume">Reprendre la partie</button></div>`;
+  if(p&&p.code)return `<div class="card"><p>Tu étais dans la partie <b>${esc(p.code)}</b>.</p><button data-a="presume">Revenir dans la partie</button></div>`;
+  return '';
+}
+
 // ---------- joueur ----------
 async function startPlayer(code,name){
   go('wait',{msg:'Connexion à la partie '+code+'…'});
@@ -540,6 +607,7 @@ async function startPlayer(code,name){
   if(!room){go('joinform',{err:SITE?'Impossible de charger le module de connexion. Vérifie ta connexion Internet.':'Le mode multi marche pas dans cette vue. Il faut ouvrir la page dans claude.ai, connecté et invité.'});return}
   try{PR=await room.join(roomName(code),'player')}catch(e){go('joinform',{err:'Impossible de rejoindre ('+(e?.message||e?.code||'erreur')+'). Vérifie ta connexion pis réessaie.'});return}
   P={code,name,hs:null,me:null,my:{},vote:{},found:false};
+  if(SITE)saveLS(PKEY,{code,name});wake();
   PR.onPeers(ch=>{
     const me=ch.peers.find(p=>p.sameTab);if(me)P.me=me.peer;
     const h=ch.peers.find(p=>p.presence?.r==='h'&&p.presence.s&&String(p.presence.s.c).toLowerCase()===String(code).toLowerCase());
@@ -563,6 +631,7 @@ function sameView(a,b){ // évite de redessiner le champ texte pendant qu'on éc
 }
 function playerView(){
   const s=P?.hs;
+  if(!s&&P?.found)return `${topBar()}<div class="card"><h2>On attend l'hôte</h2><p>L'appareil qui tient la partie <b>${esc(P.code)}</b> s'est déconnecté. Dès qu'il revient, la partie continue.</p><div class="row"><button class="alt" data-a="pleave">Quitter</button></div></div>`;
   if(!s)return `${topBar()}<div class="card"><h2>Aucune partie trouvée</h2><p>Personne a ouvert de salle avec le code <b>${esc(P?.code)}</b>, ou l'écran télé est fermé.</p><div class="row"><button data-a="pretry">Réessayer</button><button class="alt" data-a="pleave">Changer de code</button></div></div>`;
   const me=(s.pl||[]).find(p=>p.p===P.me),bar=topBar(`<span class="tag">${esc(P.name)}${me?' · '+me.s.toLocaleString('fr-CA'):''}</span>`);
   const prompt=s.q?`<div class="card"><div class="prompt">${promptHTML(s.q)}</div></div>`:'';
@@ -590,8 +659,8 @@ app.addEventListener('click',e=>{
   const a=b.dataset.a,i=+b.dataset.i;S.err='';
   const G=S.g;
   switch(a){
-  case 'home':if(HR){HR.leave().catch(()=>{});HR=null;H=null;clearInterval(tick)}if(PR){PR.leave().catch(()=>{});PR=null;P=null}go('home');break;
-  case 'setup':go('setup',{names:S.names&&S.names.length>=3?S.names:['','','']});break;
+  case 'home':if(HR){HR.leave().catch(()=>{});HR=null;H=null;clearInterval(tick);saveLS(HKEY,null)}if(PR){PR.leave().catch(()=>{});PR=null;saveLS(PKEY,null)}P=null;go('home');break;
+  case 'setup':go('setup',{names:S.names&&S.names.length>=2?S.names:['','']});break;
   case 'addp':readNames();S.names.push('');render();document.getElementById('pn'+(S.names.length-1))?.focus();break;
   case 'rm':readNames();S.names.splice(i,1);render();break;
   case 'len':readNames();S.len=i;render();break;
@@ -602,24 +671,27 @@ app.addEventListener('click',e=>{
   case 'lnextq':if(G.qi>=G.qs.length-1)go('lend');else{G.qi++;G.pl.forEach(p=>p.d=0);go('lround')}break;
   case 'lagain':startLocal(G.pl.map(p=>p.n),G.qs.length);break;
   case 'host':startHost();break;
+  case 'hostcellform':go('hostcellform');break;
+  case 'hresume':{const h=loadLS(HKEY,20*60000);if(h&&h.H)startHost(h.H);break}
+  case 'presume':{const p=loadLS(PKEY,20*60000);if(p&&p.code)startPlayer(p.code,p.name);break}
   case 'joinform':go('joinform');break;
-  case 'htot':H.tot=i;render();break;
+  case 'htot':H.tot=i;pushHost();render(true);break;
   case 'hstart':hostStart();break;
   case 'hskip':if(H.ph==='write')hostToVote();else if(H.ph==='vote')hostToReveal();break;
-  case 'hnext':hostNextQ();break;
-  case 'hagain':H.ph='lobby';H.qn=0;H.pl=active();H.pl.forEach(p=>{p.s=0;p.d=0});pushHost();render();break;
-  case 'hquit':if(HR)HR.leave().catch(()=>{});HR=null;H=null;clearInterval(tick);go('home');break;
-  case 'pv':{const s=P.hs;P.vote[s.qn]=i;PR.presence({v:[s.qn,i]}).catch(()=>{});render();break}
-  case 'pedit':P.editing=P.hs.qn;render();break;
+  case 'hnext':if(H&&H.ph==='scores')hostNextQ();break;
+  case 'hagain':H.ph='lobby';H.qn=0;H.pl=active();H.pl.forEach(p=>{p.s=0;p.d=0});pushHost();render(true);break;
+  case 'hquit':if(HR)HR.leave().catch(()=>{});HR=null;H=null;P=null;clearInterval(tick);saveLS(HKEY,null);go('home');break;
+  case 'pv':{const s=P.hs;P.vote[s.qn]=i;sendMine({v:[s.qn,i]});render(true);break}
+  case 'pedit':P.editing=P.hs.qn;render(true);break;
   case 'pretry':if(P){const c=P.code,n=P.name;if(PR)PR.leave().catch(()=>{});PR=null;startPlayer(c,n)}break;
-  case 'pleave':if(PR)PR.leave().catch(()=>{});PR=null;P=null;go('joinform');break;
+  case 'pleave':if(PR)PR.leave().catch(()=>{});PR=null;P=null;saveLS(PKEY,null);go('joinform');break;
   }
 });
 app.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target;S.err='';
   if(f.id==='fnames'){
     const n=readNames().map(x=>x.trim().slice(0,14)).filter(Boolean);
-    if(n.length<3){S.err='Ça prend au moins 3 joueurs.';render();return}
+    if(n.length<2){S.err='Ça prend au moins 2 joueurs.';render();return}
     if(new Set(n.map(norm)).size!==n.length){S.err='Deux joueurs ont le même nom.';render();return}
     startLocal(n,S.len||7);
   } else if(f.id==='fw'){
@@ -629,6 +701,10 @@ app.addEventListener('submit',e=>{
     G.ans[G.turn]=t;G.turn++;
     if(G.turn<G.pl.length)go('lpass');
     else{G.opts=buildOptions(Q,Object.entries(G.ans).map(([k,t])=>({k,t})));G.ph='v';G.turn=0;G.votes={};go('lpass')}
+  } else if(f.id==='fhc'){
+    const n=document.getElementById('hcn').value.trim().slice(0,14);S.jn=n;
+    if(!n){S.err='Entre ton nom.';render();return}
+    startHost(null,n);
   } else if(f.id==='fj'){
     const c=document.getElementById('jc').value.trim().toUpperCase(),n=document.getElementById('jn').value.trim().slice(0,14);
     S.jc=c;S.jn=n;
@@ -636,11 +712,17 @@ app.addEventListener('submit',e=>{
     startPlayer(c,n);
   } else if(f.id==='fpw'){
     const s=P.hs,t=(document.getElementById('plie').value||'').trim().slice(0,MAXLEN);if(!norm(t))return;
-    P.my[s.qn]=t;P.editing=0;PR.presence({a:[s.qn,t]}).catch(()=>{});
+    P.my[s.qn]=t;P.editing=0;
+    if(H&&H.self){sendMine({a:[s.qn,t]});render(true);return}
+    sendMine({a:[s.qn,t]});
     app.innerHTML=`${topBar()}<div class="card"><p>Envoi…</p></div>`;
     setTimeout(()=>{if(S.v==='player')render()},1500);
   }
 });
+
+function sendMine(patch){if(H&&H.self)selfSend(patch);else if(PR)PR.presence(patch).catch(()=>{})}
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+addEventListener('pagehide',()=>{if(PR&&!H)try{PR.leave()}catch(e){}});
 
 // ---------- démarrage ----------
 function start(d){
