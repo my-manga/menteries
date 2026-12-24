@@ -22,7 +22,7 @@ const Orthographe=(()=>{
     const l=txt.split(/\r?\n/);MOTS=new Set();RANG=new Map();SANS=new Map();
     l.forEach((w,i)=>{w=w.trim();if(!w||MOTS.has(w))return;MOTS.add(w);RANG.set(w,i);const k=desac(w);if(!SANS.has(k))SANS.set(k,w)});
     pret=true;
-    setTimeout(()=>{try{deux('')}catch(e){}},1500); // prépare l'index des deux fautes en arrière-plan
+    const bout=()=>{try{indexer(2500)}catch(e){return}if(!DEL.fini)setTimeout(bout,30)};setTimeout(bout,1500); // prépare l'index des deux fautes en arrière-plan
   }
   function charger(src){
     if(pret)return Promise.resolve(true);if(attente)return attente;
@@ -68,8 +68,15 @@ const Orthographe=(()=>{
   function dist(a,b){const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?0:j}
     for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}
     return d[a.length][b.length]}
+  let LISTE=null,POS=0;
+  function indexer(n){ // construit l'index par petits bouts pour pas geler l'écran
+    if(!DEL){DEL=new Map();LISTE=[...MOTS].slice(0,40000);POS=0}
+    const fin=Math.min(LISTE.length,POS+n);
+    for(;POS<fin;POS++){const w=LISTE[POS];if(w.length<6||JAMAIS.has(w))continue;const kw=desac(w);for(const d of dels(kw)){let a=DEL.get(d);if(!a)DEL.set(d,a=[]);if(a.length<12)a.push(w)}}
+    if(POS>=LISTE.length){DEL.fini=true;LISTE=null}
+  }
   function deux(k){
-    if(!DEL){DEL=new Map();let n=0;for(const w of MOTS){if(n++>=40000)break;if(w.length<6||JAMAIS.has(w))continue;const kw=desac(w);for(const d of dels(kw)){let a=DEL.get(d);if(!a)DEL.set(d,a=[]);if(a.length<12)a.push(w)}}}
+    if(!DEL||!DEL.fini)indexer(1e9);
     let best=null,bd=3,br=1e9;
     for(const d of dels(k)){const a=DEL.get(d);if(!a)continue;for(const w of a){const x=dist(k,desac(w));const r=rang(w);if(x<bd||(x===bd&&r<br)){best=w;bd=x;br=r}}}
     return bd<=2?best:null;
