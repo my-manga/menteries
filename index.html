@@ -83,7 +83,7 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:900}
 </head>
 <body>
 <main id="app" aria-live="polite"><div class="hero"><h1>Menteries</h1><p>Chargement…</p></div></main>
-<script src="lib/mqtt-5.17.0.min.js"></script><script src="lib/qrcode-generator-1.4.4.js"></script>
+<script src="lib/mqtt-5.17.0.min.js"></script><script src="lib/qrcode-generator-1.4.4.js"></script><script src="orthographe.js"></script>
 <script>
 const BANK=[
 {"q":"Les wombats font des crottes en forme de ____.","a":"cubes","x":["cube","carrés","carré"],"d":"cœurs","dd":["triangles","étoiles","spirales"],"c":"b"},
@@ -538,6 +538,7 @@ const norm=s=>String(s??'').toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae'
 const fold=s=>norm(s).split(' ').map(w=>w.length>3?w.replace(/[sx]$/,''):w).join(' ');
 // 1 = la réponse cherchée, 3 = la même réponse dite autrement, 2 = vrai aussi mais pas la réponse cherchée
 const truthKind=(t,Q)=>{const n=fold(t);if(!n)return 0;if(fold(Q.a)===n)return 1;if((Q.x||[]).some(v=>fold(v)===n))return 3;if((Q.y||[]).some(v=>fold(v)===n))return 2;return 0};
+const fix=t=>{try{return typeof Orthographe!=='undefined'?Orthographe.corriger(t):t}catch(e){return t}};
 const truthMsg=k=>k===2?MSG_ALSO:k===3?MSG_SYN:MSG_TRUE;
 const isTruth=(t,Q)=>truthKind(t,Q)>0;
 const MSG_TRUE='Ayoye, c’est la vraie réponse! Garde-la pour toi pis invente autre chose.';
@@ -624,7 +625,7 @@ function render(force){
   if(S.v==='host'&&H&&H.self){
     const s=buildState();
     if(!P||P.code!==H.c)P={code:H.c,my:{},vote:{},found:true};
-    P.me=ME;P.name=H.self.name;P.hs=s;
+    P.me=ME;P.name=H.self.name;P.hs=s;newGame(P);
     if(!force&&lastCellS&&sameView(lastCellS,s)){lastCellS=s;updTimer();return}
     lastCellS=s;app.className='';app.innerHTML=hostCellView();afterRender();return;
   }
@@ -794,13 +795,13 @@ function hostPeers(peers,mine){
       else continue}
     if(pl.gone){pl.gone=false;changed=true}
     const Q=BANK[H.qs[H.qn-1]];
-    if(H.ph==='write'&&Array.isArray(pr.a)&&pr.a[0]===H.qn&&typeof pr.a[1]==='string'){
+    if(H.ph==='write'&&Array.isArray(pr.a)&&pr.a[0]===H.qn&&pr.a[2]===H.gid&&typeof pr.a[1]==='string'){
       const t=pr.a[1].trim().slice(0,MAXLEN);
       if(t&&H.seen[pl.p]!==t){H.seen[pl.p]=t;
         const k=truthKind(t,Q);if(k){H.redo[pl.p]=k;delete H.ans[pl.p]}else{delete H.redo[pl.p];H.ans[pl.p]=t}
         changed=true}
     }
-    if(H.ph==='vote'&&Array.isArray(pr.v)&&pr.v[0]===H.qn&&Number.isInteger(pr.v[1])){
+    if(H.ph==='vote'&&Array.isArray(pr.v)&&pr.v[0]===H.qn&&pr.v[2]===H.gid&&Number.isInteger(pr.v[1])){
       const oi=pr.v[1];const o=H.opts[oi];
       if(o&&!o.by.includes(pl.p)&&H.votes[pl.p]!==oi){H.votes[pl.p]=oi;changed=true}
     }
@@ -827,6 +828,7 @@ function hostTick(){
 }
 function hostStart(){
   if(active().length<2)return;
+  H.gid=((H.gid||0)%9000)+1+(Math.random()*999|0);if(H.self)H.selfPres={};
   H.pl=active();H.pl.forEach(p=>{p.s=0;p.d=0});
   H.qs=pickQs(H.tot,H.cat||'a');H.qn=0;hostNextQ();
 }
@@ -847,7 +849,7 @@ function hostToReveal(){
 }
 function hostToScores(){H.pl.forEach(p=>p.s+=p.d);H.ph='scores';H.t=H.tmax=SCORE_S;pushHost();render()}
 function buildState(){
-  const Q=BANK[H.qs[H.qn-1]],s={c:H.c,ph:H.ph,qn:H.qn,tot:H.tot,k:H.cat||'a',m:mult(H.qn||1,H.tot),t:H.t,
+  const Q=BANK[H.qs[H.qn-1]],s={c:H.c,ph:H.ph,qn:H.qn,tot:H.tot,k:H.cat||'a',gm:H.gid||0,m:mult(H.qn||1,H.tot),t:H.t,
     pl:H.pl.map(p=>({p:p.p,n:p.n,s:p.s,d:p.d,g:p.gone?1:0,ok:H.ph==='write'?(H.ans[p.p]?1:0):H.ph==='vote'?(H.votes[p.p]!==undefined?1:0):0,x:H.redo[p.p]||0}))};
   if(Q&&H.ph!=='lobby'&&H.ph!=='end')s.q=Q.q;
   if(H.ph==='vote')s.o=H.opts.map(o=>o.t);
@@ -932,12 +934,17 @@ async function startPlayer(code,name){
   PR.onPeers(ch=>{
     const me=ch.peers.find(p=>p.sameTab);if(me)P.me=me.peer;
     const h=ch.peers.find(p=>p.presence?.r==='h'&&p.presence.s&&String(p.presence.s.c).toLowerCase()===String(code).toLowerCase());
-    const prev=P.hs;P.hs=h?h.presence.s:null;if(h)P.found=true;
+    const prev=P.hs;P.hs=h?h.presence.s:null;if(h)P.found=true;newGame(P);
     if(S.v==='wait'&&!P.found)return;
     if(S.v==='player'||S.v==='wait'){ if(!sameView(prev,P.hs))go('player'); }
   });
   PR.presence({r:'p',n:name}).catch(()=>{});
   setTimeout(()=>{if(P&&!P.found&&S.v==='wait'){go('player')}},10000);
+}
+function newGame(p){ // vide les réponses d'une partie précédente
+  const g=p&&p.hs?p.hs.gm||0:null;if(g===null||p.gm===g)return;
+  p.gm=g;p.my={};p.vote={};p.fx={};p.editing=0;
+  if(PR&&!(H&&H.self))PR.presence({r:'p',n:p.name}).catch(()=>{});
 }
 function sameView(a,b){ // évite de redessiner le champ texte pendant qu'on écrit
   if(!a||!b)return false;
@@ -961,7 +968,7 @@ function playerView(){
   switch(s.ph){
   case 'lobby':return `${bar}<div class="hero">${MOOSE}<h2>T'es dedans!</h2><p>On attend que l'hôte parte la partie.</p><p>Catégorie : <b>${esc((CATS[s.k]||CATS.a).n)}</b></p></div><div class="pl">${(s.pl||[]).filter(p=>!p.g).map(p=>`<span class="chip ${p.p===P.me?'ok':''}">${esc(p.n)}</span>`).join('')}</div>`;
   case 'write':
-    if(me.ok&&P.editing!==s.qn)return `${bar}${prompt}<div class="card"><p><b>Menterie envoyée :</b> ${esc(P.my[s.qn]||'')}</p><p class="mute">${done}/${tot} joueurs ont écrit.</p><button class="alt" data-a="pedit">Changer ma menterie</button></div>`;
+    if(me.ok&&P.editing!==s.qn)return `${bar}${prompt}<div class="card"><p><b>Menterie envoyée :</b> ${esc(P.my[s.qn]||'')}</p>${P.fx&&P.fx[s.qn]?'<p class="small mute">J’ai corrigé l’orthographe.</p>':''}<p class="mute">${done}/${tot} joueurs ont écrit.</p><button class="alt" data-a="pedit">Changer ma menterie</button></div>`;
     return `${bar}<p class="tag w">Question ${s.qn}/${s.tot} · ${multTxt(s.m)}</p>${s.k==='k'?catTag('k'):''}${prompt}<div class="card"><form id="fpw"><label for="plie" class="small mute">Ta menterie</label><input id="plie" maxlength="${MAXLEN}" autocomplete="off" placeholder="Écris quelque chose de crédible" value="${esc(me.x?'':(P.my[s.qn]||''))}">
 ${me.x?`<p class="err">${truthMsg(me.x)}</p>`:''}<p><button type="submit">Envoyer</button></p></form></div>`;
   case 'vote':{const mine=fold(P.my[s.qn]||'\u0000')||'\u0000';
@@ -1004,7 +1011,7 @@ app.addEventListener('click',e=>{
   case 'hnext':if(H&&H.ph==='scores')hostNextQ();break;
   case 'hagain':H.ph='lobby';H.qn=0;H.pl=active();H.pl.forEach(p=>{p.s=0;p.d=0});pushHost();render(true);break;
   case 'hquit':if(HR)HR.leave().catch(()=>{});HR=null;H=null;P=null;clearInterval(tick);saveLS(HKEY,null);go('home');break;
-  case 'pv':{const s=P.hs;P.vote[s.qn]=i;sendMine({v:[s.qn,i]});render(true);break}
+  case 'pv':{const s=P.hs;P.vote[s.qn]=i;sendMine({v:[s.qn,i,s.gm]});render(true);break}
   case 'pedit':P.editing=P.hs.qn;render(true);break;
   case 'pretry':if(P){const c=P.code,n=P.name;if(PR)PR.leave().catch(()=>{});PR=null;startPlayer(c,n)}break;
   case 'pleave':if(PR)PR.leave().catch(()=>{});PR=null;P=null;saveLS(PKEY,null);go('joinform');break;
@@ -1018,7 +1025,7 @@ app.addEventListener('submit',e=>{
     if(new Set(n.map(norm)).size!==n.length){S.err='Deux joueurs ont le même nom.';render();return}
     startLocal(n,S.len||7,S.cat||'a');
   } else if(f.id==='fw'){
-    const G=S.g,Q=BANK[G.qs[G.qi]],t=(document.getElementById('lie').value||'').trim();
+    const G=S.g,Q=BANK[G.qs[G.qi]],t=fix((document.getElementById('lie').value||'').trim()).slice(0,MAXLEN);
     if(!norm(t)){S.err='Écris quelque chose!';render();return}
     const k=truthKind(t,Q);if(k){S.err=truthMsg(k);render();return}
     G.ans[G.turn]=t;G.turn++;
@@ -1034,10 +1041,10 @@ app.addEventListener('submit',e=>{
     if(!c||!n){S.err='Entre le code pis ton nom.';render();return}
     startPlayer(c,n);
   } else if(f.id==='fpw'){
-    const s=P.hs,t=(document.getElementById('plie').value||'').trim().slice(0,MAXLEN);if(!norm(t))return;
-    P.my[s.qn]=t;P.editing=0;
-    if(H&&H.self){sendMine({a:[s.qn,t]});render(true);return}
-    sendMine({a:[s.qn,t]});
+    const s=P.hs,raw=(document.getElementById('plie').value||'').trim(),t=fix(raw).slice(0,MAXLEN);if(!norm(t))return;
+    P.my[s.qn]=t;P.fx=P.fx||{};P.fx[s.qn]=t!==raw.slice(0,MAXLEN);P.editing=0;
+    if(H&&H.self){sendMine({a:[s.qn,t,s.gm]});render(true);return}
+    sendMine({a:[s.qn,t,s.gm]});
     app.innerHTML=`${topBar()}<div class="card"><p>Envoi…</p></div>`;
     setTimeout(()=>{if(S.v==='player')render()},1500);
   }
@@ -1050,6 +1057,7 @@ addEventListener('pagehide',()=>{if(PR&&!H)try{PR.leave()}catch(e){}});
 // ---------- démarrage ----------
 function start(d){
   d=d||{};
+  try{if(typeof Orthographe!=='undefined')Orthographe.charger(self.MENTERIES_MOTS||'lib/fr-mots-v1.txt').then(()=>{self.MENTERIES_MOTS=null})}catch(e){}
   if(d.S&&d.S.v&&!['host','player','wait','joinform'].includes(d.S.v))S=d.S;
   if(d.H&&d.H.c){startHost(d.H);return}
   if(d.P&&d.P.code){startPlayer(d.P.code,d.P.name);return}
