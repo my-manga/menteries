@@ -1,3 +1,4 @@
 <!DOCTYPE html><html lang="fr-CA"><head><meta charset="utf-8"><title>Test 4 écrans</title>
 <style>body{margin:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:100vh}iframe{width:100%;height:100%;border:1px solid #000}</style></head>
-<body><iframe title="Hote" src="index.html"></iframe><iframe title="Joueur 1" src="index.html"></iframe><iframe title="Joueur 2" src="index.html"></iframe><iframe title="Joueur 3" src="index.html"></iframe></body></html>
+<body><iframe title="Hote"></iframe><iframe title="Joueur 1"></iframe><iframe title="Joueur 2"></iframe><iframe title="Joueur 3"></iframe>
+<script>const r=Date.now();document.querySelectorAll('iframe').forEach(f=>f.src='index.html?r='+r)</script></body></html>
