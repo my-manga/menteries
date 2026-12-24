@@ -1,0 +1,1407 @@
+[
+ {
+  "q": "Le plus gros être vivant connu sur Terre, c'est un ____ en Oregon.",
+  "src": "https://scientificamerican.com/article/strange-but-true-largest-organism-is-fungus",
+  "note": "vérifié : Armillaria ostoyae, Blue Mountains (Oregon), environ 965 hectares, plus gros organisme connu"
+ },
+ {
+  "q": "Le paresseux descend de son arbre environ une fois par ____, juste pour faire caca.",
+  "src": "https://www.smithsonianmag.com/science-nature/what-drives-a-sloths-ritualistic-trek-to-poop-180949419/",
+  "note": "vérifié : le paresseux à trois doigts descend environ une fois par semaine pour déféquer"
+ },
+ {
+  "q": "Le sang bleu de la limule sert à tester la pureté des ____.",
+  "src": "https://www.nhm.ac.uk/discover/horseshoe-crab-blood-miracle-vaccine-ingredient.html",
+  "note": "vérifié : sang bleu vif, test LAL pour détecter les impuretés bactériennes dans les vaccins"
+ },
+ {
+  "q": "Génétiquement, les champignons sont plus proches des ____ que des plantes.",
+  "src": "https://asm.org/articles/2021/january/three-reasons-fungi-are-not-plants",
+  "note": "vérifié : ASM, les champignons sont plus proches de nous (opisthocontes) que des plantes"
+ },
+ {
+  "q": "L'odeur de la terre après la pluie porte un nom : le ____.",
+  "src": "https://www.futura-sciences.com/planete/questions-reponses/meteorologie-vient-odeur-pluie-8206/",
+  "note": "vérifié : l'odeur après une averse est celle du pétrichor (avec la géosmine)"
+ },
+ {
+  "q": "L'endroit sur Terre où il tombe le plus d'éclairs, c'est un lac au ____.",
+  "src": "https://www.nasa.gov/missions/trmm/earths-new-lightning-capital-revealed/",
+  "note": "vérifié : NASA, lac Maracaibo, environ 233 éclairs par km² par an; le bassin du Congo était l'ancien record"
+ },
+ {
+  "q": "Mesurée de sa base au fond de l'océan, la plus haute montagne du monde est à ____.",
+  "src": "https://www.usgs.gov/faqs/how-big-are-hawaiian-volcanoes",
+  "note": "vérifié : USGS, Mauna Kea fait près de 10 211 m de la base, plus que l'Everest (8 848 m)"
+ },
+ {
+  "q": "L'œuf d'un kiwi peut peser jusqu'à ____ du poids de la femelle.",
+  "src": "https://www.livescience.com/57813-kiwi-facts.html",
+  "note": "vérifié : environ 15 % en moyenne, jusqu'à 20 % du poids de la femelle"
+ },
+ {
+  "q": "Le calmar colossal a les plus gros ____ jamais étudiés chez un animal.",
+  "src": "https://www.tepapa.govt.nz/discover-collections/read-watch-play/science/anatomy-colossal-squid/eyes-colossal-squid",
+  "note": "vérifié : Te Papa, les plus gros yeux d'animal étudiés, environ 27 cm de diamètre"
+ },
+ {
+  "q": "La pie bavarde est un des rares oiseaux capables de se reconnaître dans un ____.",
+  "src": "https://www.npr.org/2008/08/20/93807908/magpies-can-recognize-reflection",
+  "note": "vérifié : étude de Helmut Prior (2008), 3 pies sur 5 enlèvent un autocollant visible seulement dans le miroir"
+ },
+ {
+  "q": "Certaines huîtres peuvent changer de ____ au cours de leur vie.",
+  "src": "https://www.discoverwildlife.com/animal-facts/animals-that-can-change-sex",
+  "note": "vérifié : certaines huîtres creuses changent de sexe une fois ou plus"
+ },
+ {
+  "q": "Les cachalots font leur dodo à la ____, juste sous la surface.",
+  "src": "https://news.st-andrews.ac.uk/archive/sperm-whales-blow-bubbles-to-achieve-restful-vertical-sleep/",
+  "note": "vérifié : St Andrews, seule baleine connue à se reposer verticalement juste sous la surface"
+ },
+ {
+  "q": "Le requin du Groenland peut vivre jusqu'à environ ____ ans.",
+  "src": "https://www.nationalgeographic.com/animals/article/greenland-sharks-animals-science-age",
+  "note": "vérifié : plus gros spécimen estimé à environ 392 ans (intervalle 272-512); maturité vers 150 ans"
+ },
+ {
+  "q": "Une seule femelle poisson-lune peut pondre jusqu'à ____ millions d'œufs d'un coup.",
+  "src": "https://www.guinnessworldrecords.com/world-records/70711-most-eggs-produced-by-a-fish-in-a-single-spawning",
+  "note": "vérifié : Guinness et Australian Museum, jusqu'à 300 millions d'œufs en une ponte"
+ },
+ {
+  "q": "Pour manger, l'étoile de mer sort son ____ de son corps.",
+  "src": "https://askdruniverse.wsu.edu/2022/12/01/how-do-starfish-eat/",
+  "note": "vérifié : WSU, elle pousse son estomac par la bouche et digère la proie hors de son corps"
+ },
+ {
+  "q": "Le fameux sable blanc des plages d'Hawaï vient en bonne partie du caca du ____.",
+  "src": "https://oceanservice.noaa.gov/facts/sand.html",
+  "note": "vérifié : NOAA, le sable blanc d'Hawaï vient du caca des poissons-perroquets"
+ },
+ {
+  "q": "Les éléphants captent les vibrations des cris d'autres éléphants à travers le sol avec leurs ____.",
+  "src": "https://med.stanford.edu/news/all-news/2007/05/caller-id-in-the-wild-african-elephants-communicate-by-ground-vibration-stanford-researcher-finds",
+  "note": "vérifié : Stanford, les éléphants « écoutent avec leurs pieds » les vibrations du sol"
+ },
+ {
+  "q": "Une sécrétion des glandes du castor a déjà servi à faire des arômes de ____.",
+  "src": "https://en.wikipedia.org/wiki/Castoreum",
+  "note": "vérifié : le castoréum a servi dans des arômes de fraise, de framboise et des substituts de vanille; rare aujourd'hui"
+ },
+ {
+  "q": "Certaines fourmis élèvent des ____ comme du bétail pour boire leur miellat.",
+  "src": "https://www.mcgill.ca/oss/article/did-you-know/farmer-ants-and-their-aphid-herds",
+  "note": "vérifié : McGill OSS, les fourmis déplacent, protègent et « traient » les pucerons pour leur miellat"
+ },
+ {
+  "q": "Quand elle se sent menacée, la coccinelle laisse couler un sang toxique par les ____ de ses pattes.",
+  "src": "https://biokids.umich.edu/critters/Coccinellidae",
+  "note": "vérifié : « reflex bleeding », sang toxique qui sort des articulations des pattes"
+ },
+ {
+  "q": "Certaines cigales d'Amérique du Nord passent ____ ans sous terre avant de sortir.",
+  "src": "https://cicadas.uconn.edu",
+  "note": "vérifié : UConn, les cigales périodiques passent 13 ou 17 ans sous terre"
+ },
+ {
+  "q": "La rafflésie, la plus grosse fleur du monde, dégage une odeur de ____.",
+  "src": "https://www.discoverwildlife.com/plant-facts/flowers/largest-flower-world",
+  "note": "vérifié : Rafflesia arnoldii, jusqu'à 1 m, odeur de chair en décomposition qui attire les mouches"
+ },
+ {
+  "q": "La vanille, c'est le fruit d'une plante de la famille des ____.",
+  "src": "https://www.purdue.edu/hla/sites/yardandgarden/the-vanilla-orchid/",
+  "note": "vérifié : Purdue, la vanille vient de la gousse (fruit) de l'orchidée Vanilla planifolia"
+ },
+ {
+  "q": "Ça prend environ ____ litres d'eau d'érable pour faire un seul litre de sirop.",
+  "src": "https://www.noovomoi.ca/cuisiner/trucs-et-inspirations/article.sirop-erable.1.812711.html",
+  "note": "vérifié : il faut 40 litres d'eau sucrée pour un litre de sirop"
+ },
+ {
+  "q": "Un lichen, c'est un champignon qui vit en équipe avec une ____.",
+  "src": "https://britishlichensociety.org.uk/learning/what-is-a-lichen",
+  "note": "vérifié : association symbiotique stable entre un champignon et des algues et/ou des cyanobactéries"
+ },
+ {
+  "q": "Selon une étude de Yale, la Terre compte environ ____ d'arbres.",
+  "src": "https://www.npr.org/sections/goatsandsoda/2015/09/02/436919052/tree-counter-is-astonished-by-how-many-trees-there-are",
+  "note": "vérifié : plus de 3 000 milliards (3 trillion) d'arbres, environ 8 fois l'ancienne estimation"
+ },
+ {
+  "q": "Le « blob », un drôle d'organisme visqueux sans cerveau, compte près de ____ sexes.",
+  "src": "https://www.cbc.ca/news/science/paris-zoo-blob-1.5325747",
+  "note": "vérifié : CBC, Physarum polycephalum (Zoo de Paris), près de 720 sexes"
+ },
+ {
+  "q": "Les éphémères adultes vivent juste quelques heures pis ont même pas de ____ qui fonctionne.",
+  "src": "https://mdc.mo.gov/discover-nature/field-guide/mayflies",
+  "note": "vérifié : pièces buccales vestigiales, ne peuvent ni manger ni boire; vivent quelques heures ou jours"
+ },
+ {
+  "q": "La région de Charlevoix est bâtie dans un immense cratère de ____.",
+  "src": "https://www.techno-science.net/fr/definitions/astrobleme-de-charlevoix",
+  "note": "vérifié : astroblème de 56 km, impact il y a environ 360 millions d'années"
+ },
+ {
+  "q": "Le béluga est surnommé le ____ des mers à cause de ses chants.",
+  "src": "https://www.thecanadianencyclopedia.ca/en/article/beluga-whale/",
+  "note": "vérifié : L'Encyclopédie canadienne, surnommés « sea canaries » pour leur répertoire vocal"
+ },
+ {
+  "q": "Le record de froid au Canada, environ −63 °C, a été enregistré au ____ en 1947.",
+  "src": "https://www.thecanadianencyclopedia.ca/fr/article/regions-froides-du-canada",
+  "note": "vérifié : Snag (Yukon), −62,8 °C le 3 février 1947"
+ },
+ {
+  "q": "La couleur verte des aurores boréales vient surtout de l'____.",
+  "src": "https://science.nasa.gov/sun/auroras",
+  "note": "vérifié : NASA, le vert vient des atomes d'oxygène excités à environ 100 km d'altitude"
+ },
+ {
+  "q": "L'okapi, avec ses pattes rayées comme un zèbre, est le plus proche parent de la ____.",
+  "src": "https://giraffeconservation.org/facts-about-giraffe/what-are-the-closest-relatives-of-giraffe/",
+  "note": "vérifié : l'okapi est le seul autre membre vivant des girafidés"
+ },
+ {
+  "q": "Les plus proches parents vivants de l'hippopotame, c'est les ____.",
+  "src": "https://science.psu.edu/news/gene-study-shows-whales-are-kin-hippos",
+  "note": "vérifié : Penn State (PNAS 1999), la baleine et l'hippopotame sont les plus proches parents vivants l'un de l'autre"
+ },
+ {
+  "q": "Le tatou à neuf bandes donne naissance à chaque fois à des ____ identiques.",
+  "src": "https://carnegiemnh.org/armadillo-identical-quadruplets-every-time/",
+  "note": "vérifié : Carnegie Museum, seul vertébré qui donne naissance à des quadruplés identiques à chaque fois"
+ },
+ {
+  "q": "Les chevaux sont physiquement incapables de ____.",
+  "src": "https://www.iflscience.com/can-horses-vomit-no-and-here-s-why-66749",
+  "note": "vérifié : IFLScience, valve très serrée entre œsophage et estomac, tube digestif à sens unique"
+ },
+ {
+  "q": "Les yeux des rennes passent du doré l'été au ____ l'hiver.",
+  "src": "https://www.smithsonianmag.com/smart-news/reindeer-eyes-change-color-to-match-the-season-7364517/",
+  "note": "vérifié : Smithsonian, yeux dorés l'été, bleus l'hiver pour mieux voir dans la noirceur"
+ },
+ {
+  "q": "Le martinet noir peut rester dans les airs jusqu'à ____ mois sans jamais se poser.",
+  "src": "https://www.npr.org/sections/thetwo-way/2016/10/27/499635084/this-bird-can-remain-airborne-for-10-months-straight",
+  "note": "vérifié : NPR, étude de Lund (2016), presque toute la période de 10 mois hors reproduction en vol"
+ },
+ {
+  "q": "Le champignon de Paris pis le portobello, c'est la même ____.",
+  "src": "https://www.tastingtable.com/1482472/same-variety-mushroom-types/",
+  "note": "vérifié : champignon blanc, cremini et portobello sont tous Agaricus bisporus"
+ },
+ {
+  "q": "Les lucioles, c'est pas des mouches : c'est des ____.",
+  "src": "https://hort.extension.wisc.edu/articles/fireflies/",
+  "note": "vérifié : les lucioles sont des coléoptères de la famille des lampyridés"
+ },
+ {
+  "q": "En 1925, Arthur Sicard, de Saint-Léonard-de-Port-Maurice, a inventé la ____.",
+  "src": "https://thecanadianencyclopedia.ca/fr/article/souffleuse-a-neige",
+  "note": "vérifié : « Elle a été inventée au Québec par Arthur Sicard, en 1925. »"
+ },
+ {
+  "q": "Le cocktail Caesar, inventé à Calgary en 1969, contient du jus de ____.",
+  "src": "https://en.wikipedia.org/wiki/Caesar_(cocktail)",
+  "note": "vérifié : inventé par Walter Chell à Calgary en 1969; jus de palourde et de tomate."
+ },
+ {
+  "q": "Lord Stanley a payé la toute première coupe Stanley ____ guinées.",
+  "src": "https://en.wikipedia.org/wiki/Stanley_Cup",
+  "note": "vérifié : le bol original a coûté dix guinées."
+ },
+ {
+  "q": "Au premier match de hockey intérieur, à Montréal en 1875, la rondelle était un bloc de ____.",
+  "src": "https://www.mcgill.ca/channels/node/78400",
+  "note": "vérifié : la Gazette rapporte qu'un bloc de bois plat a servi de rondelle au Victoria Skating Rink."
+ },
+ {
+  "q": "Le gardien Jacques Plante ____ lui-même ses propres tuques.",
+  "src": "https://en.wikipedia.org/wiki/Jacques_Plante",
+  "note": "vérifié : sa mère lui a appris à tricoter ses tuques; il a tricoté et brodé toute sa vie."
+ },
+ {
+  "q": "Le « H » dans le logo du Canadien de Montréal veut dire ____.",
+  "src": "https://www.thecanadianencyclopedia.ca/fr/article/canadiens-de-montreal",
+  "note": "vérifié : « Le H dans le logo signifie hockey, et non habitant, comme beaucoup le croient. »"
+ },
+ {
+  "q": "La ville de Vulcan, en Alberta, a une réplique géante d'un vaisseau de ____.",
+  "src": "https://www.atlasobscura.com/places/vulcan",
+  "note": "vérifié : une réplique du vaisseau Enterprise de Star Trek V est devant le centre touristique."
+ },
+ {
+  "q": "Le village de Glendon, en Alberta, a une statue géante d'un ____ piqué sur une fourchette.",
+  "src": "https://en.wikipedia.org/wiki/Glendon,_Alberta",
+  "note": "vérifié : le Giant Perogy, avec sa fourchette, fait 7,6 m de haut (1993)."
+ },
+ {
+  "q": "En 1967, St. Paul, en Alberta, a construit une piste d'atterrissage pour ____.",
+  "src": "https://www.guinnessworldrecords.com/world-records/first-official-ufo-landing-pad",
+  "note": "vérifié : première piste officielle pour OVNI au monde, inaugurée le 3 juin 1967."
+ },
+ {
+  "q": "Jusqu'en 2008, c'était interdit au Québec de vendre de la margarine de couleur ____.",
+  "src": "https://www.cbc.ca/news/science/resolving-canada-s-conflicted-relationship-with-margarine-1.741363",
+  "note": "vérifié : en juin 2008, le Conseil des ministres a accepté de changer la loi qui interdisait la margarine jaune."
+ },
+ {
+  "q": "Québec est la seule ville d'Amérique du Nord à avoir gardé ses ____.",
+  "src": "https://whc.unesco.org/en/list/300/",
+  "note": "vérifié : UNESCO, « the only North American city to have preserved its ramparts »."
+ },
+ {
+  "q": "Mark Twain a dit qu'à Montréal, on pouvait pas lancer une ____ sans casser une vitre d'église.",
+  "src": "https://twainsgeography.com/node/15531",
+  "note": "vérifié : banquet de 1881, « you couldn't throw a brick without breaking a church window »."
+ },
+ {
+  "q": "En 1989, Youppi! est devenu la première mascotte à se faire ____ d'un match du baseball majeur.",
+  "src": "https://www.mlb.com/cut4/youppi-was-the-first-mascot-ejected-from-a-baseball-game",
+  "note": "vérifié : expulsé en 11e manche à la demande de Tommy Lasorda, première mascotte expulsée."
+ },
+ {
+  "q": "Les carrés ____, un dessert canadien à trois étages, portent le nom d'une ville de Colombie-Britannique.",
+  "src": "https://en.wikipedia.org/wiki/Nanaimo_bar",
+  "note": "vérifié : nommés d'après la ville de Nanaimo (C.-B.)."
+ },
+ {
+  "q": "Les ordis Macintosh d'Apple doivent leur nom à une pomme découverte en ____ en 1811.",
+  "src": "https://en.wikipedia.org/wiki/McIntosh_(apple)",
+  "note": "vérifié : pomme McIntosh trouvée à Dundela, Haut-Canada (Ontario), en 1811; Jef Raskin a nommé le Macintosh d'après elle."
+ },
+ {
+  "q": "Au Québec, on mange des pets de ____, des petits roulés de pâte à tarte à la cassonade.",
+  "src": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8354936/pet-de-soeur",
+  "note": "vérifié : OQLF, pâtisserie faite de pâte à tarte enduite de beurre et de cassonade, roulée et coupée."
+ },
+ {
+  "q": "À la cabane à sucre, les ____ sont des boules de pâte cuites dans le sirop d'érable bouillant.",
+  "src": "https://en.wikipedia.org/wiki/Grands-p%C3%A8res",
+  "note": "vérifié : boulettes de pâte qu'on met dans le sirop d'érable bouillant, servies au temps des sucres."
+ },
+ {
+  "q": "Avant d'aller au four à bois, les bagels de Montréal sont bouillis dans de l'eau avec du ____.",
+  "src": "https://en.wikipedia.org/wiki/Montreal-style_bagel",
+  "note": "vérifié : « boiled in honey-sweetened water before being baked »."
+ },
+ {
+  "q": "Depuis 2012, ____ est copropriétaire du resto de smoked meat Schwartz's.",
+  "src": "https://globalnews.ca/news/219323/celine-dion-among-new-owners-of-schwartzs-famous-montreal-deli",
+  "note": "vérifié : mars 2012, Céline Dion fait partie du groupe qui achète Schwartz's (avec René Angélil)."
+ },
+ {
+  "q": "Céline Dion est la plus jeune d'une famille de ____ enfants.",
+  "src": "https://www.thecanadianencyclopedia.ca/en/article/celine-dion-emc",
+  "note": "vérifié : « The youngest of 14 children »."
+ },
+ {
+  "q": "Le journal de Superman s'appelait au départ le Daily Star, en hommage au ____ Star.",
+  "src": "https://www.dc.com/blog/2020/06/18/why-the-daily-star",
+  "note": "vérifié : Joe Shuster a nommé le journal Daily Star d'après le Toronto Star, qui l'avait influencé enfant."
+ },
+ {
+  "q": "Les plus grandes marées du monde, jusqu'à 16 mètres, sont dans la baie de ____.",
+  "src": "https://ocean.si.edu/planet-ocean/tides-currents/bay-fundy",
+  "note": "vérifié : Smithsonian, la baie de Fundy a la plus grande amplitude de marée, de 3,5 à 16 m."
+ },
+ {
+  "q": "Aux Territoires du Nord-Ouest, les plaques d'immatriculation ont la forme d'un ____.",
+  "src": "https://spectacularnwt.com/story/the-story-behind-our-beloved-iconic-polar-bear-plates",
+  "note": "vérifié : plaque en forme d'ours polaire depuis 1970 (centenaire du territoire)."
+ },
+ {
+  "q": "En 2012, la Monnaie royale canadienne a sorti un 25 cennes avec un dinosaure qui ____ dans le noir.",
+  "src": "https://coinsweekly.com/first-ever-glow-in-the-dark-collector-coin",
+  "note": "vérifié : pièce de collection Pachyrhinosaurus dont le squelette apparaît en luisant dans le noir."
+ },
+ {
+  "q": "L'arbre emblème du Québec, c'est pas l'érable, c'est le ____ jaune.",
+  "src": "https://www.quebec.ca/gouvernement/portrait-quebec/drapeau-symboles-nationaux/emblemes/bouleau-jaune",
+  "note": "vérifié : le gouvernement du Québec a choisi le bouleau jaune comme arbre emblématique."
+ },
+ {
+  "q": "À Stanstead, la frontière Canada-États-Unis passe en plein milieu d'une ____.",
+  "src": "https://www.atlasobscura.com/articles/the-us-canada-border-runs-through-this-tiny-library",
+  "note": "vérifié : la bibliothèque et salle d'opéra Haskell a été bâtie exprès sur la frontière en 1901; une ligne au sol la marque."
+ },
+ {
+  "q": "Le plus grand barrage de castors au monde, dans le parc Wood Buffalo, mesure presque ____ de long.",
+  "src": "https://parks.canada.ca/pn-np/nt/woodbuffalo/nature/beaver_gallery",
+  "note": "vérifié : Parcs Canada, « almost 800 metres long from end-to-end »."
+ },
+ {
+  "q": "Sandford Fleming a eu l'idée de l'heure normale après avoir manqué son ____ en Irlande.",
+  "src": "https://en.wikipedia.org/wiki/Sandford_Fleming",
+  "note": "vérifié : train manqué en Irlande à cause d'un horaire qui indiquait p.m. au lieu de a.m."
+ },
+ {
+  "q": "L'île Manitoulin, en Ontario, est la plus grande île au monde située dans un ____.",
+  "src": "https://en.wikipedia.org/wiki/Manitoulin_Island",
+  "note": "vérifié : « the largest lake island in the world », dans le lac Huron."
+ },
+ {
+  "q": "En 1895, l'homme fort Louis Cyr a soulevé sur son dos une plateforme avec ____ hommes dessus.",
+  "src": "https://thecanadianencyclopedia.ca/en/article/louis-cyr",
+  "note": "vérifié : à Boston en 1895, plateforme portant 18 hommes, 1 967 kg."
+ },
+ {
+  "q": "Le tout premier McDonald's ouvert en dehors des États-Unis, en 1967, était à ____.",
+  "src": "https://www.richmondmuseum.ca/locations/first-mcdonalds-in-canada/",
+  "note": "vérifié : premier McDonald's hors des États-Unis, ouvert le 1er juin 1967 à Richmond (C.-B.)."
+ },
+ {
+  "q": "Avant d'accueillir des animaux, le Biodôme de Montréal était un ____ des Jeux de 1976.",
+  "src": "https://en.wikipedia.org/wiki/Montreal_Biodome",
+  "note": "vérifié : construit pour les Jeux de 1976 comme vélodrome de 2 600 places."
+ },
+ {
+  "q": "Le Cirque du Soleil est né en 1984 à ____.",
+  "src": "https://en.wikipedia.org/wiki/Cirque_du_Soleil",
+  "note": "vérifié : fondé à Baie-Saint-Paul le 16 juin 1984 par d'anciens artistes de rue."
+ },
+ {
+  "q": "Le fondateur du Cirque du Soleil, Guy Laliberté, a commencé comme ____.",
+  "src": "https://thecanadianencyclopedia.ca/fr/article/guy-laliberte",
+  "note": "vérifié : « premier accordéoniste, échassier et cracheur de feu du Cirque du Soleil »; a appris à cracher le feu à Paris en 1978."
+ },
+ {
+  "q": "Le tout premier match de l'histoire de la NBA a été joué en 1946 à ____.",
+  "src": "https://www.history.com/this-day-in-history/november-1/nba-first-game-new-york-knicks",
+  "note": "vérifié : 1er nov. 1946, Knicks contre Huskies au Maple Leaf Gardens (la ligue s'appelait alors BAA)."
+ },
+ {
+  "q": "Avant les Dodgers, Jackie Robinson a joué en 1946 pour les Royaux de ____.",
+  "src": "https://thecanadianencyclopedia.ca/en/article/jackie-robinson-and-the-montreal-royals",
+  "note": "vérifié : membre des Royaux de Montréal en 1946, un an avant ses débuts à Brooklyn."
+ },
+ {
+  "q": "Dans le film La guerre des tuques, le gros saint-bernard s'appelle ____.",
+  "src": "https://en.wikipedia.org/wiki/The_Dog_Who_Stopped_the_War",
+  "note": "vérifié : « Pierre, who owns a St. Bernard named Cléo »."
+ },
+ {
+  "q": "Dans Passe-Partout, les deux amis de Passe-Partout s'appellent Passe-Montagne pis Passe-____.",
+  "src": "https://www.thecanadianencyclopedia.ca/en/article/passe-partout",
+  "note": "vérifié : personnages Passe-Partout, Passe-Montagne (Jacques L'Heureux) et Passe-Carreau (Claire Pimparé)."
+ },
+ {
+  "q": "Iqaluit, la capitale du Nunavut, veut dire « là où il y a beaucoup de ____ ».",
+  "src": "https://ressources-naturelles.canada.ca/carte-outils-publications/cartes/toponymes-canada/origine-nom-capitales-provinciales-territoriales-canada",
+  "note": "vérifié : en inuktitut, « là où il y a beaucoup de poissons »."
+ },
+ {
+  "q": "Le nom « Québec » vient d'un mot algonquin qui désigne l'endroit où le fleuve ____.",
+  "src": "https://ressources-naturelles.canada.ca/carte-outils-publications/cartes/toponymes-canada/origine-nom-capitales-provinciales-territoriales-canada",
+  "note": "vérifié : mot algonquin signifiant « passage étroit », le rétrécissement du Saint-Laurent devant Québec."
+ },
+ {
+  "q": "En 1972, les Bruins de Boston ont été gravés sur la coupe Stanley avec des ____ à la place des O.",
+  "src": "https://en.wikipedia.org/wiki/Stanley_Cup",
+  "note": "vérifié : « BQSTQN Bruins » gravé en 1972."
+ },
+ {
+  "q": "Avant de s'appeler Regina, la capitale de la Saskatchewan s'appelait « Tas d'____ ».",
+  "src": "https://ressources-naturelles.canada.ca/carte-outils-publications/cartes/toponymes-canada/origine-nom-capitales-provinciales-territoriales-canada",
+  "note": "vérifié : les Cris y entassaient des os de bison; les premiers arrivants l'appelaient « Tas d'os » avant Regina (1882)."
+ },
+ {
+  "q": "Avant 1974, le jour du déménagement au Québec, c'était le 1er ____.",
+  "src": "https://www.thecanadianencyclopedia.ca/fr/article/jour-du-demenagement-au-quebec",
+  "note": "vérifié : date fixée au 1er mai depuis la Nouvelle-France; loi de 1973, baux prolongés au 30 juin 1974."
+ },
+ {
+  "q": "Le nom Ottawa vient d'un mot algonquin, adawe, qui veut dire ____.",
+  "src": "https://ressources-naturelles.canada.ca/carte-outils-publications/cartes/toponymes-canada/origine-nom-capitales-provinciales-territoriales-canada",
+  "note": "vérifié : dérivé du terme algonquin adawe, « commercer »; Bytown renommée Ottawa en 1855."
+ },
+ {
+  "q": "Une capsule témoin enterrée en 1992 au pied de la croix du mont Royal doit être ouverte en ____.",
+  "src": "https://en.wikipedia.org/wiki/Mount_Royal_Cross",
+  "note": "vérifié : capsule de 1992 (350e de Montréal), dessins de 12 000 enfants imaginant la ville en 2142, à ouvrir au 500e anniversaire."
+ },
+ {
+  "q": "Vu de l'espace, le réservoir Manicouagan, un ancien cratère de météorite, est surnommé « l'____ du Québec ».",
+  "src": "https://science.nasa.gov/earth/earth-observatory/a-modern-lake-in-an-ancient-crater-149414/",
+  "note": "vérifié : NASA, lac en anneau dans un cratère d'impact de 214 millions d'années, surnommé « Eye of Québec »."
+ },
+ {
+  "q": "La goélette sur la pièce canadienne de 10 cennes depuis 1937, c'est le ____.",
+  "src": "https://www.mint.ca/en/blog/2021-10-legacy-of-bluenose",
+  "note": "vérifié : Monnaie royale, le Bluenose orne la pièce de 10 cents depuis 1937."
+ },
+ {
+  "q": "Babe Ruth a frappé le tout premier circuit de sa carrière professionnelle en 1914 à ____.",
+  "src": "https://museumoftoronto.com/digital-content/winners-and-losers_babe_first_home-run/",
+  "note": "vérifié : au stade de Hanlan's Point, îles de Toronto, en 1914, avec les Grays de Providence."
+ },
+ {
+  "q": "Le bowling à cinq quilles est né à Toronto vers 1909 : les clients trouvaient le jeu à dix quilles trop ____.",
+  "src": "https://en.wikipedia.org/wiki/Five-pin_bowling",
+  "note": "vérifié : inventé par Thomas F. Ryan, des clients se plaignaient que le dix quilles était « too strenuous »."
+ },
+ {
+  "q": "Depuis 2017, le drapeau de Montréal a un ____ blanc pour représenter les peuples autochtones.",
+  "src": "https://en.wikipedia.org/wiki/Flag_of_Montreal",
+  "note": "vérifié : le pin blanc, l'arbre de la paix haudenosaunee, ajouté en 2017 pour le 375e."
+ },
+ {
+  "q": "En 1947, le premier « bug » informatique officiellement noté était un vrai ____ coincé dans l'ordinateur Mark II.",
+  "src": "https://www.si.edu/object/log-book-computer-bug:nmah_334663",
+  "note": "vérifié : Smithsonian, un papillon de nuit (moth) trouvé dans le Mark II à Harvard en 1947, collé dans le journal « first actual case of bug being found »"
+ },
+ {
+  "q": "Dans le premier Donkey Kong, avant d'être plombier, Mario était ____.",
+  "src": "https://www.mariowiki.com/Jumpman",
+  "note": "vérifié : MarioWiki, décrit comme « carpenter » dans Donkey Kong, devenu plombier dans Mario Bros."
+ },
+ {
+  "q": "Mario porte le nom du ____ de l'entrepôt de Nintendo aux États-Unis.",
+  "src": "https://www.mariowiki.com/Jumpman",
+  "note": "vérifié : nommé d'après Mario Segale, propriétaire (landlord) de l'entrepôt de Nintendo of America"
+ },
+ {
+  "q": "Le nom Tetris combine « tétra » (quatre) pis le ____, le sport préféré de son inventeur.",
+  "src": "https://en.wikipedia.org/wiki/Tetris",
+  "note": "vérifié : « tetra » + tennis, le sport préféré d'Alexeï Pajitnov"
+ },
+ {
+  "q": "La planète naine Pluton a été baptisée sur la suggestion d'une ____ anglaise de 11 ans.",
+  "src": "https://en.wikipedia.org/wiki/Venetia_Burney",
+  "note": "vérifié : Venetia Burney avait 11 ans quand elle a proposé le nom Pluton (1930)"
+ },
+ {
+  "q": "Fondée en 1889, Nintendo a commencé par fabriquer des ____.",
+  "src": "https://en.wikipedia.org/wiki/Nintendo",
+  "note": "vérifié : fondée en 1889 pour produire des cartes à jouer japonaises (hanafuda)"
+ },
+ {
+  "q": "Avant les cellulaires, Nokia a commencé en 1865 comme une usine de ____.",
+  "src": "https://en.wikipedia.org/wiki/Nokia",
+  "note": "vérifié : Nokia fondée en 1865 comme usine de pâte (pulp mill) près de Tampere"
+ },
+ {
+  "q": "Samsung a commencé en 1938 en vendant des nouilles pis du ____ séché.",
+  "src": "https://en.wikipedia.org/wiki/Samsung",
+  "note": "vérifié : petite compagnie de commerce à Daegu qui vendait du poisson séché, des produits locaux et des nouilles"
+ },
+ {
+  "q": "Le tout premier prototype de souris d'ordinateur, dans les années 1960, était un petit bloc de ____.",
+  "src": "https://ethw.org/Milestones:SRI_Computer_Mouse",
+  "note": "vérifié : IEEE/ETHW, « a small wooden block housing two perpendicular metal wheels » (1963-1964)"
+ },
+ {
+  "q": "Le tout premier texto, envoyé en décembre 1992, disait « ____ ».",
+  "src": "https://www.cbc.ca/news/science/text-message-anniversary-1.4430659",
+  "note": "vérifié : CBC, Neil Papworth a envoyé « Merry Christmas » en 1992 à un directeur de Vodafone"
+ },
+ {
+  "q": "Une technique de saut de fréquence, ancêtre du Bluetooth, a été brevetée en 1942 par une ____ d'Hollywood.",
+  "src": "https://en.wikipedia.org/wiki/Hedy_Lamarr",
+  "note": "vérifié : Hedy Lamarr, actrice, brevet de saut de fréquence accordé en août 1942; principes utilisés dans le Bluetooth"
+ },
+ {
+  "q": "L'idée des Post-it est venue à Art Fry pour garder ses signets en place dans son livre de ____.",
+  "src": "https://en.wikipedia.org/wiki/Post-it_Note",
+  "note": "vérifié : Art Fry voulait ancrer son signet dans son « hymn book » (livre de cantiques)"
+ },
+ {
+  "q": "La Super Glue a été découverte par accident en essayant de fabriquer des ____ de fusil en plastique transparent.",
+  "src": "https://lemelson.mit.edu/resources/harry-coover",
+  "note": "vérifié : MIT Lemelson, Harry Coover cherchait un plastique transparent pour des viseurs de précision (gunsights) pendant la guerre"
+ },
+ {
+  "q": "Depuis les années 1970, la microchirurgie utilise de nouveau des ____ vivantes, par exemple pour rattacher des doigts.",
+  "src": "https://en.wikipedia.org/wiki/Hirudo_medicinalis",
+  "note": "vérifié : retour international en microchirurgie dans les années 1970 (rattachement de doigts, reconstruction); classée dispositif médical par la FDA en 2004. Note : les asticots aussi servent en médecine, mais pas pour ça; fourmis/araignées/limaces/abeilles non"
+ },
+ {
+  "q": "Avant d'inventer le stéthoscope, Laennec a remarqué qu'une feuille de ____ roulée amplifiait les battements du cœur.",
+  "src": "https://en.wikipedia.org/wiki/Stethoscope",
+  "note": "vérifié : « a rolled piece of paper » amplifiait les sons du cœur; il a ensuite fabriqué un tube en bois"
+ },
+ {
+  "q": "Le corps humain émet de la ____, mais environ 1000 fois trop faible pour qu'on la voie.",
+  "src": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2707605/",
+  "note": "vérifié : étude PLoS ONE 2009, « The intensity of the light emitted by the body is 1000 times lower than the sensitivity of our naked eyes »"
+ },
+ {
+  "q": "Un bébé naissant a environ ____ os, alors qu'un adulte en a 206.",
+  "src": "https://health.clevelandclinic.org/how-many-bones-does-a-baby-have",
+  "note": "vérifié : Cleveland Clinic, « A newborn has 275 to 300 bones, while most adults have 206 »"
+ },
+ {
+  "q": "Au cours d'une journée, on peut perdre jusqu'à environ ____ de hauteur à cause de nos disques vertébraux.",
+  "src": "https://www.ipm.org/show/amomentofscience/2019-09-18/tall",
+  "note": "vérifié : « you can lose up to an inch of your height due to intervertebral disk compression »"
+ },
+ {
+  "q": "Ronald Wayne, le 3e cofondateur d'Apple, a revendu ses 10 % de la compagnie pour ____ $.",
+  "src": "https://en.wikipedia.org/wiki/Ronald_Wayne",
+  "note": "vérifié : détenait 10 %, a quitté Apple pour seulement 800 $"
+ },
+ {
+  "q": "Le tout premier logo d'Apple montrait ____ assis sous un pommier.",
+  "src": "https://en.wikipedia.org/wiki/Apple_Inc.",
+  "note": "vérifié : premier logo dessiné par Ron Wayne, « Sir Isaac Newton sitting under an apple tree »"
+ },
+ {
+  "q": "Quand Jeff Bezos l'a fondée en 1994, Amazon s'appelait ____.",
+  "src": "https://en.wikipedia.org/wiki/Amazon_(company)",
+  "note": "vérifié : fondée sous le nom Cadabra le 5 juillet 1994, renommée Amazon en novembre 1994"
+ },
+ {
+  "q": "La toute première vidéo YouTube montre un des cofondateurs devant des ____ au zoo.",
+  "src": "https://en.wikipedia.org/wiki/Me_at_the_zoo",
+  "note": "vérifié : « Me at the zoo », Jawed Karim au zoo de San Diego devant deux éléphants"
+ },
+ {
+  "q": "Le Creeper de Minecraft est né d'une erreur de dimensions pendant qu'on modélisait un ____.",
+  "src": "https://en.wikipedia.org/wiki/Creeper_(Minecraft)",
+  "note": "vérifié : Markus Persson a mélangé les dimensions du modèle du cochon et a gardé le résultat"
+ },
+ {
+  "q": "Le créateur de Pokémon s'est inspiré de son passe-temps d'enfance : collectionner des ____.",
+  "src": "https://en.wikipedia.org/wiki/Satoshi_Tajiri",
+  "note": "vérifié : Satoshi Tajiri, « his childhood hobby, insect collecting »"
+ },
+ {
+  "q": "Dans le jeu Adventure (1980), le programmeur a caché son ____ dans une pièce secrète, parce qu'Atari le créditait pas.",
+  "src": "https://en.wikipedia.org/wiki/Adventure_(1980_video_game)",
+  "note": "vérifié : salle secrète affichant « Created by Warren Robinett », Atari retirait les noms des développeurs"
+ },
+ {
+  "q": "En 1962, l'astronaute John Glenn a mangé dans l'espace de la compote de ____ en tube.",
+  "src": "https://airandspace.si.edu/stories/editorial/what-really-astronaut-food",
+  "note": "vérifié : Smithsonian, Glenn a mangé de la compote de pommes (applesauce) et du bœuf aux légumes en tube sur Friendship 7"
+ },
+ {
+  "q": "En 2015, la NASA a laissé ses astronautes manger pour la 1re fois de la ____ poussée dans la Station spatiale.",
+  "src": "https://www.scientificamerican.com/article/astronauts-take-first-bites-of-lettuce-grown-in-space/",
+  "note": "vérifié : 10 août 2015, laitue romaine rouge « Outredgeous » du système Veggie, premier feu vert de la NASA (des cosmonautes russes avaient déjà mangé des verdures avant)"
+ },
+ {
+  "q": "Les missions Apollo ont laissé sur la Lune 96 sacs remplis de ____.",
+  "src": "https://www.rmg.co.uk/stories/space-astronomy/strange-things-humans-have-left-on-moon",
+  "note": "vérifié : Royal Museums Greenwich, 96 sacs de déchets humains sur la Lune"
+ },
+ {
+  "q": "Sur la Lune, un astronaute a lâché un marteau pis une ____ en même temps : les deux sont tombés à la même vitesse.",
+  "src": "https://www.rmg.co.uk/stories/space-astronomy/strange-things-humans-have-left-on-moon",
+  "note": "vérifié : Apollo 15, David Scott a lâché une plume (de faucon) et un marteau ensemble"
+ },
+ {
+  "q": "Lincoln, seul président américain avec un brevet, a inventé un truc pour soulever les bateaux pognés sur des ____.",
+  "src": "https://en.wikipedia.org/wiki/Abraham_Lincoln's_patent",
+  "note": "vérifié : brevet 6 469 (1849), « to lift boats over shoals and obstructions in a river »; seul brevet d'un président américain"
+ },
+ {
+  "q": "En 1896, un inventeur de Spokane a breveté un ____ qui saluait tout seul quand on se penchait.",
+  "src": "https://patents.google.com/patent/US556248",
+  "note": "vérifié : brevet US 556 248 de James C. Boyle (1896), « Saluting Device » qui soulève et fait tourner le chapeau"
+ },
+ {
+  "q": "Michael Jackson détenait un brevet pour des ____ qui lui permettaient de se pencher très loin vers l'avant sans tomber.",
+  "src": "https://lemelson.mit.edu/resources/michael-jackson",
+  "note": "vérifié : MIT Lemelson, brevet de chaussures « anti-gravité » (1993) qui s'accrochaient à des chevilles sur la scène"
+ },
+ {
+  "q": "Le magicien Houdini a breveté un ____ conçu pour qu'on puisse s'en sortir vite en cas de danger.",
+  "src": "https://www.smithsonianmag.com/smithsonian-institution/harry-houdini-ingenious-innovator-didnt-want-anybody-know-180961078/",
+  "note": "vérifié : Smithsonian, brevet US 1 370 316 pour un habit de plongée permettant d'en sortir rapidement"
+ },
+ {
+  "q": "Mark Twain a fait environ 50 000 $ avec une de ses inventions brevetées : un ____ autocollant.",
+  "src": "https://www.uspto.gov/learning-and-resources/journeys-innovation/mark-twain",
+  "note": "vérifié : USPTO, brevet de 1873 pour un « self-pasting scrapbook »; environ 50 000 $ de ventes en 1885"
+ },
+ {
+  "q": "Le réveille-matin fabriqué par Levi Hutchins en 1787 pouvait sonner seulement à ____.",
+  "src": "https://en.wikipedia.org/wiki/Levi_Hutchins",
+  "note": "vérifié : engrenage supplémentaire qui faisait sonner une cloche à 4 h du matin"
+ },
+ {
+  "q": "Le premier feu de circulation, à Londres en 1868, fonctionnait au ____... pis il a fini par exploser.",
+  "src": "https://en.wikipedia.org/wiki/J._P._Knight",
+  "note": "vérifié : lampes au gaz rouge et vert la nuit; en 1869 une fuite de gaz a fait exploser une lumière"
+ },
+ {
+  "q": "Une ampoule allumée presque sans arrêt depuis 1901 se trouve dans une ____ en Californie.",
+  "src": "https://en.wikipedia.org/wiki/Centennial_Light",
+  "note": "vérifié : Centennial Light, allumée en 1901, à la caserne no 6 de Livermore depuis 1976"
+ },
+ {
+  "q": "Le premier appareil photo numérique, bâti chez Kodak en 1975, enregistrait ses images sur une ____.",
+  "src": "https://spectrum.ieee.org/first-digital-camera-history",
+  "note": "vérifié : IEEE Spectrum, l'image était transférée sur une cassette (30 images par cassette), appareil de 3,6 kg"
+ },
+ {
+  "q": "Le premier cellulaire commercial, le Motorola DynaTAC, était surnommé la ____.",
+  "src": "https://en.wikipedia.org/wiki/Motorola_DynaTAC",
+  "note": "vérifié : surnommé « brick phone » par les utilisateurs"
+ },
+ {
+  "q": "Le Bluetooth doit son nom à un ____ danois du 10e siècle.",
+  "src": "https://en.wikipedia.org/wiki/Bluetooth",
+  "note": "vérifié : nom de Harald « Blåtand », roi danois du 10e siècle qui a uni des tribus danoises"
+ },
+ {
+  "q": "Une des premières semelles Nike a été moulée dans le ____ de la famille du cofondateur.",
+  "src": "https://about.nike.com/stories/nike-moon-shoe-waffle-iron-true-history",
+  "note": "vérifié : Nike, Bill Bowerman a versé de l'uréthane liquide dans le gaufrier familial"
+ },
+ {
+  "q": "À leur lancement en 1924, les Kleenex étaient vendus pour essuyer la ____.",
+  "src": "https://en.wikipedia.org/wiki/Kleenex",
+  "note": "vérifié : marque déposée en 1924 comme « absorbent pads or sheets for removing cold cream »"
+ },
+ {
+  "q": "Le mot « vaccin » vient de la variole de la ____, utilisée par Edward Jenner.",
+  "src": "https://en.wikipedia.org/wiki/Vaccine",
+  "note": "vérifié : vient de « Variolae vaccinae (smallpox of the cow) », terme de Jenner pour la vaccine (cowpox)"
+ },
+ {
+  "q": "Contrairement à la légende, les dentiers de George Washington étaient pas en bois, mais entre autres en ivoire d'____.",
+  "src": "https://www.mountvernon.org/library/digitalhistory/digital-encyclopedia/article/false-teeth",
+  "note": "vérifié : Mount Vernon, aucun dentier en bois; base en ivoire d'hippopotame (Greenwood), dents humaines, métal"
+ },
+ {
+  "q": "La cornée de l'œil a pas de ____ : son oxygène lui arrive par les larmes.",
+  "src": "https://en.wikipedia.org/wiki/Cornea",
+  "note": "vérifié : « the healthy cornea does not have or need blood vessels »; l'oxygène se dissout dans les larmes (la cornée a des nerfs, des cellules, du collagène)"
+ },
+ {
+  "q": "L'hélium a été détecté dans le ____ avant d'être trouvé sur Terre.",
+  "src": "https://en.wikipedia.org/wiki/Helium",
+  "note": "vérifié : détecté en 1868 dans le spectre du Soleil, trouvé sur Terre en 1881-1895"
+ },
+ {
+  "q": "Le nom du métal cobalt vient d'un mot allemand qui désignait un ____ des mines.",
+  "src": "https://en.wikipedia.org/wiki/Cobalt",
+  "note": "vérifié : « kobold ore (German for goblin ore) », les mineurs blâmaient un esprit (kobold) pour ce minerai"
+ },
+ {
+  "q": "En France, les urinoirs publics ont longtemps été surnommés des « ____ », d'après un empereur romain.",
+  "src": "https://fr.vikidia.org/wiki/Vespasienne",
+  "note": "vérifié : nom donné en référence à Vespasien, qui avait taxé l'urine (pecunia non olet)"
+ },
+ {
+  "q": "Le ____, un jeu de cour d'école, a été un sport olympique de 1900 à 1920.",
+  "src": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
+  "note": "vérifié : tir à la corde aux Jeux de 1900, 1904, 1908, 1912 et 1920"
+ },
+ {
+  "q": "Une médaille d'or olympique est faite à plus de 90 % de ce métal : ____.",
+  "src": "https://www.kitco.com/news/article/2024-07-26/paris-olympics-gold-medals-contain-only-six-grams-gold",
+  "note": "vérifié : médaille de Paris 2024 = 92,5 % argent, seulement 6 g d'or en placage"
+ },
+ {
+  "q": "Pierre de Coubertin, le père des Jeux modernes, a gagné une médaille d'or olympique en ____.",
+  "src": "https://www.olympedia.org/results/920001",
+  "note": "vérifié : or en littérature 1912 pour « Ode au sport », signé sous pseudonyme"
+ },
+ {
+  "q": "Un cri de douleur réutilisé dans plus de 400 films porte le nom de « cri ____ ».",
+  "src": "https://en.wikipedia.org/wiki/Wilhelm_scream",
+  "note": "vérifié : cri Wilhelm, utilisé dans plus de 400 films, nommé d'après le soldat Wilhelm (1953)"
+ },
+ {
+  "q": "La voix de Chewbacca mélange entre autres des cris d'ours pis de ____.",
+  "src": "https://en.wikipedia.org/wiki/Chewbacca",
+  "note": "vérifié : ours, blaireau, lion, phoque et morse mélangés par Ben Burtt"
+ },
+ {
+  "q": "Le bourdonnement des sabres laser de Star Wars vient en partie du moteur d'un vieux ____.",
+  "src": "https://en.wikipedia.org/wiki/Lightsaber",
+  "note": "vérifié : moteur de vieux projecteurs de cinéma + bourdonnement d'une télé dans un micro"
+ },
+ {
+  "q": "Mickey Mouse devait au départ s'appeler ____ Mouse.",
+  "src": "https://en.wikipedia.org/wiki/Mickey_Mouse",
+  "note": "vérifié : d'abord Mortimer Mouse, Lillian Disney a suggéré Mickey"
+ },
+ {
+  "q": "Le créateur de Pac-Man a raconté s'être inspiré d'une ____ à laquelle il manquait un morceau.",
+  "src": "https://en.wikipedia.org/wiki/Pac-Man",
+  "note": "vérifié : Iwatani cite une pizza à laquelle il manquait une pointe (en partie vrai selon lui)"
+ },
+ {
+  "q": "Le nom LEGO vient du danois et veut dire « ____ ».",
+  "src": "https://en.wikipedia.org/wiki/Lego",
+  "note": "vérifié : de « leg godt », jouer bien"
+ },
+ {
+  "q": "Häagen-Dazs a l'air d'un nom danois, mais la marque a été fondée en 1960 à ____.",
+  "src": "https://en.wikipedia.org/wiki/H%C3%A4agen-Dazs",
+  "note": "vérifié : fondée dans le Bronx en 1960, nom inventé qui sonne scandinave"
+ },
+ {
+  "q": "Le nom Pepsi viendrait de la ____, une enzyme digestive qui était dans la recette.",
+  "src": "https://en.wikipedia.org/wiki/Pepsi",
+  "note": "vérifié : renommé Pepsi-Cola en 1898 à cause de la pepsine dans la formule"
+ },
+ {
+  "q": "Starbucks porte le nom d'un personnage du roman ____.",
+  "src": "https://en.wikipedia.org/wiki/Starbucks",
+  "note": "vérifié : Starbuck, le second du capitaine dans Moby-Dick"
+ },
+ {
+  "q": "Audi est un mot latin qui veut dire « ____ », la traduction du nom de famille du fondateur.",
+  "src": "https://en.wikipedia.org/wiki/Audi",
+  "note": "vérifié : Horch (écoute, en allemand) traduit en latin : audi"
+ },
+ {
+  "q": "L'oiseau bleu du logo de Twitter s'appelait ____, en l'honneur d'un joueur de basket.",
+  "src": "https://nesn.com/2011/08/twitter-co-founder-biz-stone-confirms-logos-bird-named-larry-after-larry-bird/",
+  "note": "vérifié : Biz Stone confirme que l'oiseau s'appelle Larry, pour Larry Bird"
+ },
+ {
+  "q": "Mitsubishi veut dire « trois ____ » en japonais.",
+  "src": "https://en.wikipedia.org/wiki/Mitsubishi",
+  "note": "vérifié : mitsu = trois, hishi = châtaigne d'eau / losange; souvent traduit « trois diamants »"
+ },
+ {
+  "q": "Le nom Subaru, c'est le mot japonais pour un amas d'étoiles : les ____.",
+  "src": "https://en.wikipedia.org/wiki/Subaru",
+  "note": "vérifié : Subaru = Pléiades (M45), d'où les six étoiles du logo"
+ },
+ {
+  "q": "Sur la première affiche Michelin (1898), Bibendum levait un verre rempli de ____.",
+  "src": "https://en.wikipedia.org/wiki/Michelin_Man",
+  "note": "vérifié : verre rempli de clous et de verre cassé, « Nunc est bibendum »"
+ },
+ {
+  "q": "La salade César a été inventée en 1924 à ____, au Mexique.",
+  "src": "https://en.wikipedia.org/wiki/Caesar_salad",
+  "note": "vérifié : au restaurant Caesar's de Tijuana, attribuée à Caesar Cardini"
+ },
+ {
+  "q": "La pizza hawaïenne a été inventée en Ontario par un immigrant ____.",
+  "src": "https://en.wikipedia.org/wiki/Hawaiian_pizza",
+  "note": "vérifié : Sam Panopoulos, né en Grèce, Chatham (Ontario), 1962"
+ },
+ {
+  "q": "Les biscuits chinois avec un message dedans viendraient en fait du ____.",
+  "src": "https://en.wikipedia.org/wiki/Fortune_cookie",
+  "note": "vérifié : probablement d'immigrants japonais aux É.-U., inspirés du tsujiura senbei de Kyoto"
+ },
+ {
+  "q": "Les nachos tirent leur nom du surnom de leur inventeur, qui s'appelait ____.",
+  "src": "https://en.wikipedia.org/wiki/Nachos",
+  "note": "vérifié : Ignacio « Nacho » Anaya, Piedras Negras, 1943"
+ },
+ {
+  "q": "La pêche Melba porte le nom d'une ____ d'opéra australienne.",
+  "src": "https://en.wikipedia.org/wiki/Peach_Melba",
+  "note": "vérifié : créée par Escoffier pour la soprano Nellie Melba"
+ },
+ {
+  "q": "Le carpaccio porte le nom d'un ____ vénitien.",
+  "src": "https://en.wikipedia.org/wiki/Carpaccio",
+  "note": "vérifié : nommé d'après le peintre Vittore Carpaccio (Harry's Bar, 1950)"
+ },
+ {
+  "q": "Le kopi luwak, un café hors de prix, est fait de grains récupérés dans les crottes de ____.",
+  "src": "https://en.wikipedia.org/wiki/Kopi_luwak",
+  "note": "vérifié : civette palmiste asiatique (parfois binturong)"
+ },
+ {
+  "q": "Au Japon, une tradition de Noël populaire, c'est d'aller manger chez ____.",
+  "src": "https://en.wikipedia.org/wiki/Christmas_in_Japan",
+  "note": "vérifié : coutume répandue depuis une campagne de pub des années 1970"
+ },
+ {
+  "q": "Le Popsicle a été inventé en 1905 par un garçon de ____ ans.",
+  "src": "https://en.wikipedia.org/wiki/Popsicle_(brand)",
+  "note": "vérifié : Frank Epperson, 11 ans, Oakland"
+ },
+ {
+  "q": "Les tout premiers paniers de basketball étaient des paniers à ____.",
+  "src": "https://en.wikipedia.org/wiki/James_Naismith",
+  "note": "vérifié : Naismith a accroché deux paniers à pêches à 10 pieds"
+ },
+ {
+  "q": "Quand il a été inventé, en 1895, le volleyball s'appelait la ____.",
+  "src": "https://en.wikipedia.org/wiki/Volleyball",
+  "note": "vérifié : William G. Morgan l'appelait « mintonette »"
+ },
+ {
+  "q": "Le badminton tire son nom du ____ d'un duc anglais.",
+  "src": "https://en.wikipedia.org/wiki/Badminton",
+  "note": "vérifié : Badminton House, domaine du duc de Beaufort (Gloucestershire)"
+ },
+ {
+  "q": "Au marathon olympique de 1904, le premier à franchir la ligne avait fait une partie du trajet en ____.",
+  "src": "https://en.wikipedia.org/wiki/Athletics_at_the_1904_Summer_Olympics_%E2%80%93_Men%27s_marathon",
+  "note": "vérifié : Fred Lorz a fait environ 10 milles en auto, puis a été disqualifié"
+ },
+ {
+  "q": "En 1966, la Coupe du monde de soccer, volée à Londres, a été retrouvée par un ____.",
+  "src": "https://en.wikipedia.org/wiki/Pickles_(dog)",
+  "note": "vérifié : le chien Pickles l'a trouvée dans un journal, près d'une auto"
+ },
+ {
+  "q": "Le mot « OK » viendrait d'une blague de Boston des années 1830 : « oll ____ ».",
+  "src": "https://en.wikipedia.org/wiki/Okay",
+  "note": "vérifié : abréviation de « oll korrect », Boston Morning Post, 1839"
+ },
+ {
+  "q": "Le mot « bougie » vient d'une ville réputée pour sa cire, située dans ce pays : ____.",
+  "src": "https://fr.wikipedia.org/wiki/B%C3%A9ja%C3%AFa",
+  "note": "vérifié : Béjaïa (autrefois Bougie) exportait la cire des chandelles au Moyen Âge"
+ },
+ {
+  "q": "Le mot « silhouette » vient du nom d'un ministre français des ____, sous Louis XV.",
+  "src": "https://fr.wikipedia.org/wiki/%C3%89tienne_de_Silhouette",
+  "note": "vérifié : Étienne de Silhouette, contrôleur général des finances en 1759"
+ },
+ {
+  "q": "Le mot « poubelle » vient du nom de famille d'un ____ de Paris.",
+  "src": "https://fr.wikipedia.org/wiki/Eug%C3%A8ne_Poubelle",
+  "note": "vérifié : Eugène Poubelle, préfet de la Seine, a imposé les récipients à déchets"
+ },
+ {
+  "q": "Un des plus longs noms de lieu au monde (85 lettres) désigne une ____ en Nouvelle-Zélande.",
+  "src": "https://en.wikipedia.org/wiki/Taumatawhakatangihangakoauauotamateaturipukakapikimaungahoronukupokaiwhenuakitanatahu",
+  "note": "vérifié : colline de 305 m près de Pōrangahau, nom de 85 lettres"
+ },
+ {
+  "q": "À Ivrea, en Italie, le carnaval finit en grosse bataille de ____.",
+  "src": "https://en.wikipedia.org/wiki/Battle_of_the_Oranges",
+  "note": "vérifié : bataille des oranges au carnaval d'Ivrea"
+ },
+ {
+  "q": "À Cooper's Hill, en Angleterre, des gens dévalent une colline à toute vitesse pour attraper une ____.",
+  "src": "https://en.wikipedia.org/wiki/Cooper%27s_Hill_Cheese-Rolling_and_Wake",
+  "note": "vérifié : meule de Double Gloucester de 3 à 4 kg"
+ },
+ {
+  "q": "En Espagne, à la fête d'El Colacho, des hommes déguisés en diable sautent par-dessus des ____.",
+  "src": "https://en.wikipedia.org/wiki/El_Colacho",
+  "note": "vérifié : sauts au-dessus des bébés nés dans l'année, couchés sur des matelas"
+ },
+ {
+  "q": "Au Danemark, si t'es encore célibataire à 25 ans, tes amis t'arrosent de ____.",
+  "src": "https://www.visitdenmark.com/denmark/things-do/traditions-lifestyle/danish-traditions",
+  "note": "vérifié : cannelle à 25 ans, poivre noir à 30 ans (VisitDenmark)"
+ },
+ {
+  "q": "Dans les crèches de Noël catalanes, on cache souvent un petit bonhomme en train de ____.",
+  "src": "https://en.wikipedia.org/wiki/Caganer",
+  "note": "vérifié : le caganer, figurine qui défèque, caché dans un coin de la crèche"
+ },
+ {
+  "q": "Le tsar Pierre le Grand a imposé une taxe sur les ____.",
+  "src": "https://en.wikipedia.org/wiki/Beard_tax",
+  "note": "vérifié : taxe sur la barbe dès 1698, avec un jeton comme preuve de paiement"
+ },
+ {
+  "q": "Dans un amphithéâtre romain, le vomitorium servait à ____.",
+  "src": "https://en.wikipedia.org/wiki/Vomitorium",
+  "note": "vérifié : passages pour faire sortir la foule rapidement; vomir = mythe"
+ },
+ {
+  "q": "En 1965, des astronautes ont joué « Jingle Bells » dans l'espace avec des grelots pis un ____.",
+  "src": "https://en.wikipedia.org/wiki/Jingle_Bells",
+  "note": "vérifié : Gemini 6, Schirra à l'harmonica, Stafford aux grelots"
+ },
+ {
+  "q": "L'hymne national de l'Espagne a une particularité : il a pas de ____.",
+  "src": "https://en.wikipedia.org/wiki/Marcha_Real",
+  "note": "vérifié : la Marcha Real n'a jamais eu de paroles officielles"
+ },
+ {
+  "q": "Les flamants roses sont roses à cause des ____ pis des algues qu'ils mangent.",
+  "src": "https://www.futura-sciences.com/planete/questions-reponses/oiseaux-flamant-rose-pourrait-il-perdre-couleur-jour-lendemain-k2m6-25723/",
+  "note": "vérifié : pigments venant des algues, crevettes et petits crustacés mangés"
+ },
+ {
+  "q": "Un paresseux peut retenir son souffle sous l'eau jusqu'à ____ minutes.",
+  "src": "https://www.mentalfloss.com/article/559749/facts-about-sloths",
+  "note": "vérifié : jusqu'à 40 minutes sous l'eau"
+ },
+ {
+  "q": "La longue « corne » du narval, c'est en fait une ____.",
+  "src": "https://www.si.edu/stories/understanding-narwhals-smile",
+  "note": "vérifié : la défense est une canine géante"
+ },
+ {
+  "q": "Un hibou peut tourner la tête jusqu'à ____ degrés.",
+  "src": "https://www.mentalfloss.com/animals/birds/how-can-owls-rotate-their-heads-270-degrees-without-dying",
+  "note": "vérifié : 270 degrés de chaque côté"
+ },
+ {
+  "q": "L'ornithorynque, cet animal bizarre avec un bec de canard, n'a pas d'____.",
+  "src": "https://www.iflscience.com/the-platypus-doesnt-have-a-stomach-and-probably-never-will-74164",
+  "note": "vérifié : l'ornithorynque n'a pas d'estomac (gènes perdus)"
+ },
+ {
+  "q": "Chez l'hippocampe, c'est le ____ qui porte les bébés dans sa poche.",
+  "src": "https://fr.vikidia.org/wiki/Hippocampe",
+  "note": "vérifié : la femelle pond dans la poche ventrale du mâle, qui porte les œufs"
+ },
+ {
+  "q": "Une étude a trouvé que la protéine du T. rex ressemble le plus à celle de la ____.",
+  "src": "https://www.smithsonianmag.com/science-nature/t-rex-linked-to-chickens-ostriches-180940877/",
+  "note": "vérifié : collagène du T. rex le plus proche de la poule et de l'autruche, puis l'alligator"
+ },
+ {
+  "q": "Le T. rex a vécu plus près de notre époque que de celle du ____.",
+  "src": "https://gizmodo.com/less-time-separates-us-from-t-rex-than-t-rex-from-stego-1614025559",
+  "note": "vérifié : environ 83 millions d'années entre stégosaure et T. rex, 66 entre T. rex et nous"
+ },
+ {
+  "q": "Le vrai vélociraptor était à peu près gros comme ____.",
+  "src": "https://www.nhm.ac.uk/discover/velociraptor-facts.html",
+  "note": "vérifié : taille d'une dinde, couvert de plumes"
+ },
+ {
+  "q": "Le dinosaure Dracorex hogwartsia porte le nom de l'école de ____.",
+  "src": "https://phys.org/news/2006-05-dinosaur-hogwarts-school.html",
+  "note": "vérifié : nommé en l'honneur de Poudlard (Hogwarts) de Harry Potter"
+ },
+ {
+  "q": "Une crotte de dinosaure devenue fossile, ça s'appelle un ____.",
+  "src": "https://www.universalis.fr/encyclopedie/coprolithes/",
+  "note": "vérifié : coprolithe = excrément fossilisé"
+ },
+ {
+  "q": "Saturne est tellement légère qu'elle pourrait ____ dans une baignoire géante.",
+  "src": "https://coolcosmos.ipac.caltech.edu/ask/113-Can-Saturn-really-float-on-water-",
+  "note": "vérifié : Saturne est moins dense que l'eau"
+ },
+ {
+  "q": "Sur Mars, quand le Soleil se couche, le ciel autour de lui devient ____.",
+  "src": "https://www.jpl.nasa.gov/images/pia19400-sunset-in-mars-gale-crater/",
+  "note": "vérifié : NASA/JPL, coucher de soleil bleuté autour du Soleil sur Mars"
+ },
+ {
+  "q": "Uranus est la seule planète qui tourne couchée sur le ____.",
+  "src": "https://spaceplace.nasa.gov/all-about-Uranus",
+  "note": "vérifié : NASA, seule planète qui tourne sur le côté"
+ },
+ {
+  "q": "Dans la Station spatiale, les astronautes voient ____ levers de soleil par jour.",
+  "src": "https://www.nasa.gov/image-article/year-space-crew-will-see-10944-sunrises-sunsets/",
+  "note": "vérifié : NASA, 16 levers et couchers de soleil par jour"
+ },
+ {
+  "q": "Sur Pluton, il y a une immense tache pâle en forme de ____.",
+  "src": "https://en.wikipedia.org/wiki/Tombaugh_Regio",
+  "note": "vérifié : Tombaugh Regio, surnommée le cœur de Pluton"
+ },
+ {
+  "q": "Dans l'espace, les astronautes mangent des ____ au lieu du pain, à cause des miettes.",
+  "src": "https://spacecenter.org/solving-space-tortillas/",
+  "note": "vérifié : tortillas parce qu'elles font peu de miettes"
+ },
+ {
+  "q": "En 1971, l'astronaute Alan Shepard a joué au ____ sur la Lune.",
+  "src": "https://www.smithsonianmag.com/smithsonian-institution/when-astronaut-alan-shepard-hit-golf-shot-heard-round-world-180976903/",
+  "note": "vérifié : Apollo 14, balles de golf frappées avec un fer 6 bricolé"
+ },
+ {
+  "q": "Dans la Station spatiale, on récupère de l'eau à boire dans le ____ des astronautes.",
+  "src": "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station",
+  "note": "vérifié : NASA, l'eau de l'urine est distillée, filtrée et purifiée"
+ },
+ {
+  "q": "Un éclair est environ ____ fois plus chaud que la surface du Soleil.",
+  "src": "https://weather.gov/safety/lightning-temperature",
+  "note": "vérifié : NOAA, environ 5 fois plus chaud que la surface du Soleil"
+ },
+ {
+  "q": "Le record : certains bambous poussent jusqu'à ____ en une seule journée.",
+  "src": "https://www.discoverwildlife.com/plant-facts/fastest-growing-plant",
+  "note": "vérifié : jusqu'à 91 cm par jour dans les meilleures conditions"
+ },
+ {
+  "q": "La dionée, une plante carnivore, se referme quand on touche ses poils ____ fois de suite.",
+  "src": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=113537",
+  "note": "vérifié : deux poils touchés en moins de 20 secondes"
+ },
+ {
+  "q": "Le plus gros volcan du système solaire se trouve sur ____.",
+  "src": "https://space.com/20133-olympus-mons-giant-mountain-of-mars.html",
+  "note": "vérifié : Olympus Mons, sur Mars, environ 3 fois l'Everest"
+ },
+ {
+  "q": "La Grande Tache rouge de Jupiter, c'est une ____ deux fois plus large que la Terre.",
+  "src": "https://www.nasa.gov/solar-system/jupiters-great-red-spot-a-swirling-mystery/",
+  "note": "vérifié : NASA, tempête géante deux fois plus large que la Terre"
+ },
+ {
+  "q": "Pour dire aux autres où sont les fleurs, les abeilles font une ____.",
+  "src": "https://www.universalis.fr/encyclopedie/danse-des-abeilles/",
+  "note": "vérifié : danse des abeilles (von Frisch) qui indique direction et distance"
+ },
+ {
+  "q": "Dans toute sa vie, une abeille fabrique environ ____ de miel.",
+  "src": "https://www.24matins.fr/une-cuillere-a-cafe-de-miel-est-le-travail-de-12-abeilles-sur-toute-leur-vie-1333354",
+  "note": "vérifié : 1/12 de cuillère à café (National Honey Board)"
+ },
+ {
+  "q": "Les chèvres ont des pupilles en forme de ____.",
+  "src": "https://www.smithsonianmag.com/science-nature/why-do-goats-have-rectangular-pupils-180956220/",
+  "note": "vérifié : pupilles horizontales, rectangulaires"
+ },
+ {
+  "q": "Les ancêtres des requins nageaient déjà sur Terre avant qu'il y ait des ____.",
+  "src": "https://www.livescience.com/animals/sharks/are-sharks-really-older-than-trees",
+  "note": "vérifié : poissons de type requin vers 400 millions d'années, premiers arbres vers 385"
+ },
+ {
+  "q": "La loutre de mer a une ____ sous le bras pour garder sa roche préférée.",
+  "src": "https://en.wikipedia.org/wiki/Tool_use_by_sea_otters",
+  "note": "vérifié : repli de peau sous l'aisselle pour garder pierres et nourriture"
+ },
+ {
+  "q": "Le guépard peut pas rugir, mais il peut ____ comme un chat.",
+  "src": "https://www.panthera.org/blog-post/which-big-cats-purr",
+  "note": "vérifié : seuls lion, tigre, léopard et jaguar rugissent; le guépard ronronne"
+ },
+ {
+  "q": "La langue du pic-bois est si longue qu'elle fait le tour de son ____.",
+  "src": "https://abcbirds.org/blog21/woodpecker-tongues/",
+  "note": "vérifié : langue enroulée autour de l'arrière du crâne"
+ },
+ {
+  "q": "Chaque année, la sterne arctique vole de l'Arctique jusqu'en ____, pis revient.",
+  "src": "https://www.nationalgeographic.com/animals/birds/facts/arctic-tern",
+  "note": "vérifié : voyage annuel du cercle arctique au cercle antarctique"
+ },
+ {
+  "q": "Beaucoup de papillons monarques nés au Québec passent l'hiver au ____.",
+  "src": "https://fr.davidsuzuki.org/wp-content/uploads/sites/3/2019/02/FAQ_Monarque.pdf",
+  "note": "vérifié : les monarques du Québec vont au Mexique ou en Floride"
+ },
+ {
+  "q": "Certains dinosaures avalaient des ____ pour les aider à digérer.",
+  "src": "https://museum.wa.gov.au/explore/dinosaur-discovery/stomach-stones",
+  "note": "vérifié : gastrolithes, pierres d'estomac du psittacosaure"
+ },
+ {
+  "q": "Le microraptor, un petit dinosaure à plumes, avait ____ ailes.",
+  "src": "https://www.amnh.org/explore/news-blogs/microraptor-gui-four-winged-dinosaur",
+  "note": "vérifié : AMNH, plumes aux bras et aux pattes, quatre ailes"
+ },
+ {
+  "q": "Certains dinosaures à bec de canard avaient jusqu'à ____ dents.",
+  "src": "https://hoopermuseum.earthsci.carleton.ca/hadrosaur/hadro6.html",
+  "note": "vérifié : hadrosaures, jusqu'à 1000 dents en batteries dentaires"
+ },
+ {
+  "q": "En oubliant où ils ont caché leurs glands, les écureuils ____ des chênes.",
+  "src": "https://ssec.si.edu/stemvisions-blog/why-do-squirrels-bury-nuts-and-other-mysteries",
+  "note": "vérifié : glands oubliés (jusqu'à 74 %) deviennent des chênes"
+ },
+ {
+  "q": "Les serpents attrapent les odeurs avec leur ____.",
+  "src": "https://www.livescience.com/33325-snake-flick-tongue.html",
+  "note": "vérifié : la langue amène les odeurs à l'organe de Jacobson"
+ },
+ {
+  "q": "Le mot « dinosaure » veut dire à peu près « terrible ____ ».",
+  "src": "https://wifi.nhm.ac.uk/discover/how-dinosaurs-got-their-name.html",
+  "note": "vérifié : souvent traduit par « lézard terrible » (Owen, 1842)"
+ },
+ {
+  "q": "Les cochons se roulent dans la boue parce qu'ils peuvent presque pas ____.",
+  "src": "https://www.livescience.com/32118-do-pigs-sweat.html",
+  "note": "vérifié : peu de glandes sudoripares, la boue les rafraîchit"
+ },
+ {
+  "q": "Les koalas ont des ____ presque pareilles aux nôtres.",
+  "src": "https://www.pbs.org/wgbh/nova/article/koala-fingerprints",
+  "note": "vérifié : empreintes si semblables qu'on pourrait les confondre"
+ },
+ {
+  "q": "Un escargot peut avoir plus de 10 000 ____.",
+  "src": "https://www.mentalfloss.com/animals/invertebrates/snails-have-thousands-of-teeth",
+  "note": "vérifié : entre 2000 et 15 000 dents"
+ },
+ {
+  "q": "Sous la grenouille de verre, la peau est si transparente qu'on voit battre son ____.",
+  "src": "https://www.livescience.com/59306-glass-frog-visible-heart.html",
+  "note": "vérifié : peau transparente du ventre qui montre le cœur"
+ },
+ {
+  "q": "Chez le manchot empereur, le papa garde l'œuf au chaud sur ses ____.",
+  "src": "https://www.whoi.edu/oceanus/feature/fascinating-facts-about-emperor-penguins/",
+  "note": "vérifié : le mâle couve l'œuf sur ses pieds sous un repli de peau"
+ },
+ {
+  "q": "Les hippopotames savent pas ____ : ils marchent au fond de l'eau.",
+  "src": "https://animals.sandiegozoo.org/node/111",
+  "note": "vérifié : zoo de San Diego, ne nagent ni ne flottent, marchent au fond"
+ },
+ {
+  "q": "Vu d'un avion, un arc-en-ciel peut former un ____ complet.",
+  "src": "https://www.sciencefocus.com/science/why-are-rainbows-circular-when-viewed-from-an-aeroplane",
+  "note": "vérifié : l'arc-en-ciel est un cercle, le sol cache le reste"
+ },
+ {
+  "q": "Les fourmis ont pas de ____ : l'air entre par des petits trous sur leurs côtés.",
+  "src": "https://www.sciencefocus.com/nature/how-do-ants-breathe",
+  "note": "vérifié : pas de poumons, respirent par des stigmates"
+ },
+ {
+  "q": "Un panda géant passe environ ____ heures par jour à manger.",
+  "src": "https://www.nationalgeographic.com/animals/mammals/facts/giant-panda",
+  "note": "vérifié : environ 12 heures sur 24 à manger"
+ },
+ {
+  "q": "Le plus grand désert du monde, c'est ____.",
+  "src": "https://www.livescience.com/largest-desert-on-earth",
+  "note": "vérifié : 14,2 millions de km², le plus grand désert"
+ },
+ {
+  "q": "Le plus petit os de tout ton corps est caché dans ton ____.",
+  "src": "https://en.wikipedia.org/wiki/Stapes",
+  "note": "vérifié : l'étrier (stapes), dans l'oreille moyenne, est le plus petit et le plus léger os du corps"
+ },
+ {
+  "q": "Un fermier américain a eu le hoquet sans arrêt pendant ____ ans.",
+  "src": "https://guinnessworldrecords.com/world-records/67619-longest-attack-of-hiccups",
+  "note": "vérifié : Charles Osborne (É.-U.) a eu le hoquet de 1922 à février 1990, record Guinness"
+ },
+ {
+  "q": "La corne du rhinocéros est faite de la même matière que nos ____.",
+  "src": "https://www.savetherhino.org/our-work/protecting-rhinos/what-is-rhino-horn-made-of",
+  "note": "vérifié : corne de rhino surtout en kératine, la même protéine que nos cheveux et nos ongles"
+ },
+ {
+  "q": "La machine à barbe à papa a été inventée en partie par un ____.",
+  "src": "https://en.wikipedia.org/wiki/William_Morrison_(dentist)",
+  "note": "vérifié : le dentiste William Morrison a co-inventé la machine en 1897 avec un confiseur (John C. Wharton)"
+ },
+ {
+  "q": "Les Pop Rocks pétillent dans ta bouche grâce à des bulles de ____ cachées dedans.",
+  "src": "https://en.wikipedia.org/wiki/Pop_Rocks",
+  "note": "vérifié : bulles de dioxyde de carbone sous pression libérées quand le bonbon fond"
+ },
+ {
+  "q": "Les tout premiers oursons en jujube ont été inventés en 1922 en ____.",
+  "src": "https://en.wikipedia.org/wiki/Haribo",
+  "note": "vérifié : Haribo, à Bonn (Allemagne), lance ses « ours dansants » en 1922"
+ },
+ {
+  "q": "Chez les Aztèques, les fèves de cacao servaient de ____.",
+  "src": "https://www.worldhistory.org/Chocolate_in_Mesoamerica/",
+  "note": "vérifié : utilisées comme monnaie; 1 fève = une tomate, 30 fèves = un lapin"
+ },
+ {
+  "q": "Une canneberge bien fraîche peut ____ sur le plancher.",
+  "src": "https://brunswick.ces.ncsu.edu/2023/11/cranberries-not-just-for-thanksgiving/",
+  "note": "vérifié : les canneberges les plus fraîches rebondissent d'au moins 6 pouces"
+ },
+ {
+  "q": "À Singapour, c'est interdit de vendre de la ____.",
+  "src": "https://en.wikipedia.org/wiki/Chewing_gum_sales_ban_in_Singapore",
+  "note": "vérifié : vente et importation interdites depuis 1992, sauf gommes médicales en pharmacie"
+ },
+ {
+  "q": "Le Nutella est né en Italie avec des noisettes parce que le ____ était rationné.",
+  "src": "https://en.wikipedia.org/wiki/Nutella",
+  "note": "vérifié : rationnement du cacao après la guerre au Piémont; ancêtre Supercrema gianduja (1951), Nutella en 1963"
+ },
+ {
+  "q": "M. Patate a été le tout premier jouet annoncé à la ____.",
+  "src": "https://en.wikipedia.org/wiki/Mr._Potato_Head",
+  "note": "vérifié : 30 avril 1952, premier jouet annoncé à la télévision"
+ },
+ {
+  "q": "La pâte Silly Putty est née pendant qu'on cherchait à remplacer le ____.",
+  "src": "https://en.wikipedia.org/wiki/Silly_Putty",
+  "note": "vérifié : recherche d'un substitut au caoutchouc naturel pendant la 2e Guerre, 1943"
+ },
+ {
+  "q": "Le jeu Serpents et échelles vient de l'____.",
+  "src": "https://en.wikipedia.org/wiki/Snakes_and_ladders",
+  "note": "vérifié : origine dans l'Inde ancienne, nom d'origine Moksha Patam"
+ },
+ {
+  "q": "Le jeu Trivial Pursuit a été inventé en 1979 à ____.",
+  "src": "https://www.thecanadianencyclopedia.ca/fr/article/trivial-pursuit",
+  "note": "vérifié : 15 décembre 1979, chez Chris Haney à Montréal, avec Scott Abbott (deux journalistes)"
+ },
+ {
+  "q": "La poupée Ken porte le nom du ____ de la créatrice de Barbie.",
+  "src": "https://en.wikipedia.org/wiki/Ken_Doll",
+  "note": "vérifié : Ken nommé d'après Kenneth Handler, fils de Ruth Handler (Barbie d'après sa fille)"
+ },
+ {
+  "q": "Dans son tout premier jeu, en 1981, Mario s'appelait ____.",
+  "src": "https://en.wikipedia.org/wiki/Donkey_Kong_(1981_video_game)",
+  "note": "vérifié : appelé « Jumpman » dans Donkey Kong (1981), renommé Mario plus tard"
+ },
+ {
+  "q": "Le nom Crayola vient en partie d'un mot français : ____.",
+  "src": "https://www.crayola.com/faq/your-history/where-did-the-brand-name-crayola-originate/",
+  "note": "vérifié : « craie » (français) + « ola » de oléagineux, nom trouvé par Alice Binney"
+ },
+ {
+  "q": "Les oursons en peluche « Teddy » portent le nom d'un ____ américain.",
+  "src": "https://www.nps.gov/thrb/learn/historyculture/storyofteddybear.htm",
+  "note": "vérifié : nommé d'après le président Theodore « Teddy » Roosevelt, 1902"
+ },
+ {
+  "q": "Le mot anglais « zipper » est né en 1923, sur des ____ en caoutchouc.",
+  "src": "https://en.wikipedia.org/wiki/Zipper",
+  "note": "vérifié : B.F. Goodrich a mis la fermeture sur de nouvelles bottes de caoutchouc en 1923 et l'a appelée zipper"
+ },
+ {
+  "q": "Le nom Velcro vient de deux mots français : velours pis ____.",
+  "src": "https://en.wikipedia.org/wiki/George_de_Mestral",
+  "note": "vérifié : Velcro = velours + crochet; inspiré de graines de bardane collées au poil de son chien"
+ },
+ {
+  "q": "Le premier brevet pour une pâte d'arachide a été donné en 1884 à un pharmacien de ____.",
+  "src": "https://thecanadianencyclopedia.ca/en/article/marcellus-gilmore-edson",
+  "note": "vérifié : Marcellus Gilmore Edson, pharmacien de Montréal, brevet américain no 306 727 en 1884"
+ },
+ {
+  "q": "Alexander Graham Bell voulait qu'on réponde au téléphone en disant « ____ ».",
+  "src": "https://www.npr.org/blogs/krulwich/2011/02/17/133785829/a-shockingly-short-history-of-hello",
+  "note": "vérifié : Bell voulait « ahoy »; c'est Edison qui a poussé « hello »"
+ },
+ {
+  "q": "Des joueurs de hockey ont déjà laissé leur ____ manger dans la coupe Stanley.",
+  "src": "https://en.wikipedia.org/wiki/Stanley_Cup",
+  "note": "vérifié : Clark Gillies, Sean O'Donnell et Nick Bonino ont laissé leur chien manger dans la Coupe"
+ },
+ {
+  "q": "Au début de la LNH, les gardiens de but avaient pas le droit de se ____ sur la glace.",
+  "src": "https://thepinkpuck.com/2019/01/09/this-day-in-hockey-history-january-9-1918-goalies-all-fall-down",
+  "note": "vérifié : avant le 9 janvier 1918, un gardien qui se laissait tomber était puni 3 minutes; 1re règle changée par la LNH"
+ },
+ {
+  "q": "Le sport national d'été du Canada, selon la loi, c'est la ____.",
+  "src": "https://laws-lois.justice.gc.ca/eng/acts/N-16.7/page-1.html",
+  "note": "vérifié : Loi sur les sports nationaux du Canada (1994) : hockey = hiver, crosse = été"
+ },
+ {
+  "q": "À Churchill, au Manitoba, il y a une ____ pour les ours polaires.",
+  "src": "https://en.wikipedia.org/wiki/Polar_bear_jail",
+  "note": "vérifié : centre de détention (« Polar Bear Jail ») pour ours qui s'approchent de la ville, 28 cellules"
+ },
+ {
+  "q": "Chaque année, la Nouvelle-Écosse envoie un gros sapin de Noël à la ville de ____.",
+  "src": "https://novascotia.ca/treeforboston/",
+  "note": "vérifié : sapin offert chaque année à Boston pour la remercier de son aide en 1917"
+ },
+ {
+  "q": "À Vegreville, en Alberta, il y a un ____ géant décoré, haut comme trois étages.",
+  "src": "https://en.wikipedia.org/wiki/Vegreville_egg",
+  "note": "vérifié : pysanka (œuf de Pâques ukrainien) géante, environ 9 m, trois étages et demi"
+ },
+ {
+  "q": "Le drapeau du ____ est le seul drapeau de pays qui est ni carré ni rectangulaire.",
+  "src": "https://en.wikipedia.org/wiki/Flag_of_Nepal",
+  "note": "vérifié : seul drapeau national non rectangulaire (deux triangles superposés), plus haut que large"
+ },
+ {
+  "q": "Le pays qui a le plus de fuseaux horaires au monde, c'est la ____.",
+  "src": "https://www.timeanddate.com/time/country-with-the-most-time-zones.html",
+  "note": "vérifié : France 12 fuseaux (13 avec l'heure d'été à Saint-Pierre-et-Miquelon), Russie et É.-U. 11"
+ },
+ {
+  "q": "Jusqu'en 2025, l'Islande était le seul pays au monde sans ____.",
+  "src": "https://www.livescience.com/animals/mosquitos/are-there-any-countries-with-no-mosquitoes",
+  "note": "vérifié : 3 moustiques trouvés à Kjós en octobre 2025; l'Islande était le seul pays sans moustiques"
+ },
+ {
+  "q": "L'Afrique du Sud a ____ capitales en même temps.",
+  "src": "https://www.cfr.org/blog/south-africas-three-capitals",
+  "note": "vérifié : Le Cap (parlement), Pretoria (gouvernement), Bloemfontein (justice)"
+ },
+ {
+  "q": "Aux Pays-Bas, il y a plus de ____ que d'habitants.",
+  "src": "https://www.unep.org/en/news-and-stories/story/fridayfact-netherlands-home-more-bicycles-people",
+  "note": "vérifié (ONU Environnement) : plus de 22 millions de vélos pour environ 18 millions d'habitants"
+ },
+ {
+  "q": "Le plus gros muscle de ton corps se trouve dans tes ____.",
+  "src": "https://en.wikipedia.org/wiki/Gluteus_maximus",
+  "note": "vérifié : le grand fessier est le plus gros muscle du corps humain"
+ },
+ {
+  "q": "Si on enlève un gros morceau de ton ____, il peut repousser jusqu'à sa taille normale.",
+  "src": "https://kids.frontiersin.org/articles/10.3389/frym.2017.00038",
+  "note": "vérifié : le foie repousse après une ablation partielle (un donneur vivant retrouve son foie)"
+ },
+ {
+  "q": "Les gargouillis de ton ventre ont un nom savant : des ____.",
+  "src": "https://www.futura-sciences.com/sante/definitions/medecine-borborygme-3075/",
+  "note": "vérifié : borborygme = bruit intestinal causé par les gaz qui se déplacent dans l'intestin"
+ },
+ {
+  "q": "Le chocolat au lait a été inventé en 1875 en ____.",
+  "src": "https://en.wikipedia.org/wiki/Daniel_Peter",
+  "note": "vérifié : Daniel Peter, à Vevey (Suisse), 1875-1876, avec le lait condensé d'Henri Nestlé"
+ },
+ {
+  "q": "La vraie réglisse est faite avec la ____ d'une plante.",
+  "src": "https://en.wikipedia.org/wiki/Liquorice_candy",
+  "note": "vérifié : aromatisée à l'extrait de racine de réglisse (Glycyrrhiza glabra)"
+ },
+ {
+  "q": "La compagnie qui fabrique le plus de ____ au monde, c'est LEGO.",
+  "src": "https://jalopnik.com/lego-is-actually-the-world-s-biggest-tire-manufacturer-1849396247",
+  "note": "vérifié : LEGO, plus gros fabricant de pneus (381 millions en 2010 selon Guinness, environ 306 millions/an)"
+ },
+ {
+  "q": "Le jeu de cartes Uno a été inventé en 1971 par un ____ de l'Ohio.",
+  "src": "https://en.wikipedia.org/wiki/Merle_Robbins",
+  "note": "vérifié : Merle Robbins, barbier de Reading (Ohio), 1971"
+ },
+ {
+  "q": "Le nom Jenga vient d'un mot swahili qui veut dire « ____ ».",
+  "src": "https://en.wikipedia.org/wiki/Jenga",
+  "note": "vérifié : du swahili kujenga, construire; 54 blocs"
+ },
+ {
+  "q": "Le Yahtzee vient d'un couple canadien qui y jouait sur son ____.",
+  "src": "https://amp.cbc.ca/radio/undertheinfluence/canadian-couple-rolls-the-dice-on-expensive-yacht-1.7233664",
+  "note": "vérifié (CBC) : un couple canadien l'appelait « The Yacht Game »; Edwin Lowe l'a renommé Yahtzee en 1956"
+ },
+ {
+  "q": "La boîte de conserve a été inventée presque 50 ans avant l'____.",
+  "src": "https://www.smithsonianmag.com/smart-news/why-can-opener-wasnt-invented-until-almost-50-years-after-can-180964590/",
+  "note": "vérifié : 1er ouvre-boîte breveté en 1858, presque 50 ans après la conserve; avant, marteau et ciseau"
+ },
+ {
+  "q": "Vers 1500, en Chine, les brosses à dents avaient des poils de ____.",
+  "src": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-the-toothbrush-and-when-was-it-invented/",
+  "note": "vérifié (Library of Congress) : en 1498, poils raides du cou de porc sur manche en os ou bambou"
+ },
+ {
+  "q": "Avant de devenir jaunes pour la télé, les balles de tennis étaient ____.",
+  "src": "https://www.nbcnewyork.com/news/sports/tennis/why-tennis-balls-are-yellow/5561395/",
+  "note": "vérifié : blanches ou noires avant; jaunes admises en 1972 pour la télé couleur, Wimbledon en 1986"
+ },
+ {
+  "q": "Presque toutes les pierres de curling des Olympiques viennent d'une petite ____ d'Écosse.",
+  "src": "https://olympics.com/en/news/the-remarkable-properties-and-origins-of-the-olympic-curling-stone",
+  "note": "vérifié : granit de l'île d'Ailsa Craig, environ 3,2 km de tour, au large de l'Écosse"
+ },
+ {
+  "q": "En Islande, à Noël, les enfants pas sages trouvent une ____ pourrie dans leur soulier.",
+  "src": "https://en.wikipedia.org/wiki/Yule_Lads",
+  "note": "vérifié : les 13 « pères Noël » islandais laissent un cadeau, ou une patate pourrie aux enfants désobéissants"
+ },
+ {
+  "q": "Le pays qui a le plus d'îles au monde, c'est la ____.",
+  "src": "https://science.howstuffworks.com/environmental/earth/what-country-has-the-most-islands.htm",
+  "note": "vérifié : la Suède, plus de 267 000 îles (267 570 selon le recensement de 2013)"
+ },
+ {
+  "q": "La feuille d'érable du drapeau canadien a ____ pointes.",
+  "src": "https://www.canada.ca/en/canadian-heritage/services/flag-canada-description.html",
+  "note": "vérifié : feuille stylisée à 11 pointes (un modèle à 13 pointes avait été abandonné)"
+ }
+]

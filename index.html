@@ -71,105 +71,395 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:900}
 .tv .grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:900px){.tv .grid2{grid-template-columns:minmax(0,1fr)}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e0352b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Menteries">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </head>
 <body>
 <main id="app" aria-live="polite"><div class="hero"><h1>Menteries</h1><p>Chargement…</p></div></main>
 <script src="lib/mqtt-5.17.0.min.js"></script><script src="lib/qrcode-generator-1.4.4.js"></script>
 <script>
 const BANK=[
-{q:"Les wombats font des crottes en forme de ____.",a:"cubes",x:["cube","carrés","carré"],d:"cœurs",dd:["triangles", "étoiles", "spirales"]},
-{q:"Les pieuvres ont ____ cœurs.",a:"trois",x:["3"],d:"deux",dd:["huit", "cinq", "un seul"]},
-{q:"En 1386, à Falaise en France, un ____ a été jugé pis exécuté pour meurtre.",a:"cochon",x:["porc","truie","cochons"],d:"perroquet",dd:["bouc", "âne", "coq"]},
-{q:"Le nom complet de Barbie, c'est Barbara Millicent ____.",a:"Roberts",x:[],d:"Johnson",dd:["Tremblay", "Dubois", "Anderson"]},
-{q:"Les loutres de mer se tiennent par la ____ pour pas dériver en dormant.",a:"patte",x:["main","pattes","mains"],d:"queue",dd:["nageoire", "moustache", "oreille"]},
-{q:"Le cœur d'une crevette est situé dans sa ____.",a:"tête",x:[],d:"queue",dd:["patte", "antenne", "nageoire"]},
-{q:"Le tout premier objet vendu sur eBay, c'était un ____ brisé.",a:"pointeur laser",x:["laser","pointeur"],d:"grille-pain",dd:["Game Boy", "bâton de hockey", "chandail des Expos"]},
-{q:"L'animal national de l'Écosse, c'est la ____.",a:"licorne",x:["licornes"],d:"vache des Highlands",dd:["chouette", "loutre", "biche"]},
-{q:"Le rugissement du T. rex dans Jurassic Park mélange entre autres des cris de bébé ____.",a:"éléphant",x:["éléphanteau","elephants"],d:"phoque",dd:["chameau", "dauphin", "ours"]},
-{q:"Les bébés koalas mangent les ____ de leur mère.",a:"crottes",x:["excréments","caca","selles","crotte"],d:"poils",dd:["ongles", "larmes", "peaux mortes"]},
-{q:"Les hippopotames sécrètent une espèce de sueur de couleur ____.",a:"rouge",x:["rougeâtre", "rouge orangé"],d:"bleue",dd:["verte", "violette", "argentée"],y:["orange", "rose"]},
-{q:"Un seul spaghetti, en bon italien, ça s'appelle un ____.",a:"spaghetto",x:[],d:"spaghettolo",dd:["spaghettio", "spaghettuccio", "spaghettinello"]},
-{q:"Le mot « robot » vient d'un mot tchèque qui veut dire ____.",a:"travail forcé",x:["corvée","travail","servitude","esclavage","labeur"],d:"homme de fer",dd:["machine pensante", "serviteur de métal", "jouet mécanique"]},
-{q:"En 2012, des voleurs sont partis avec pour environ 18 millions $ de ____ d'un entrepôt au Québec.",a:"sirop d'érable",x:["sirop","sirop érable"],d:"homards",dd:["fromage", "bleuets", "cartes de hockey"]},
-{q:"Il existe un vrai village au Québec qui s'appelle Saint-Louis-du-____.",a:"Ha! Ha!",x:["haha","ha ha","ha","hahaha"],d:"Bout-du-Monde",dd:["Pas-Pire", "Bout-du-Rang", "Mon-Doux"]},
-{q:"La motoneige Ski-Doo devait au départ s'appeler Ski-____.",a:"Dog",x:["chien"],d:"Boum",dd:["Doux", "Bomb", "Duck"]},
-{q:"Le métro de Montréal roule sur des ____.",a:"pneus",x:["pneu","caoutchouc","roues de caoutchouc","pneumatiques"],d:"rails magnétiques",dd:["patins", "coussins d'air", "chenilles"]},
-{q:"Le pont de Québec est le plus long pont de type ____ au monde.",a:"cantilever",x:["porte-à-faux","en porte-à-faux"],d:"suspendu",dd:["à haubans", "en arc", "flottant"]},
-{q:"Les grenouilles des bois, au Québec, peuvent ____ l'hiver pis revivre au printemps.",a:"geler",x:["congeler","se congeler","se geler","geler solide","geler au complet"],d:"dormir dans un tronc",dd:["pondre dans la neige", "migrer vers le sud", "dormir dans les cabanes à sucre"]},
-{q:"Les dents du castor sont orange à cause du ____ qu'elles contiennent.",a:"fer",x:[],d:"carotène",dd:["cuivre", "soufre", "bois"]},
-{q:"Un orignal peut ____ jusqu'à environ 6 mètres de profondeur pour manger.",a:"plonger",x:["nager sous l'eau"],d:"creuser",dd:["grimper", "hiberner", "patiner"]},
-{q:"Le code postal du père Noël au Canada, c'est ____.",a:"H0H 0H0",x:["hoh oho","h0h0h0","hohoho","ho ho ho","h0h oh0"],d:"N0E L25",dd:["X0X 0X0", "N0E 1L1", "H1H 1H1"]},
-{q:"Pendant des décennies, le Canada pis le Danemark se sont « battus » pour une île en y laissant des bouteilles de ____.",a:"whisky",x:["whiskey", "whisky canadien"],d:"sirop d'érable",dd:["bière", "vodka", "vin de bleuet"]},
-{q:"Le Canada possède environ ____ des lacs de la planète.",a:"60 %",x:["60","60%","62 %","62","soixante pour cent"],d:"25 %",dd:["10 %", "35 %", "80 %"]},
-{q:"Le Québec produit plus de ____ du sirop d'érable de la planète.",a:"70 %",x:["70","70%","soixante-dix pour cent"],d:"40 %",dd:["25 %", "15 %", "95 %"]},
-{q:"Mozart a composé un canon dont le titre veut dire, en gros, « ____ ».",a:"Lèche-moi le cul",x:["leche moi le cul","lèche-moi le derrière","leck mich im arsch","lèche moi les fesses"],d:"Ode à ma perruque",dd:["Ma poule a pondu", "Mange ta soupe", "Danse du p'tit pain"]},
-{q:"Selon son secrétaire, Beethoven comptait exactement ____ grains de café pour chaque tasse.",a:"60",x:["soixante"],d:"12",dd:["7", "100", "33"]},
-{q:"Napoléon se serait fait attaquer par une horde de ____ pendant une partie de chasse.",a:"lapins",x:["lapin"],d:"canards",dd:["écureuils", "corbeaux", "moutons"]},
-{q:"Selon des historiens romains, l'empereur Caligula voulait nommer son ____ consul.",a:"cheval",x:["chevaux"],d:"cuisinier",dd:["chien", "barbier", "perroquet"]},
-{q:"La guerre la plus courte de l'histoire, entre la Grande-Bretagne pis Zanzibar, a duré environ ____.",a:"38 minutes",x:["38 min","38","40 minutes","45 minutes"],d:"3 heures",dd:["3 jours", "12 secondes", "une semaine"]},
-{q:"En 1932, l'armée australienne a fait la guerre à des ____... pis l'a pas gagnée.",a:"émeus",x:["émeu","emus","émus"],d:"kangourous",dd:["koalas", "wombats", "crocodiles"]},
-{q:"Le Français Michel Lotito, surnommé Monsieur Mangetout, a mangé un ____ au complet.",a:"avion",x:["cessna","avion cessna"],d:"piano",dd:["autobus", "voilier", "réfrigérateur"]},
-{q:"Pendant la Deuxième Guerre, la future reine Élisabeth II a été formée comme ____.",a:"mécanicienne",x:["mécanicien", "mécano"],d:"pilote d'avion",dd:["espionne", "infirmière", "opératrice radio"],y:["conductrice", "chauffeuse", "camionneuse"]},
-{q:"Abraham Lincoln fait partie d'un temple de la renommée de la ____.",a:"lutte",x:["lutte gréco-romaine"],d:"pétanque",dd:["boxe", "quilles", "curling"]},
-{q:"L'Université d'Oxford est plus vieille que l'Empire ____.",a:"aztèque",x:["des Aztèques","aztec"],d:"romain",dd:["égyptien", "perse", "byzantin"]},
-{q:"Le papier bulle a été inventé au départ pour servir de ____.",a:"papier peint",x:["tapisserie","revêtement mural","papier-peint"],d:"emballage à pizza",dd:["matelas de chien", "semelle de soulier", "coussin de chaise"]},
-{q:"La pâte à modeler Play-Doh a commencé sa vie comme ____ pour le papier peint.",a:"nettoyant",x:["nettoyeur","produit nettoyant","produit de nettoyage"],d:"colle",dd:["pâte à biscuits", "mastic à fenêtres", "savon à vaisselle"]},
-{q:"Le nom Frisbee vient d'une compagnie du Connecticut qui vendait des ____.",a:"tartes",x:["tarte","pâtisseries"],d:"chapeaux",dd:["beignes", "crêpes", "poêles à frire"]},
-{q:"Dans les années 1830, le ketchup était vendu comme ____.",a:"médicament",x:["remède","pilules","médicaments"],d:"teinture à cheveux",dd:["colle à papier peint", "insecticide", "cire à chaussures"]},
-{q:"Au Japon, l'hôtel Henn na a déjà eu une réception tenue par des ____ robots.",a:"dinosaures",x:["dinosaure"],d:"chats",dd:["poupées", "pingouins", "samouraïs"]},
-{q:"En Suisse, c'est illégal d'avoir un seul ____, parce qu'il serait trop seul.",a:"cochon d'Inde",x:["cobaye","cochons d'inde"],d:"hamster",dd:["tortue", "serpent", "iguane"]},
-{q:"À Longyearbyen, en Norvège, c'est pratiquement interdit de se faire ____.",a:"enterrer",x:["inhumer","enterré"],d:"tatouer",dd:["couper les cheveux", "photographier", "bronzer"]},
-{q:"Pendant la Deuxième Guerre, des jeux de Monopoly envoyés aux prisonniers cachaient des ____ pour s'évader.",a:"cartes",x:["cartes géographiques", "cartes d'évasion", "plans", "cartes routières"],d:"clés de prison",dd:["couteaux", "pistolets", "pigeons voyageurs"],y:["boussoles", "limes", "argent", "vrai argent", "de l'argent"]},
-{q:"Pendant la Deuxième Guerre, les statuettes des Oscars étaient faites en ____.",a:"plâtre",x:[],d:"bois",dd:["carton", "chocolat", "verre"]},
-{q:"Les M&M's ont été créés au départ pour les ____.",a:"soldats",x:["soldat","militaires","armée"],d:"astronautes",dd:["enfants malades", "pilotes de course", "joueurs de hockey"]},
-{q:"La toute première webcam servait à surveiller une ____.",a:"cafetière",x:["machine à café","pot de café"],d:"cage de hamster",dd:["porte de garage", "boîte à lunch", "plante verte"]},
-{q:"Le premier produit scanné avec un code-barres, en 1974, c'était un paquet de ____.",a:"gomme",x:["gomme à mâcher","chewing-gum","gomme balloune","gommes"],d:"cigarettes",dd:["biscuits", "céréales", "piles"]},
-{q:"Quand elle était neuve, la statue de la Liberté était couleur ____.",a:"cuivre",x:["cuivrée"],d:"or",dd:["blanc", "noir", "argent"],y:["brune", "brun", "bronze"]},
-{q:"Les astronautes d'Apollo pouvaient pas s'assurer, alors ils signaient des ____ que leur famille pourrait vendre.",a:"autographes",x:["autographe","enveloppes","enveloppes signées"],d:"tableaux",dd:["chèques en blanc", "cartes de hockey", "photos de famille"]},
-{q:"Les premiers animaux envoyés dans l'espace par les Américains, en 1947, c'étaient des ____.",a:"mouches à fruits",x:["mouches","drosophiles","mouche à fruit","mouches à fruit"],d:"grenouilles",dd:["araignées", "hamsters", "poissons rouges"]},
-{q:"Sur Vénus, une journée dure plus longtemps qu'une ____.",a:"année",x:["année vénusienne"],d:"décennie",dd:["siècle", "vie humaine", "olympiade"]},
-{q:"La Lune s'éloigne de la Terre d'environ ____ par année.",a:"4 cm",x:["3,8 cm","3.8 cm","4 centimètres","quatre centimètres","4"],d:"1 mètre",dd:["1 km", "30 cm", "1 mm"]},
-{q:"Selon des astronautes, l'espace sent le ____.",a:"steak brûlé",x:["steak", "viande brûlée", "brûlé"],d:"pop-corn",dd:["barbe à papa", "lavande", "sapin de Noël"],y:["métal brûlé", "soudure", "métal chaud"]},
-{q:"Dans l'espace, les astronautes peuvent ____ de quelques centimètres.",a:"grandir",x:["allonger","s'allonger","rallonger"],d:"rapetisser",dd:["rétrécir des pieds", "allonger du nez", "épaissir du ventre"]},
-{q:"Dans un groupe de seulement 23 personnes, il y a environ ____ de chances que deux aient la même fête.",a:"50 %",x:["50","50%","une chance sur deux"],d:"5 %",dd:["10 %", "1 %", "99 %"]},
-{q:"Les Romains utilisaient de l'____ pour se blanchir les dents.",a:"urine",x:["pipi","pisse"],d:"huile d'olive",dd:["eau de rose", "encre", "eau bénite"]},
-{q:"Le mot « avocat » (le fruit) vient d'un mot aztèque qui veut dire ____.",a:"testicule",x:["testicules","couille","couilles"],d:"beurre vert",dd:["poire de rivière", "fruit du serpent", "pierre verte"]},
-{q:"Le mot « muscle » vient du latin et veut dire « petite ____ ».",a:"souris",x:[],d:"corde",dd:["colline", "pierre", "vague"]},
-{q:"Le mot « salaire » vient du mot latin pour le ____.",a:"sel",x:[],d:"pain",dd:["blé", "vin", "fromage"]},
-{q:"Le mot « vasistas » vient d'une question allemande qui veut dire « ____ ».",a:"Qu'est-ce que c'est?",x:["c'est quoi","c'est quoi ça","qu'est ce que c'est","quoi"],d:"Il fait-tu froid?",dd:["Où est la sortie?", "Qui a ouvert ça?", "Ferme la porte!"]},
-{q:"Le mot « canapé » vient d'un mot grec qui voulait dire ____.",a:"moustiquaire",x:["filet à moustiques","filet anti-moustiques"],d:"lit de repos",dd:["siège royal", "nid d'oiseau", "banc de bateau"]},
-{q:"Le mot « chandail » vient de l'expression « marchand d'____ ».",a:"ail",x:[],d:"habits",dd:["oignons", "huile", "étoffe"]},
-{q:"Le tissu denim tire son nom de la ville française de ____.",a:"Nîmes",x:[],d:"Denain",dd:["Dijon", "Nantes", "Dinan"]},
-{q:"Le bikini tire son nom d'un ____ du Pacifique où on testait des bombes atomiques.",a:"atoll",x:[],d:"volcan",dd:["phare", "port militaire", "village de pêcheurs"],y:["île", "archipel"]},
-{q:"Le Rubik's Cube a été inventé par un professeur d'____.",a:"architecture",x:["architecture d'intérieur"],d:"origami",dd:["mathématiques", "physique", "échecs"],y:["design"]},
-{q:"La couleur orange porte le nom du ____, pis pas l'inverse.",a:"fruit",x:["fruit orange","orange","agrume","oranger"],d:"coucher de soleil",dd:["feu", "renard", "safran"]},
-{q:"Une pomme flotte parce qu'elle contient environ 25 % d'____.",a:"air",x:[],d:"eau sucrée",dd:["eau", "huile", "alcool"]},
-{q:"Les éléphants sont un des seuls mammifères incapables de ____.",a:"sauter",x:[],d:"nager",dd:["courir", "se coucher", "éternuer"]},
-{q:"L'œil d'une autruche est plus gros que son ____.",a:"cerveau",x:["cervelle"],d:"estomac",dd:["cœur", "œuf", "pied"]},
-{q:"Le colibri est le seul oiseau capable de voler à ____.",a:"reculons",x:["reculon","l'envers","l'arrière"],d:"la verticale",dd:["la vitesse du son", "une patte", "minuit"]},
-{q:"Les chiens transpirent surtout par leurs ____.",a:"coussinets",x:["pattes","pieds","coussinet","patte"],d:"oreilles",dd:["queue", "langue", "aisselles"]},
-{q:"Sous leur fourrure blanche, les ours polaires ont la peau ____.",a:"noire",x:["noir"],d:"rose",dd:["blanche", "grise", "bleue"]},
-{q:"Les grenouilles s'aident de leurs ____ pour avaler leur nourriture.",a:"yeux",x:["œil","globes oculaires"],d:"pattes",dd:["oreilles", "narines", "queue"]},
-{q:"Pour séduire, certains manchots offrent un ____ à leur partenaire.",a:"caillou",x:["roche","pierre","galet","cailloux"],d:"poisson",dd:["plume", "coquillage", "glaçon"]},
-{q:"Les rats ____ quand on les chatouille.",a:"rient",x:["rigolent","ricanent","rire"],d:"éternuent",dd:["ronflent", "chantent", "rougissent"]},
-{q:"Les corneilles peuvent reconnaître pis se souvenir des ____ humains pendant des années.",a:"visages",x:["visage","faces","figures"],d:"numéros de porte",dd:["chapeaux", "parapluies", "lunettes"]},
-{q:"Les papillons goûtent avec leurs ____.",a:"pattes",x:["pieds","patte"],d:"ailes",dd:["yeux", "écailles", "ventre"]},
-{q:"Une girafe a autant de vertèbres dans le cou qu'un ____.",a:"humain",x:["être humain","homme"],d:"serpent",dd:["autruche", "crocodile", "cygne"]},
-{q:"Les chats peuvent pas goûter le ____.",a:"sucré",x:["sucre","goût sucré"],d:"salé",dd:["amer", "acide", "beurre"]},
-{q:"Les dauphins dorment avec un ____ ouvert.",a:"œil",x:["oeil"],d:"évent",dd:["oreille", "bouche", "nageoire"]},
-{q:"Les bananes sont légèrement ____.",a:"radioactives",x:["radioactive","radioactif"],d:"magnétiques",dd:["lumineuses", "alcoolisées", "électriques"]},
-{q:"Les noix de cajou poussent accrochées en dessous d'une ____.",a:"pomme",x:["pomme de cajou","pomme cajou"],d:"fleur",dd:["feuille", "racine", "poire"]},
-{q:"Les arachides, c'est pas des noix, c'est des ____.",a:"légumineuses",x:["légumineuse"],d:"fruits de palmier",dd:["champignons", "racines", "céréales"],y:["légumes", "pois", "fèves"]},
-{q:"Un ananas prend environ ____ à pousser.",a:"deux ans",x:["2 ans","18 mois","un an et demi","2"],d:"trois semaines",dd:["trois mois", "dix ans", "six mois"]},
-{q:"Une vache peut monter un escalier, mais a ben de la misère à le ____.",a:"descendre",x:["redescendre"],d:"voir",dd:["sentir", "compter", "nettoyer"]},
-{q:"Les étoiles de mer ont pas de ____.",a:"cerveau",x:["cervelle"],d:"bouche",dd:["estomac", "bras", "peau"],y:["sang"]},
-{q:"La méduse Turritopsis est surnommée la méduse ____.",a:"immortelle",x:["immortel","éternelle"],d:"vampire",dd:["électrique", "invisible", "fantôme"]},
-{q:"Le tardigrade, un minuscule animal, peut survivre dans ____.",a:"l'espace",x:["espace","le vide spatial","le vide"],d:"la lave",dd:["le soleil", "un volcan", "un four à pizza"]},
-{q:"Peu importe comment on s'y prend, on peut pas se ____ soi-même.",a:"chatouiller",x:[],d:"pincer",dd:["mordre", "gratter", "applaudir"]},
-{q:"La Joconde a pas de ____.",a:"sourcils",x:["sourcil"],d:"nez",dd:["bouche", "cheveux", "menton"],y:["cils"]},
-{q:"Les carottes étaient à l'origine ____.",a:"violettes",x:["mauves", "violet", "mauve", "pourpres"],d:"bleues",dd:["vertes", "argentées", "roses"],y:["jaunes"]},
-{q:"Les fraises sont pas des baies au sens botanique, mais les ____ en sont.",a:"bananes",x:["banane"],d:"cerises",dd:["framboises", "pommes", "mûres"]},
-{q:"Le Stade olympique de Montréal est surnommé le Big ____.",a:"O",x:["owe"],d:"Donut",dd:["Toaster", "Bol", "Champignon"]}
+{"q":"Les wombats font des crottes en forme de ____.","a":"cubes","x":["cube","carrés","carré"],"d":"cœurs","dd":["triangles","étoiles","spirales"],"c":"b"},
+{"q":"Les pieuvres ont ____ cœurs.","a":"trois","x":["3"],"d":"deux","dd":["huit","cinq","un seul"],"c":"b"},
+{"q":"En 1386, à Falaise en France, un ____ a été jugé pis exécuté pour meurtre.","a":"cochon","x":["porc","truie","cochons"],"d":"perroquet","dd":["bouc","âne","coq"]},
+{"q":"Le nom complet de Barbie, c'est Barbara Millicent ____.","a":"Roberts","d":"Johnson","dd":["Tremblay","Dubois","Anderson"],"c":"b"},
+{"q":"Les loutres de mer se tiennent par la ____ pour pas dériver en dormant.","a":"patte","x":["main","pattes","mains"],"d":"queue","dd":["nageoire","moustache","oreille"],"c":"b"},
+{"q":"Le cœur d'une crevette est situé dans sa ____.","a":"tête","d":"queue","dd":["patte","antenne","nageoire"],"c":"b"},
+{"q":"Le tout premier objet vendu sur eBay, c'était un ____ brisé.","a":"pointeur laser","x":["laser","pointeur"],"d":"grille-pain","dd":["Game Boy","bâton de hockey","chandail des Expos"],"c":"b"},
+{"q":"L'animal national de l'Écosse, c'est la ____.","a":"licorne","x":["licornes"],"d":"vache des Highlands","dd":["chouette","loutre","biche"],"c":"b"},
+{"q":"Le rugissement du T. rex dans Jurassic Park mélange entre autres des cris de bébé ____.","a":"éléphant","x":["éléphanteau","elephants"],"d":"phoque","dd":["chameau","dauphin","ours"],"c":"b"},
+{"q":"Les bébés koalas mangent les ____ de leur mère.","a":"crottes","x":["excréments","caca","selles","crotte"],"d":"poils","dd":["ongles","larmes","peaux mortes"],"c":"b"},
+{"q":"Les hippopotames sécrètent une espèce de sueur de couleur ____.","a":"rouge","x":["rougeâtre","rouge orangé"],"y":["orange","rose"],"d":"bleue","dd":["verte","violette","argentée"],"c":"b"},
+{"q":"Un seul spaghetti, en bon italien, ça s'appelle un ____.","a":"spaghetto","d":"spaghettolo","dd":["spaghettio","spaghettuccio","spaghettinello"],"c":"b"},
+{"q":"Le mot « robot » vient d'un mot tchèque qui veut dire ____.","a":"travail forcé","x":["corvée","travail","servitude","esclavage","labeur"],"d":"homme de fer","dd":["machine pensante","serviteur de métal","jouet mécanique"]},
+{"q":"En 2012, des voleurs sont partis avec pour environ 18 millions $ de ____ d'un entrepôt au Québec.","a":"sirop d'érable","x":["sirop","sirop érable"],"d":"homards","dd":["fromage","bleuets","cartes de hockey"]},
+{"q":"Il existe un vrai village au Québec qui s'appelle Saint-Louis-du-____.","a":"Ha! Ha!","x":["haha","ha ha","ha","hahaha"],"d":"Bout-du-Monde","dd":["Pas-Pire","Bout-du-Rang","Mon-Doux"],"c":"b"},
+{"q":"La motoneige Ski-Doo devait au départ s'appeler Ski-____.","a":"Dog","x":["chien"],"d":"Boum","dd":["Doux","Bomb","Duck"],"c":"b"},
+{"q":"Le métro de Montréal roule sur des ____.","a":"pneus","x":["pneu","caoutchouc","roues de caoutchouc","pneumatiques"],"d":"rails magnétiques","dd":["patins","coussins d'air","chenilles"],"c":"b"},
+{"q":"Le pont de Québec est le plus long pont de type ____ au monde.","a":"cantilever","x":["porte-à-faux","en porte-à-faux"],"d":"suspendu","dd":["à haubans","en arc","flottant"]},
+{"q":"Les grenouilles des bois, au Québec, peuvent ____ l'hiver pis revivre au printemps.","a":"geler","x":["congeler","se congeler","se geler","geler solide","geler au complet"],"d":"dormir dans un tronc","dd":["pondre dans la neige","migrer vers le sud","dormir dans les cabanes à sucre"],"c":"b"},
+{"q":"Les dents du castor sont orange à cause du ____ qu'elles contiennent.","a":"fer","d":"carotène","dd":["cuivre","soufre","bois"],"c":"b"},
+{"q":"Un orignal peut ____ jusqu'à environ 6 mètres de profondeur pour manger.","a":"plonger","x":["nager sous l'eau"],"d":"creuser","dd":["grimper","hiberner","patiner"],"c":"b"},
+{"q":"Le code postal du père Noël au Canada, c'est ____.","a":"H0H 0H0","x":["hoh oho","h0h0h0","hohoho","ho ho ho","h0h oh0"],"d":"N0E L25","dd":["X0X 0X0","N0E 1L1","H1H 1H1"],"c":"b"},
+{"q":"Pendant des décennies, le Canada pis le Danemark se sont « battus » pour une île en y laissant des bouteilles de ____.","a":"whisky","x":["whiskey","whisky canadien"],"d":"sirop d'érable","dd":["bière","vodka","vin de bleuet"]},
+{"q":"Le Canada possède environ ____ des lacs de la planète.","a":"60 %","x":["60","60%","62 %","62","soixante pour cent"],"d":"25 %","dd":["10 %","35 %","80 %"],"c":"b"},
+{"q":"Le Québec produit plus de ____ du sirop d'érable de la planète.","a":"70 %","x":["70","70%","soixante-dix pour cent"],"d":"40 %","dd":["25 %","15 %","95 %"],"c":"b"},
+{"q":"Mozart a composé un canon dont le titre veut dire, en gros, « ____ ».","a":"Lèche-moi le cul","x":["leche moi le cul","lèche-moi le derrière","leck mich im arsch","lèche moi les fesses"],"d":"Ode à ma perruque","dd":["Ma poule a pondu","Mange ta soupe","Danse du p'tit pain"]},
+{"q":"Selon son secrétaire, Beethoven comptait exactement ____ grains de café pour chaque tasse.","a":"60","x":["soixante"],"d":"12","dd":["7","100","33"]},
+{"q":"Napoléon se serait fait attaquer par une horde de ____ pendant une partie de chasse.","a":"lapins","x":["lapin"],"d":"canards","dd":["écureuils","corbeaux","moutons"],"c":"b"},
+{"q":"Selon des historiens romains, l'empereur Caligula voulait nommer son ____ consul.","a":"cheval","x":["chevaux"],"d":"cuisinier","dd":["chien","barbier","perroquet"]},
+{"q":"La guerre la plus courte de l'histoire, entre la Grande-Bretagne pis Zanzibar, a duré environ ____.","a":"38 minutes","x":["38 min","38","40 minutes","45 minutes"],"d":"3 heures","dd":["3 jours","12 secondes","une semaine"]},
+{"q":"En 1932, l'armée australienne a fait la guerre à des ____... pis l'a pas gagnée.","a":"émeus","x":["émeu","emus","émus"],"d":"kangourous","dd":["koalas","wombats","crocodiles"]},
+{"q":"Le Français Michel Lotito, surnommé Monsieur Mangetout, a mangé un ____ au complet.","a":"avion","x":["cessna","avion cessna"],"d":"piano","dd":["autobus","voilier","réfrigérateur"],"c":"b"},
+{"q":"Pendant la Deuxième Guerre, la future reine Élisabeth II a été formée comme ____.","a":"mécanicienne","x":["mécanicien","mécano"],"y":["conductrice","chauffeuse","camionneuse"],"d":"pilote d'avion","dd":["espionne","infirmière","opératrice radio"]},
+{"q":"Abraham Lincoln fait partie d'un temple de la renommée de la ____.","a":"lutte","x":["lutte gréco-romaine"],"d":"pétanque","dd":["boxe","quilles","curling"],"c":"b"},
+{"q":"L'Université d'Oxford est plus vieille que l'Empire ____.","a":"aztèque","x":["des Aztèques","aztec"],"d":"romain","dd":["égyptien","perse","byzantin"]},
+{"q":"Le papier bulle a été inventé au départ pour servir de ____.","a":"papier peint","x":["tapisserie","revêtement mural","papier-peint"],"d":"emballage à pizza","dd":["matelas de chien","semelle de soulier","coussin de chaise"],"c":"b"},
+{"q":"La pâte à modeler Play-Doh a commencé sa vie comme ____ pour le papier peint.","a":"nettoyant","x":["nettoyeur","produit nettoyant","produit de nettoyage"],"d":"colle","dd":["pâte à biscuits","mastic à fenêtres","savon à vaisselle"],"c":"b"},
+{"q":"Le nom Frisbee vient d'une compagnie du Connecticut qui vendait des ____.","a":"tartes","x":["tarte","pâtisseries"],"d":"chapeaux","dd":["beignes","crêpes","poêles à frire"],"c":"b"},
+{"q":"Dans les années 1830, le ketchup était vendu comme ____.","a":"médicament","x":["remède","pilules","médicaments"],"d":"teinture à cheveux","dd":["colle à papier peint","insecticide","cire à chaussures"],"c":"b"},
+{"q":"Au Japon, l'hôtel Henn na a déjà eu une réception tenue par des ____ robots.","a":"dinosaures","x":["dinosaure"],"d":"chats","dd":["poupées","pingouins","samouraïs"],"c":"b"},
+{"q":"En Suisse, c'est illégal d'avoir un seul ____, parce qu'il serait trop seul.","a":"cochon d'Inde","x":["cobaye","cochons d'inde"],"d":"hamster","dd":["tortue","serpent","iguane"],"c":"b"},
+{"q":"À Longyearbyen, en Norvège, c'est pratiquement interdit de se faire ____.","a":"enterrer","x":["inhumer","enterré"],"d":"tatouer","dd":["couper les cheveux","photographier","bronzer"]},
+{"q":"Pendant la Deuxième Guerre, des jeux de Monopoly envoyés aux prisonniers cachaient des ____ pour s'évader.","a":"cartes","x":["cartes géographiques","cartes d'évasion","plans","cartes routières"],"y":["boussoles","limes","argent","vrai argent","de l'argent"],"d":"clés de prison","dd":["couteaux","pistolets","pigeons voyageurs"]},
+{"q":"Pendant la Deuxième Guerre, les statuettes des Oscars étaient faites en ____.","a":"plâtre","d":"bois","dd":["carton","chocolat","verre"]},
+{"q":"Les M&M's ont été créés au départ pour les ____.","a":"soldats","x":["soldat","militaires","armée"],"d":"astronautes","dd":["enfants malades","pilotes de course","joueurs de hockey"],"c":"b"},
+{"q":"La toute première webcam servait à surveiller une ____.","a":"cafetière","x":["machine à café","pot de café"],"d":"cage de hamster","dd":["porte de garage","boîte à lunch","plante verte"],"c":"b"},
+{"q":"Le premier produit scanné avec un code-barres, en 1974, c'était un paquet de ____.","a":"gomme","x":["gomme à mâcher","chewing-gum","gomme balloune","gommes"],"d":"cigarettes","dd":["biscuits","céréales","piles"]},
+{"q":"Quand elle était neuve, la statue de la Liberté était couleur ____.","a":"cuivre","x":["cuivrée"],"y":["brune","brun","bronze"],"d":"or","dd":["blanc","noir","argent"],"c":"b"},
+{"q":"Les astronautes d'Apollo pouvaient pas s'assurer, alors ils signaient des ____ que leur famille pourrait vendre.","a":"autographes","x":["autographe","enveloppes","enveloppes signées"],"d":"tableaux","dd":["chèques en blanc","cartes de hockey","photos de famille"]},
+{"q":"Les premiers animaux envoyés dans l'espace par les Américains, en 1947, c'étaient des ____.","a":"mouches à fruits","x":["mouches","drosophiles","mouche à fruit","mouches à fruit"],"d":"grenouilles","dd":["araignées","hamsters","poissons rouges"],"c":"b"},
+{"q":"Sur Vénus, une journée dure plus longtemps qu'une ____.","a":"année","x":["année vénusienne"],"d":"décennie","dd":["siècle","vie humaine","olympiade"],"c":"b"},
+{"q":"La Lune s'éloigne de la Terre d'environ ____ par année.","a":"4 cm","x":["3,8 cm","3.8 cm","4 centimètres","quatre centimètres","4"],"d":"1 mètre","dd":["1 km","30 cm","1 mm"],"c":"b"},
+{"q":"Selon des astronautes, l'espace sent le ____.","a":"steak brûlé","x":["steak","viande brûlée","brûlé"],"y":["métal brûlé","soudure","métal chaud"],"d":"pop-corn","dd":["barbe à papa","lavande","sapin de Noël"],"c":"b"},
+{"q":"Dans l'espace, les astronautes peuvent ____ de quelques centimètres.","a":"grandir","x":["allonger","s'allonger","rallonger"],"d":"rapetisser","dd":["rétrécir des pieds","allonger du nez","épaissir du ventre"],"c":"b"},
+{"q":"Dans un groupe de seulement 23 personnes, il y a environ ____ de chances que deux aient la même fête.","a":"50 %","x":["50","50%","une chance sur deux"],"d":"5 %","dd":["10 %","1 %","99 %"]},
+{"q":"Les Romains utilisaient de l'____ pour se blanchir les dents.","a":"urine","x":["pipi","pisse"],"d":"huile d'olive","dd":["eau de rose","encre","eau bénite"]},
+{"q":"Le mot « avocat » (le fruit) vient d'un mot aztèque qui veut dire ____.","a":"testicule","x":["testicules","couille","couilles"],"d":"beurre vert","dd":["poire de rivière","fruit du serpent","pierre verte"]},
+{"q":"Le mot « muscle » vient du latin et veut dire « petite ____ ».","a":"souris","d":"corde","dd":["colline","pierre","vague"],"c":"b"},
+{"q":"Le mot « salaire » vient du mot latin pour le ____.","a":"sel","d":"pain","dd":["blé","vin","fromage"],"c":"b"},
+{"q":"Le mot « vasistas » vient d'une question allemande qui veut dire « ____ ».","a":"Qu'est-ce que c'est?","x":["c'est quoi","c'est quoi ça","qu'est ce que c'est","quoi"],"d":"Il fait-tu froid?","dd":["Où est la sortie?","Qui a ouvert ça?","Ferme la porte!"],"c":"b"},
+{"q":"Le mot « canapé » vient d'un mot grec qui voulait dire ____.","a":"moustiquaire","x":["filet à moustiques","filet anti-moustiques"],"d":"lit de repos","dd":["siège royal","nid d'oiseau","banc de bateau"],"c":"b"},
+{"q":"Le mot « chandail » vient de l'expression « marchand d'____ ».","a":"ail","d":"habits","dd":["oignons","huile","étoffe"],"c":"b"},
+{"q":"Le tissu denim tire son nom de la ville française de ____.","a":"Nîmes","d":"Denain","dd":["Dijon","Nantes","Dinan"]},
+{"q":"Le bikini tire son nom d'un ____ du Pacifique où on testait des bombes atomiques.","a":"atoll","y":["île","archipel"],"d":"volcan","dd":["phare","port militaire","village de pêcheurs"]},
+{"q":"Le Rubik's Cube a été inventé par un professeur d'____.","a":"architecture","x":["architecture d'intérieur"],"y":["design"],"d":"origami","dd":["mathématiques","physique","échecs"],"c":"b"},
+{"q":"La couleur orange porte le nom du ____, pis pas l'inverse.","a":"fruit","x":["fruit orange","orange","agrume","oranger"],"d":"coucher de soleil","dd":["feu","renard","safran"],"c":"b"},
+{"q":"Une pomme flotte parce qu'elle contient environ 25 % d'____.","a":"air","d":"eau sucrée","dd":["eau","huile","alcool"],"c":"b"},
+{"q":"Les éléphants sont un des seuls mammifères incapables de ____.","a":"sauter","d":"nager","dd":["courir","se coucher","éternuer"],"c":"b"},
+{"q":"L'œil d'une autruche est plus gros que son ____.","a":"cerveau","x":["cervelle"],"d":"estomac","dd":["cœur","œuf","pied"],"c":"b"},
+{"q":"Le colibri est le seul oiseau capable de voler à ____.","a":"reculons","x":["reculon","l'envers","l'arrière"],"d":"la verticale","dd":["la vitesse du son","une patte","minuit"],"c":"b"},
+{"q":"Les chiens transpirent surtout par leurs ____.","a":"coussinets","x":["pattes","pieds","coussinet","patte"],"d":"oreilles","dd":["queue","langue","aisselles"],"c":"b"},
+{"q":"Sous leur fourrure blanche, les ours polaires ont la peau ____.","a":"noire","x":["noir"],"d":"rose","dd":["blanche","grise","bleue"],"c":"b"},
+{"q":"Les grenouilles s'aident de leurs ____ pour avaler leur nourriture.","a":"yeux","x":["œil","globes oculaires"],"d":"pattes","dd":["oreilles","narines","queue"],"c":"b"},
+{"q":"Pour séduire, certains manchots offrent un ____ à leur partenaire.","a":"caillou","x":["roche","pierre","galet","cailloux"],"d":"poisson","dd":["plume","coquillage","glaçon"],"c":"b"},
+{"q":"Les rats ____ quand on les chatouille.","a":"rient","x":["rigolent","ricanent","rire"],"d":"éternuent","dd":["ronflent","chantent","rougissent"],"c":"b"},
+{"q":"Les corneilles peuvent reconnaître pis se souvenir des ____ humains pendant des années.","a":"visages","x":["visage","faces","figures"],"d":"numéros de porte","dd":["chapeaux","parapluies","lunettes"],"c":"b"},
+{"q":"Les papillons goûtent avec leurs ____.","a":"pattes","x":["pieds","patte"],"d":"ailes","dd":["yeux","écailles","ventre"],"c":"b"},
+{"q":"Une girafe a autant de vertèbres dans le cou qu'un ____.","a":"humain","x":["être humain","homme"],"d":"serpent","dd":["autruche","crocodile","cygne"],"c":"b"},
+{"q":"Les chats peuvent pas goûter le ____.","a":"sucré","x":["sucre","goût sucré"],"d":"salé","dd":["amer","acide","beurre"],"c":"b"},
+{"q":"Les dauphins dorment avec un ____ ouvert.","a":"œil","x":["oeil"],"d":"évent","dd":["oreille","bouche","nageoire"],"c":"b"},
+{"q":"Les bananes sont légèrement ____.","a":"radioactives","x":["radioactive","radioactif"],"d":"magnétiques","dd":["lumineuses","pétillantes","électriques"],"c":"b"},
+{"q":"Les noix de cajou poussent accrochées en dessous d'une ____.","a":"pomme","x":["pomme de cajou","pomme cajou"],"d":"fleur","dd":["feuille","racine","poire"],"c":"b"},
+{"q":"Les arachides, c'est pas des noix, c'est des ____.","a":"légumineuses","x":["légumineuse"],"y":["légumes","pois","fèves"],"d":"fruits de palmier","dd":["champignons","racines","céréales"],"c":"b"},
+{"q":"Un ananas prend environ ____ à pousser.","a":"deux ans","x":["2 ans","18 mois","un an et demi","2"],"d":"trois semaines","dd":["trois mois","dix ans","six mois"],"c":"b"},
+{"q":"Une vache peut monter un escalier, mais a ben de la misère à le ____.","a":"descendre","x":["redescendre"],"d":"voir","dd":["sentir","compter","nettoyer"],"c":"b"},
+{"q":"Les étoiles de mer ont pas de ____.","a":"cerveau","x":["cervelle"],"y":["sang"],"d":"bouche","dd":["estomac","bras","peau"],"c":"b"},
+{"q":"La méduse Turritopsis est surnommée la méduse ____.","a":"immortelle","x":["immortel","éternelle"],"d":"vampire","dd":["électrique","invisible","fantôme"],"c":"b"},
+{"q":"Le tardigrade, un minuscule animal, peut survivre dans ____.","a":"l'espace","x":["espace","le vide spatial","le vide"],"d":"la lave","dd":["le soleil","un volcan","un four à pizza"],"c":"b"},
+{"q":"Peu importe comment on s'y prend, on peut pas se ____ soi-même.","a":"chatouiller","d":"pincer","dd":["mordre","gratter","applaudir"],"c":"b"},
+{"q":"La Joconde a pas de ____.","a":"sourcils","x":["sourcil"],"y":["cils"],"d":"nez","dd":["bouche","cheveux","menton"],"c":"b"},
+{"q":"Les carottes étaient à l'origine ____.","a":"violettes","x":["mauves","violet","mauve","pourpres"],"y":["jaunes"],"d":"bleues","dd":["vertes","argentées","roses"],"c":"b"},
+{"q":"Les fraises sont pas des baies au sens botanique, mais les ____ en sont.","a":"bananes","x":["banane"],"d":"cerises","dd":["framboises","pommes","mûres"],"c":"b"},
+{"q":"Le Stade olympique de Montréal est surnommé le Big ____.","a":"O","x":["owe"],"d":"Donut","dd":["Toaster","Bol","Champignon"],"c":"b"},
+{"q":"Le plus gros être vivant connu sur Terre, c'est un ____ en Oregon.","a":"champignon","x":["champignons","armillaire","champignon de miel"],"d":"séquoia","dd":["chêne","lichen","récif de corail"]},
+{"q":"Le paresseux descend de son arbre environ une fois par ____, juste pour faire caca.","a":"semaine","x":["semaines"],"d":"mois","dd":["jour","année","saison"]},
+{"q":"Le sang bleu de la limule sert à tester la pureté des ____.","a":"vaccins","x":["vaccin"],"y":["médicaments","médicaments injectables","injections","dispositifs médicaux","implants"],"d":"parfums","dd":["bières","sirops d'érable","crèmes glacées"]},
+{"q":"Génétiquement, les champignons sont plus proches des ____ que des plantes.","a":"animaux","x":["animal","humains","êtres humains"],"d":"bactéries","dd":["algues","virus","roches"]},
+{"q":"L'odeur de la terre après la pluie porte un nom : le ____.","a":"pétrichor","x":["petrichor"],"d":"brumeline","dd":["terrorage","humidore","nimbulle"]},
+{"q":"L'endroit sur Terre où il tombe le plus d'éclairs, c'est un lac au ____.","a":"Venezuela","x":["Vénézuéla"],"d":"Congo","dd":["Bangladesh","Kenya","Pérou"]},
+{"q":"Mesurée de sa base au fond de l'océan, la plus haute montagne du monde est à ____.","a":"Hawaï","x":["Hawaii","Mauna Kea"],"d":"Islande","dd":["Tahiti","Japon","Chili"]},
+{"q":"L'œuf d'un kiwi peut peser jusqu'à ____ du poids de la femelle.","a":"20 %","x":["20%","vingt pour cent","le cinquième","1/5"],"d":"50 %","dd":["5 %","35 %","2 %"]},
+{"q":"Le calmar colossal a les plus gros ____ jamais étudiés chez un animal.","a":"yeux","x":["œil","oeil","oeils"],"d":"dents","dd":["oreilles","poumons","sourcils"]},
+{"q":"La pie bavarde est un des rares oiseaux capables de se reconnaître dans un ____.","a":"miroir","x":["miroirs","reflet"],"d":"dessin","dd":["photo","vidéo","portrait"]},
+{"q":"Certaines huîtres peuvent changer de ____ au cours de leur vie.","a":"sexe","x":["genre"],"d":"coquille","dd":["dents","yeux","peau"]},
+{"q":"Les cachalots font leur dodo à la ____, juste sous la surface.","a":"verticale","x":["debout","vertical"],"d":"renverse","dd":["chaîne","file","belle étoile"]},
+{"q":"Le requin du Groenland peut vivre jusqu'à environ ____ ans.","a":"400","x":["quatre cents","390","392"],"d":"150","dd":["80","1 000","250"]},
+{"q":"Une seule femelle poisson-lune peut pondre jusqu'à ____ millions d'œufs d'un coup.","a":"300","x":["trois cents"],"d":"50","dd":["1","10","20"]},
+{"q":"Pour manger, l'étoile de mer sort son ____ de son corps.","a":"estomac","x":["estomacs"],"d":"langue","dd":["cœur","squelette","intestin"]},
+{"q":"Le fameux sable blanc des plages d'Hawaï vient en bonne partie du caca du ____.","a":"poisson-perroquet","x":["poissons-perroquets","poisson perroquet"],"d":"phoque moine","dd":["tortue verte","pieuvre","requin-baleine"]},
+{"q":"Les éléphants captent les vibrations des cris d'autres éléphants à travers le sol avec leurs ____.","a":"pieds","x":["pattes","pied"],"y":["trompe"],"d":"poils","dd":["cils","ventre","queue"]},
+{"q":"Une sécrétion des glandes du castor a déjà servi à faire des arômes de ____.","a":"vanille","x":["vanille artificielle"],"y":["fraise","framboise"],"d":"menthe","dd":["banane","citron","caramel"]},
+{"q":"Certaines fourmis élèvent des ____ comme du bétail pour boire leur miellat.","a":"pucerons","x":["puceron"],"y":["cochenilles"],"d":"coccinelles","dd":["mouches","limaces","termites"]},
+{"q":"Quand elle se sent menacée, la coccinelle laisse couler un sang toxique par les ____ de ses pattes.","a":"articulations","x":["genoux","jointures","articulation"],"d":"griffes","dd":["poils","ongles","ventouses"]},
+{"q":"Certaines cigales d'Amérique du Nord passent ____ ans sous terre avant de sortir.","a":"17","x":["dix-sept"],"y":["13","treize"],"d":"30","dd":["25","40","50"]},
+{"q":"La rafflésie, la plus grosse fleur du monde, dégage une odeur de ____.","a":"viande pourrie","x":["chair pourrie","charogne","cadavre","viande en décomposition"],"d":"vieux bas","dd":["vinaigre","fromage bleu","pop-corn"]},
+{"q":"La vanille, c'est le fruit d'une plante de la famille des ____.","a":"orchidées","x":["orchidée"],"d":"palmiers","dd":["cactus","bananiers","poivriers"]},
+{"q":"Ça prend environ ____ litres d'eau d'érable pour faire un seul litre de sirop.","a":"40","x":["quarante"],"d":"10","dd":["5","15","100"]},
+{"q":"Un lichen, c'est un champignon qui vit en équipe avec une ____.","a":"algue","x":["algues"],"y":["cyanobactérie","cyanobactéries","bactérie"],"d":"mousse","dd":["fougère","fourmi","racine"]},
+{"q":"Selon une étude de Yale, la Terre compte environ ____ d'arbres.","a":"3 000 milliards","x":["trois mille milliards","3 billions","3000 milliards"],"d":"50 milliards","dd":["400 milliards","8 milliards","1 million de milliards"]},
+{"q":"Le « blob », un drôle d'organisme visqueux sans cerveau, compte près de ____ sexes.","a":"720","x":["sept cent vingt"],"d":"12","dd":["3","64","1 000"]},
+{"q":"Les éphémères adultes vivent juste quelques heures pis ont même pas de ____ qui fonctionne.","a":"bouche","x":["bouches"],"d":"cœur","dd":["ailes","yeux","pattes"]},
+{"q":"La région de Charlevoix est bâtie dans un immense cratère de ____.","a":"météorite","x":["météorites","astéroïde","impact","météore"],"d":"volcan","dd":["mine","geyser","séisme"]},
+{"q":"Le béluga est surnommé le ____ des mers à cause de ses chants.","a":"canari","x":["canaris"],"d":"pinson","dd":["merle","coucou","corbeau"]},
+{"q":"Le record de froid au Canada, environ −63 °C, a été enregistré au ____ en 1947.","a":"Yukon","x":["Snag"],"d":"Nunavut","dd":["Manitoba","Labrador","Québec"]},
+{"q":"La couleur verte des aurores boréales vient surtout de l'____.","a":"oxygène","x":["oxygene","oxygène atomique"],"d":"azote","dd":["hélium","ozone","argon"]},
+{"q":"L'okapi, avec ses pattes rayées comme un zèbre, est le plus proche parent de la ____.","a":"girafe","x":["girafes"],"d":"gazelle","dd":["antilope","chèvre","vache"]},
+{"q":"Les plus proches parents vivants de l'hippopotame, c'est les ____.","a":"baleines","x":["baleine","cétacés"],"y":["dauphins","orques","marsouins"],"d":"cochons","dd":["éléphants","rhinocéros","lamantins"]},
+{"q":"Le tatou à neuf bandes donne naissance à chaque fois à des ____ identiques.","a":"quadruplés","x":["quadruplets","quadruplées"],"d":"jumeaux","dd":["triplés","quintuplés","sextuplés"]},
+{"q":"Les chevaux sont physiquement incapables de ____.","a":"vomir","x":["vomi","régurgiter"],"y":["roter","respirer par la bouche"],"d":"nager","dd":["reculer","sauter","dormir debout"]},
+{"q":"Les yeux des rennes passent du doré l'été au ____ l'hiver.","a":"bleu","x":["bleus","bleu foncé"],"d":"rouge","dd":["noir","vert","blanc"]},
+{"q":"Le martinet noir peut rester dans les airs jusqu'à ____ mois sans jamais se poser.","a":"10","x":["dix"],"d":"3","dd":["6","18","24"]},
+{"q":"Le champignon de Paris pis le portobello, c'est la même ____.","a":"espèce","x":["espèces","sorte"],"y":["famille","genre","variété"],"d":"couleur","dd":["grosseur","âge","texture"]},
+{"q":"Les lucioles, c'est pas des mouches : c'est des ____.","a":"coléoptères","x":["coléoptère","scarabées","scarabée"],"d":"papillons de nuit","dd":["guêpes","cigales","punaises"]},
+{"q":"En 1925, Arthur Sicard, de Saint-Léonard-de-Port-Maurice, a inventé la ____.","a":"souffleuse à neige","x":["souffleuse","souffleuse à neige"],"d":"motoneige","dd":["surfaceuse","pelle à neige","tondeuse à gazon"]},
+{"q":"Le cocktail Caesar, inventé à Calgary en 1969, contient du jus de ____.","a":"palourde","x":["palourdes","clam","clams","Clamato"],"d":"maquereau","dd":["betterave","homard","citrouille"]},
+{"q":"Lord Stanley a payé la toute première coupe Stanley ____ guinées.","a":"10","x":["dix"],"d":"500","dd":["1000","50","3"]},
+{"q":"Au premier match de hockey intérieur, à Montréal en 1875, la rondelle était un bloc de ____.","a":"bois","x":["bois plat"],"d":"glace","dd":["fromage","cuir","charbon"]},
+{"q":"Le gardien Jacques Plante ____ lui-même ses propres tuques.","a":"tricotait","x":["tricoter","tricote"],"d":"cousait au fil de pêche","dd":["faisait bénir","lançait aux partisans","teignait en bleu"]},
+{"q":"Le « H » dans le logo du Canadien de Montréal veut dire ____.","a":"hockey","x":["Hockey"],"d":"Habitants","dd":["Honneur","Hochelaga","Hiver"]},
+{"q":"La ville de Vulcan, en Alberta, a une réplique géante d'un vaisseau de ____.","a":"Star Trek","x":["l'Enterprise","Enterprise"],"d":"Star Wars","dd":["Galactica","Stargate","Doctor Who"]},
+{"q":"Le village de Glendon, en Alberta, a une statue géante d'un ____ piqué sur une fourchette.","a":"pierogi","x":["perogy","pyrogy","pirogi","varenyky","pérogie"],"d":"hot-dog","dd":["cornichon","pancake","beigne"]},
+{"q":"En 1967, St. Paul, en Alberta, a construit une piste d'atterrissage pour ____.","a":"OVNI","x":["OVNIs","ovnis","soucoupes volantes","extraterrestres"],"d":"le père Noël","dd":["montgolfières","les oies","dirigeables"]},
+{"q":"Jusqu'en 2008, c'était interdit au Québec de vendre de la margarine de couleur ____.","a":"jaune","d":"rose","dd":["blanche","verte","brune"]},
+{"q":"Québec est la seule ville d'Amérique du Nord à avoir gardé ses ____.","a":"remparts","x":["murailles","fortifications","murs"],"d":"tramways","dd":["toits de chaume","catacombes","gargouilles"]},
+{"q":"Mark Twain a dit qu'à Montréal, on pouvait pas lancer une ____ sans casser une vitre d'église.","a":"brique","x":["briques"],"d":"balle de neige","dd":["rondelle","bouteille","pomme"]},
+{"q":"En 1989, Youppi! est devenu la première mascotte à se faire ____ d'un match du baseball majeur.","a":"expulser","x":["expulsé","éjecter","éjecté","sortir","renvoyer"],"d":"arrêter","dd":["suspendre","échanger","mettre à l'amende"]},
+{"q":"Les carrés ____, un dessert canadien à trois étages, portent le nom d'une ville de Colombie-Britannique.","a":"Nanaimo","d":"Kelowna","dd":["Whistler","Kamloops","Tofino"]},
+{"q":"Les ordis Macintosh d'Apple doivent leur nom à une pomme découverte en ____ en 1811.","a":"Ontario","x":["Haut-Canada","Canada","Dundela"],"d":"Écosse","dd":["Normandie","Californie","Nouvelle-Écosse"]},
+{"q":"Au Québec, on mange des pets de ____, des petits roulés de pâte à tarte à la cassonade.","a":"sœur","x":["soeur","sœurs","soeurs"],"d":"curé","dd":["moine","matante","bedeau"]},
+{"q":"À la cabane à sucre, les ____ sont des boules de pâte cuites dans le sirop d'érable bouillant.","a":"grands-pères","x":["grand-pères","grands-peres","grands-pères dans le sirop"],"d":"bonhommes","dd":["matantes","pets de loup","mononcles"]},
+{"q":"Avant d'aller au four à bois, les bagels de Montréal sont bouillis dans de l'eau avec du ____.","a":"miel","d":"sirop d'érable","dd":["thé","bière","lait"]},
+{"q":"Depuis 2012, ____ est copropriétaire du resto de smoked meat Schwartz's.","a":"Céline Dion","x":["Céline","Celine Dion"],"y":["René Angélil"],"d":"Guy Lafleur","dd":["Mario Lemieux","Gilles Vigneault","Ginette Reno"]},
+{"q":"Céline Dion est la plus jeune d'une famille de ____ enfants.","a":"14","x":["quatorze"],"d":"9","dd":["11","16","7"]},
+{"q":"Le journal de Superman s'appelait au départ le Daily Star, en hommage au ____ Star.","a":"Toronto","d":"Montreal","dd":["Winnipeg","Halifax","Vancouver"]},
+{"q":"Les plus grandes marées du monde, jusqu'à 16 mètres, sont dans la baie de ____.","a":"Fundy","d":"Chaleurs","dd":["James","Georgienne","Baffin"]},
+{"q":"Aux Territoires du Nord-Ouest, les plaques d'immatriculation ont la forme d'un ____.","a":"ours polaire","x":["ours blanc","ours"],"d":"inukshuk","dd":["castor","flocon de neige","phoque"]},
+{"q":"En 2012, la Monnaie royale canadienne a sorti un 25 cennes avec un dinosaure qui ____ dans le noir.","a":"brille","x":["luit","s'illumine","éclaire","phosphorescent"],"d":"rugit","dd":["bouge","chante","sent bon"]},
+{"q":"L'arbre emblème du Québec, c'est pas l'érable, c'est le ____ jaune.","a":"bouleau","x":["merisier"],"d":"pin","dd":["sapin","chêne","peuplier"]},
+{"q":"À Stanstead, la frontière Canada-États-Unis passe en plein milieu d'une ____.","a":"bibliothèque","x":["bibliothèque Haskell"],"y":["salle d'opéra","opéra"],"d":"église","dd":["patinoire","cabane à sucre","salle de quilles"]},
+{"q":"Le plus grand barrage de castors au monde, dans le parc Wood Buffalo, mesure presque ____ de long.","a":"800 mètres","x":["800 m","775 mètres","850 mètres"],"d":"3 kilomètres","dd":["90 mètres","300 mètres","10 kilomètres"]},
+{"q":"Sandford Fleming a eu l'idée de l'heure normale après avoir manqué son ____ en Irlande.","a":"train","d":"bateau","dd":["mariage","souper","autobus"]},
+{"q":"L'île Manitoulin, en Ontario, est la plus grande île au monde située dans un ____.","a":"lac","x":["lac d'eau douce","lac Huron"],"d":"fleuve","dd":["marais","glacier","volcan"]},
+{"q":"En 1895, l'homme fort Louis Cyr a soulevé sur son dos une plateforme avec ____ hommes dessus.","a":"18","x":["dix-huit"],"d":"6","dd":["10","25","40"]},
+{"q":"Le tout premier McDonald's ouvert en dehors des États-Unis, en 1967, était à ____.","a":"Richmond","x":["Richmond (C.-B.)","Colombie-Britannique","Canada"],"d":"Montréal","dd":["Toronto","Windsor","Mexico"]},
+{"q":"Avant d'accueillir des animaux, le Biodôme de Montréal était un ____ des Jeux de 1976.","a":"vélodrome","x":["vélodrome olympique","piste de vélo"],"d":"aréna","dd":["piscine","bassin de plongeon","centre de presse"]},
+{"q":"Le Cirque du Soleil est né en 1984 à ____.","a":"Baie-Saint-Paul","d":"Trois-Rivières","dd":["Sherbrooke","Rimouski","Saint-Hyacinthe"]},
+{"q":"Le fondateur du Cirque du Soleil, Guy Laliberté, a commencé comme ____.","a":"cracheur de feu","x":["cracheur"],"y":["accordéoniste","échassier","artiste de rue","musicien de rue"],"d":"clown de rodéo","dd":["dompteur de lions","pompier","magicien"]},
+{"q":"Le tout premier match de l'histoire de la NBA a été joué en 1946 à ____.","a":"Toronto","d":"Montréal","dd":["Chicago","Boston","Détroit"]},
+{"q":"Avant les Dodgers, Jackie Robinson a joué en 1946 pour les Royaux de ____.","a":"Montréal","x":["Montreal"],"d":"Trois-Rivières","dd":["Québec","Toronto","Ottawa"]},
+{"q":"Dans le film La guerre des tuques, le gros saint-bernard s'appelle ____.","a":"Cléo","x":["Cleo"],"d":"Bijou","dd":["Toutou","Ti-Loup","Brutus"]},
+{"q":"Dans Passe-Partout, les deux amis de Passe-Partout s'appellent Passe-Montagne pis Passe-____.","a":"Carreau","d":"Temps","dd":["Muraille","Pierre","Lune"]},
+{"q":"Iqaluit, la capitale du Nunavut, veut dire « là où il y a beaucoup de ____ ».","a":"poissons","x":["poisson"],"d":"phoques","dd":["glace","vent","caribous"]},
+{"q":"Le nom « Québec » vient d'un mot algonquin qui désigne l'endroit où le fleuve ____.","a":"se rétrécit","x":["rétrécit","devient étroit","est étroit","passage étroit"],"d":"gèle l'hiver","dd":["se divise en deux","rencontre la mer","change de couleur"]},
+{"q":"En 1972, les Bruins de Boston ont été gravés sur la coupe Stanley avec des ____ à la place des O.","a":"Q","x":["q","lettres Q"],"d":"zéros","dd":["X","D","C"]},
+{"q":"Avant de s'appeler Regina, la capitale de la Saskatchewan s'appelait « Tas d'____ ».","a":"os","x":["os de bison"],"d":"foin","dd":["roches","neige","bouse"]},
+{"q":"Avant 1974, le jour du déménagement au Québec, c'était le 1er ____.","a":"mai","d":"avril","dd":["juin","septembre","octobre"]},
+{"q":"Le nom Ottawa vient d'un mot algonquin, adawe, qui veut dire ____.","a":"commercer","x":["faire du commerce","échanger","commerce","marchander"],"d":"rivière","dd":["castor","pagayer","se rassembler"]},
+{"q":"Une capsule témoin enterrée en 1992 au pied de la croix du mont Royal doit être ouverte en ____.","a":"2142","d":"2042","dd":["2092","2017","2500"]},
+{"q":"Vu de l'espace, le réservoir Manicouagan, un ancien cratère de météorite, est surnommé « l'____ du Québec ».","a":"œil","x":["oeil"],"d":"anneau","dd":["oreille","nombril","bague"]},
+{"q":"La goélette sur la pièce canadienne de 10 cennes depuis 1937, c'est le ____.","a":"Bluenose","x":["Blue Nose"],"d":"Nonsuch","dd":["Mayflower","Grande Hermine","Hector"]},
+{"q":"Babe Ruth a frappé le tout premier circuit de sa carrière professionnelle en 1914 à ____.","a":"Toronto","d":"Montréal","dd":["Baltimore","Boston","Buffalo"]},
+{"q":"Le bowling à cinq quilles est né à Toronto vers 1909 : les clients trouvaient le jeu à dix quilles trop ____.","a":"forçant","x":["fatigant","épuisant","exigeant","forçantes","physique"],"d":"bruyant","dd":["lent","cher","compliqué"]},
+{"q":"Depuis 2017, le drapeau de Montréal a un ____ blanc pour représenter les peuples autochtones.","a":"pin","x":["pin blanc"],"d":"castor","dd":["bison","orignal","érable"]},
+{"q":"En 1947, le premier « bug » informatique officiellement noté était un vrai ____ coincé dans l'ordinateur Mark II.","a":"papillon de nuit","x":["papillon","mite","papillon de nuit (mite)","moth"],"d":"maringouin","dd":["coquerelle","grillon","perce-oreille"]},
+{"q":"Dans le premier Donkey Kong, avant d'être plombier, Mario était ____.","a":"charpentier","x":["menuisier","un charpentier"],"d":"pizzaïolo","dd":["concierge","boulanger","laveur de vitres"]},
+{"q":"Mario porte le nom du ____ de l'entrepôt de Nintendo aux États-Unis.","a":"propriétaire","x":["proprio","locateur","propriétaire (Mario Segale)"],"d":"concierge","dd":["livreur","comptable","gardien de sécurité"]},
+{"q":"Le nom Tetris combine « tétra » (quatre) pis le ____, le sport préféré de son inventeur.","a":"tennis","x":["tennis"],"d":"curling","dd":["hockey","échecs","golf"]},
+{"q":"La planète naine Pluton a été baptisée sur la suggestion d'une ____ anglaise de 11 ans.","a":"fillette","x":["petite fille","fille","écolière","jeune fille","enfant"],"d":"princesse","dd":["gardienne de phare","religieuse","astronome"]},
+{"q":"Fondée en 1889, Nintendo a commencé par fabriquer des ____.","a":"cartes à jouer","x":["cartes","jeux de cartes","cartes hanafuda"],"d":"cerfs-volants","dd":["toupies","parapluies","éventails"]},
+{"q":"Avant les cellulaires, Nokia a commencé en 1865 comme une usine de ____.","a":"pâte à papier","x":["papier","pâte","pâtes et papiers"],"d":"allumettes","dd":["skis de fond","horloges","bâtons de hockey"]},
+{"q":"Samsung a commencé en 1938 en vendant des nouilles pis du ____ séché.","a":"poisson","x":["poisson séché"],"d":"bœuf","dd":["canard","porc","phoque"]},
+{"q":"Le tout premier prototype de souris d'ordinateur, dans les années 1960, était un petit bloc de ____.","a":"bois","x":["bois franc","bloc de bois"],"d":"savon","dd":["liège","cuivre","caoutchouc"]},
+{"q":"Le tout premier texto, envoyé en décembre 1992, disait « ____ ».","a":"Merry Christmas","x":["Joyeux Noël","Merry Xmas"],"d":"Allo?","dd":["Test 1-2-3","Hello world","Bonne année"]},
+{"q":"Une technique de saut de fréquence, ancêtre du Bluetooth, a été brevetée en 1942 par une ____ d'Hollywood.","a":"actrice","x":["vedette de cinéma","star de cinéma","comédienne"],"d":"maquilleuse","dd":["danseuse","chanteuse","costumière"]},
+{"q":"L'idée des Post-it est venue à Art Fry pour garder ses signets en place dans son livre de ____.","a":"cantiques","x":["chants","chants d'église","hymnes","chorale"],"d":"recettes","dd":["comptabilité","bingo","prières"]},
+{"q":"La Super Glue a été découverte par accident en essayant de fabriquer des ____ de fusil en plastique transparent.","a":"viseurs","x":["viseur","mires","lunettes de visée"],"d":"crosses","dd":["gâchettes","étuis","balles"]},
+{"q":"Depuis les années 1970, la microchirurgie utilise de nouveau des ____ vivantes, par exemple pour rattacher des doigts.","a":"sangsues","x":["sangsue"],"d":"fourmis","dd":["araignées","limaces","abeilles"]},
+{"q":"Avant d'inventer le stéthoscope, Laennec a remarqué qu'une feuille de ____ roulée amplifiait les battements du cœur.","a":"papier","x":["papier roulé"],"d":"chou","dd":["cuivre","cuir","palmier"]},
+{"q":"Le corps humain émet de la ____, mais environ 1000 fois trop faible pour qu'on la voie.","a":"lumière","x":["lumière visible","photons"],"d":"radioactivité","dd":["musique","fumée","électricité statique"]},
+{"q":"Un bébé naissant a environ ____ os, alors qu'un adulte en a 206.","a":"300","x":["trois cents","275 à 300","275"],"d":"150","dd":["500","100","1000"]},
+{"q":"Au cours d'une journée, on peut perdre jusqu'à environ ____ de hauteur à cause de nos disques vertébraux.","a":"un pouce","x":["2,5 cm","2 cm","1 pouce","2,5 centimètres","2 centimètres"],"d":"un pied","dd":["10 cm","un mètre","5 pouces"]},
+{"q":"Ronald Wayne, le 3e cofondateur d'Apple, a revendu ses 10 % de la compagnie pour ____ $.","a":"800","x":["huit cents","800 $"],"d":"50","dd":["2 500","10 000","1 200"]},
+{"q":"Le tout premier logo d'Apple montrait ____ assis sous un pommier.","a":"Isaac Newton","x":["Newton"],"d":"Adam pis Ève","dd":["Guillaume Tell","Blanche-Neige","Steve Jobs"]},
+{"q":"Quand Jeff Bezos l'a fondée en 1994, Amazon s'appelait ____.","a":"Cadabra","x":["Cadabra Inc."],"d":"Bookzilla","dd":["Libraxa","Pagetopia","Bookworm"]},
+{"q":"La toute première vidéo YouTube montre un des cofondateurs devant des ____ au zoo.","a":"éléphants","x":["éléphant","deux éléphants"],"d":"girafes","dd":["flamants roses","gorilles","pandas"]},
+{"q":"Le Creeper de Minecraft est né d'une erreur de dimensions pendant qu'on modélisait un ____.","a":"cochon","x":["porc","cochon (pig)"],"d":"cactus","dd":["mouton","zombie","arbre"]},
+{"q":"Le créateur de Pokémon s'est inspiré de son passe-temps d'enfance : collectionner des ____.","a":"insectes","x":["insecte","bibittes","bébittes","coléoptères"],"d":"cartes de hockey","dd":["roches","timbres","coquillages"]},
+{"q":"Dans le jeu Adventure (1980), le programmeur a caché son ____ dans une pièce secrète, parce qu'Atari le créditait pas.","a":"nom","x":["nom complet","signature","nom à lui"],"d":"numéro de téléphone","dd":["salaire","adresse","CV"]},
+{"q":"En 1962, l'astronaute John Glenn a mangé dans l'espace de la compote de ____ en tube.","a":"pommes","x":["pomme"],"d":"pêches","dd":["poires","fraises","bananes"]},
+{"q":"En 2015, la NASA a laissé ses astronautes manger pour la 1re fois de la ____ poussée dans la Station spatiale.","a":"laitue","x":["laitue romaine","salade","romaine"],"d":"tomate","dd":["carotte","fraise","patate"]},
+{"q":"Les missions Apollo ont laissé sur la Lune 96 sacs remplis de ____.","a":"déchets humains","x":["caca","excréments","pipi","urine","selles","besoins","crottes"],"d":"roches terrestres","dd":["lettres d'amour","graines de fleurs","billets de 2 $"]},
+{"q":"Sur la Lune, un astronaute a lâché un marteau pis une ____ en même temps : les deux sont tombés à la même vitesse.","a":"plume","x":["plume de faucon","plume d'oiseau"],"d":"tranche de pain","dd":["balle de ping-pong","feuille de papier","banane"]},
+{"q":"Lincoln, seul président américain avec un brevet, a inventé un truc pour soulever les bateaux pognés sur des ____.","a":"bancs de sable","x":["hauts-fonds","bas-fonds","banc de sable","battures"],"d":"barrages de castors","dd":["icebergs","écluses","quais"]},
+{"q":"En 1896, un inventeur de Spokane a breveté un ____ qui saluait tout seul quand on se penchait.","a":"chapeau","x":["chapeau automatique","couvre-chef"],"d":"parapluie","dd":["monocle","gant","faux bras"]},
+{"q":"Michael Jackson détenait un brevet pour des ____ qui lui permettaient de se pencher très loin vers l'avant sans tomber.","a":"souliers","x":["chaussures","souliers antigravité","shoes"],"d":"bretelles","dd":["gants","chapeaux","ceintures"]},
+{"q":"Le magicien Houdini a breveté un ____ conçu pour qu'on puisse s'en sortir vite en cas de danger.","a":"scaphandre","x":["habit de plongée","combinaison de plongée","costume de plongeur","habit de plongeur"],"d":"coffre-fort","dd":["camisole de force","menottes","cage à oiseaux"]},
+{"q":"Mark Twain a fait environ 50 000 $ avec une de ses inventions brevetées : un ____ autocollant.","a":"album","x":["scrapbook","album de découpures","album-souvenir","album à coller"],"d":"timbre","dd":["papier peint","pansement","calendrier"]},
+{"q":"Le réveille-matin fabriqué par Levi Hutchins en 1787 pouvait sonner seulement à ____.","a":"4 h du matin","x":["4 h","4 heures","quatre heures","4 h am"],"d":"midi","dd":["6 h","5 h 30","minuit"]},
+{"q":"Le premier feu de circulation, à Londres en 1868, fonctionnait au ____... pis il a fini par exploser.","a":"gaz","x":["gaz d'éclairage"],"d":"charbon","dd":["pétrole","huile de baleine","vapeur"]},
+{"q":"Une ampoule allumée presque sans arrêt depuis 1901 se trouve dans une ____ en Californie.","a":"caserne de pompiers","x":["caserne","caserne de feu","station de pompiers","caserne d'incendie"],"d":"église","dd":["prison","bibliothèque","bar"]},
+{"q":"Le premier appareil photo numérique, bâti chez Kodak en 1975, enregistrait ses images sur une ____.","a":"cassette","x":["cassette audio","bande magnétique","cassette magnétique"],"d":"disquette","dd":["pellicule","carte perforée","disque vinyle"]},
+{"q":"Le premier cellulaire commercial, le Motorola DynaTAC, était surnommé la ____.","a":"brique","x":["brick","brique (brick phone)"],"d":"banane","dd":["botte","patate","matraque"]},
+{"q":"Le Bluetooth doit son nom à un ____ danois du 10e siècle.","a":"roi","x":["roi viking","monarque","roi Harald"],"d":"dentiste","dd":["moine","forgeron","navigateur"]},
+{"q":"Une des premières semelles Nike a été moulée dans le ____ de la famille du cofondateur.","a":"gaufrier","x":["moule à gaufres","fer à gaufres","machine à gaufres"],"d":"moule à muffins","dd":["poêle à crêpes","grille-pain","bac à glaçons"]},
+{"q":"À leur lancement en 1924, les Kleenex étaient vendus pour essuyer la ____.","a":"crème démaquillante","x":["cold cream","crème froide","crème","démaquillant","maquillage"],"d":"buée des lunettes","dd":["poussière","sueur","graisse"]},
+{"q":"Le mot « vaccin » vient de la variole de la ____, utilisée par Edward Jenner.","a":"vache","x":["vaches"],"d":"chèvre","dd":["poule","jument","brebis"]},
+{"q":"Contrairement à la légende, les dentiers de George Washington étaient pas en bois, mais entre autres en ivoire d'____.","a":"hippopotame","x":["hippo","hippopotames"],"d":"orignal","dd":["requin","rhinocéros","sanglier"]},
+{"q":"La cornée de l'œil a pas de ____ : son oxygène lui arrive par les larmes.","a":"vaisseaux sanguins","x":["vaisseaux","sang","veines","vaisseau sanguin"],"d":"nerfs","dd":["cellules","protéines","collagène"]},
+{"q":"L'hélium a été détecté dans le ____ avant d'être trouvé sur Terre.","a":"Soleil","x":["soleil","spectre du Soleil"],"d":"Lune","dd":["météorite","comète","Saturne"]},
+{"q":"Le nom du métal cobalt vient d'un mot allemand qui désignait un ____ des mines.","a":"lutin","x":["gobelin","kobold","esprit","farfadet","démon","lutin des mines"],"d":"sorcier","dd":["ours","dragon","chevalier"]},
+{"q":"En France, les urinoirs publics ont longtemps été surnommés des « ____ », d'après un empereur romain.","a":"vespasiennes","x":["vespasienne"],"d":"néronnes","dd":["césariennes","caligulettes","augustines"]},
+{"q":"Le ____, un jeu de cour d'école, a été un sport olympique de 1900 à 1920.","a":"tir à la corde","x":["souque à la corde","tir-à-la-corde"],"d":"saute-mouton","dd":["ballon-chasseur","marelle","chaise musicale"]},
+{"q":"Une médaille d'or olympique est faite à plus de 90 % de ce métal : ____.","a":"argent","x":["l'argent"],"d":"cuivre","dd":["étain","bronze","laiton"]},
+{"q":"Pierre de Coubertin, le père des Jeux modernes, a gagné une médaille d'or olympique en ____.","a":"littérature","x":["poésie"],"d":"escrime","dd":["tir à l'arc","équitation","aviron"]},
+{"q":"Un cri de douleur réutilisé dans plus de 400 films porte le nom de « cri ____ ».","a":"Wilhelm","x":["de Wilhelm"],"d":"Hollywood","dd":["Bernard","Fritz","Spielberg"]},
+{"q":"La voix de Chewbacca mélange entre autres des cris d'ours pis de ____.","a":"morse","x":["morses"],"y":["blaireau","lion","phoque"],"d":"chameau","dd":["loup","chien","cochon"]},
+{"q":"Le bourdonnement des sabres laser de Star Wars vient en partie du moteur d'un vieux ____.","a":"projecteur","x":["projecteur de films","projecteur de cinéma"],"d":"réfrigérateur","dd":["aspirateur","rasoir électrique","tondeuse"]},
+{"q":"Mickey Mouse devait au départ s'appeler ____ Mouse.","a":"Mortimer","d":"Marvin","dd":["Milton","Murphy","Max"]},
+{"q":"Le créateur de Pac-Man a raconté s'être inspiré d'une ____ à laquelle il manquait un morceau.","a":"pizza","x":["pointe de pizza"],"d":"tarte","dd":["roue de fromage","horloge","crêpe"]},
+{"q":"Le nom LEGO vient du danois et veut dire « ____ ».","a":"joue bien","x":["jouer bien","bien jouer"],"d":"petite brique","dd":["construis-moi","bloc solide","jeu d'enfant"]},
+{"q":"Häagen-Dazs a l'air d'un nom danois, mais la marque a été fondée en 1960 à ____.","a":"New York","x":["Bronx","le Bronx","New York City"],"d":"Minneapolis","dd":["Chicago","Toronto","Milwaukee"]},
+{"q":"Le nom Pepsi viendrait de la ____, une enzyme digestive qui était dans la recette.","a":"pepsine","d":"pépite","dd":["papaye","poivre","pomme"]},
+{"q":"Starbucks porte le nom d'un personnage du roman ____.","a":"Moby Dick","x":["Moby-Dick"],"d":"L'Île au trésor","dd":["Robinson Crusoé","Vingt mille lieues sous les mers","Les Misérables"]},
+{"q":"Audi est un mot latin qui veut dire « ____ », la traduction du nom de famille du fondateur.","a":"écoute","x":["écoute!","écouter","entends"],"d":"en avant","dd":["je roule","vite","or"]},
+{"q":"L'oiseau bleu du logo de Twitter s'appelait ____, en l'honneur d'un joueur de basket.","a":"Larry","d":"Michael","dd":["Kobe","Shaq","Magic"]},
+{"q":"Mitsubishi veut dire « trois ____ » en japonais.","a":"losanges","x":["diamants","losange","diamant"],"y":["châtaignes d'eau","macres"],"d":"étoiles","dd":["montagnes","flèches","rivières"]},
+{"q":"Le nom Subaru, c'est le mot japonais pour un amas d'étoiles : les ____.","a":"Pléiades","x":["Pléïades"],"d":"Gémeaux","dd":["Grande Ourse","Orion","Andromède"]},
+{"q":"Sur la première affiche Michelin (1898), Bibendum levait un verre rempli de ____.","a":"clous","x":["clou"],"y":["verre cassé","éclats de verre","tessons"],"d":"huile à moteur","dd":["bière","essence","lait"]},
+{"q":"La salade César a été inventée en 1924 à ____, au Mexique.","a":"Tijuana","d":"Acapulco","dd":["Cancún","Guadalajara","Monterrey"]},
+{"q":"La pizza hawaïenne a été inventée en Ontario par un immigrant ____.","a":"grec","x":["Grec","d'origine grecque"],"d":"italien","dd":["portugais","hawaïen","libanais"]},
+{"q":"Les biscuits chinois avec un message dedans viendraient en fait du ____.","a":"Japon","y":["États-Unis","Californie"],"d":"Vietnam","dd":["Portugal","Mexique","Danemark"]},
+{"q":"Les nachos tirent leur nom du surnom de leur inventeur, qui s'appelait ____.","a":"Ignacio","x":["Ignacio Anaya"],"d":"Ignace","dd":["Narciso","Joaquín","Anastacio"]},
+{"q":"La pêche Melba porte le nom d'une ____ d'opéra australienne.","a":"chanteuse","x":["soprano","cantatrice"],"d":"danseuse","dd":["costumière","directrice","pianiste"]},
+{"q":"Le carpaccio porte le nom d'un ____ vénitien.","a":"peintre","x":["artiste"],"d":"gondolier","dd":["doge","boucher","marchand"]},
+{"q":"Le kopi luwak, un café hors de prix, est fait de grains récupérés dans les crottes de ____.","a":"civette","x":["civettes","civette palmiste"],"y":["binturong"],"d":"chauve-souris","dd":["lémurien","porc-épic","chèvre"]},
+{"q":"Au Japon, une tradition de Noël populaire, c'est d'aller manger chez ____.","a":"PFK","x":["KFC","Kentucky","Poulet Frit Kentucky"],"d":"McDonald's","dd":["Subway","Burger King","Taco Bell"]},
+{"q":"Le Popsicle a été inventé en 1905 par un garçon de ____ ans.","a":"11","x":["onze"],"d":"8","dd":["14","16","6"]},
+{"q":"Les tout premiers paniers de basketball étaient des paniers à ____.","a":"pêches","x":["pêche"],"d":"linge","dd":["pommes","pique-nique","pain"]},
+{"q":"Quand il a été inventé, en 1895, le volleyball s'appelait la ____.","a":"mintonette","d":"balle-filet","dd":["voletta","palmette","volante"]},
+{"q":"Le badminton tire son nom du ____ d'un duc anglais.","a":"domaine","x":["château","manoir","Badminton House","maison"],"d":"chien","dd":["cheval","valet","bateau"]},
+{"q":"Au marathon olympique de 1904, le premier à franchir la ligne avait fait une partie du trajet en ____.","a":"auto","x":["voiture","automobile","char"],"d":"bicyclette","dd":["cheval","tramway","charrette"]},
+{"q":"En 1966, la Coupe du monde de soccer, volée à Londres, a été retrouvée par un ____.","a":"chien","x":["colley","chien nommé Pickles"],"d":"chauffeur de taxi","dd":["éboueur","facteur","enfant"]},
+{"q":"Le mot « OK » viendrait d'une blague de Boston des années 1830 : « oll ____ ».","a":"korrect","x":["korekt","correct"],"d":"kool","dd":["kaput","kwite","klear"]},
+{"q":"Le mot « bougie » vient d'une ville réputée pour sa cire, située dans ce pays : ____.","a":"Algérie","x":["l'Algérie"],"d":"Égypte","dd":["Italie","Grèce","Turquie"]},
+{"q":"Le mot « silhouette » vient du nom d'un ministre français des ____, sous Louis XV.","a":"Finances","x":["finances"],"d":"Armées","dd":["Beaux-Arts","Colonies","Postes"]},
+{"q":"Le mot « poubelle » vient du nom de famille d'un ____ de Paris.","a":"préfet","x":["préfet de la Seine"],"d":"éboueur","dd":["maire","boulanger","policier"]},
+{"q":"Un des plus longs noms de lieu au monde (85 lettres) désigne une ____ en Nouvelle-Zélande.","a":"colline","x":["butte"],"d":"rivière","dd":["plage","baie","ferme"]},
+{"q":"À Ivrea, en Italie, le carnaval finit en grosse bataille de ____.","a":"oranges","x":["orange"],"d":"tomates","dd":["confettis","citrons","farine"]},
+{"q":"À Cooper's Hill, en Angleterre, des gens dévalent une colline à toute vitesse pour attraper une ____.","a":"meule de fromage","x":["roue de fromage","fromage"],"d":"citrouille","dd":["poule","boule de quilles","barrique de bière"]},
+{"q":"En Espagne, à la fête d'El Colacho, des hommes déguisés en diable sautent par-dessus des ____.","a":"bébés","x":["bébé","poupons"],"d":"cochons","dd":["citrouilles","tonneaux","taureaux"]},
+{"q":"Au Danemark, si t'es encore célibataire à 25 ans, tes amis t'arrosent de ____.","a":"cannelle","d":"paprika","dd":["farine","muscade","cacao"]},
+{"q":"Dans les crèches de Noël catalanes, on cache souvent un petit bonhomme en train de ____.","a":"faire caca","x":["chier","déféquer","faire ses besoins"],"d":"dormir","dd":["jouer aux cartes","boire du vin","danser"]},
+{"q":"Le tsar Pierre le Grand a imposé une taxe sur les ____.","a":"barbes","x":["barbe"],"d":"parapluies","dd":["chats","violons","pantoufles"]},
+{"q":"Dans un amphithéâtre romain, le vomitorium servait à ____.","a":"sortir","x":["faire sortir la foule","la sortie","évacuer"],"d":"vomir","dd":["nourrir les lions","se laver","prier"]},
+{"q":"En 1965, des astronautes ont joué « Jingle Bells » dans l'espace avec des grelots pis un ____.","a":"harmonica","x":["harmonica miniature"],"d":"kazoo","dd":["ukulélé","sifflet","triangle"]},
+{"q":"L'hymne national de l'Espagne a une particularité : il a pas de ____.","a":"paroles","x":["parole","mots"],"d":"titre","dd":["trompettes","fin","mélodie"]},
+{"q":"Les flamants roses sont roses à cause des ____ pis des algues qu'ils mangent.","a":"crevettes","x":["crevette","petites crevettes"],"y":["crustacés","mollusques"],"d":"fraises","dd":["betteraves","framboises","saumons"],"c":"k"},
+{"q":"Un paresseux peut retenir son souffle sous l'eau jusqu'à ____ minutes.","a":"40","x":["quarante"],"d":"90","dd":["5","15","120"],"c":"b"},
+{"q":"La longue « corne » du narval, c'est en fait une ____.","a":"dent","x":["dent géante","canine"],"d":"moustache","dd":["narine","antenne","oreille"],"c":"b"},
+{"q":"Un hibou peut tourner la tête jusqu'à ____ degrés.","a":"270","x":["deux cent soixante-dix"],"d":"360","dd":["180","400","90"],"c":"k"},
+{"q":"L'ornithorynque, cet animal bizarre avec un bec de canard, n'a pas d'____.","a":"estomac","x":["estomacs"],"d":"orteils","dd":["os","yeux","épaules"],"c":"k"},
+{"q":"Chez l'hippocampe, c'est le ____ qui porte les bébés dans sa poche.","a":"papa","x":["mâle","père"],"d":"voisin","dd":["grand-papa","grand frère","parrain"],"c":"k"},
+{"q":"Une étude a trouvé que la protéine du T. rex ressemble le plus à celle de la ____.","a":"poule","x":["poulet"],"y":["autruche"],"d":"tortue","dd":["iguane","crocodile","grenouille"],"c":"k"},
+{"q":"Le T. rex a vécu plus près de notre époque que de celle du ____.","a":"stégosaure","x":["stegosaurus","stégosaurus"],"y":["diplodocus","brachiosaure","allosaure"],"d":"tricératops","dd":["vélociraptor","mammouth","ankylosaure"],"c":"k"},
+{"q":"Le vrai vélociraptor était à peu près gros comme ____.","a":"une dinde","x":["un dindon","dinde","dindon"],"d":"un cheval","dd":["une vache","un ours","un autobus"],"c":"k"},
+{"q":"Le dinosaure Dracorex hogwartsia porte le nom de l'école de ____.","a":"Harry Potter","x":["Poudlard","Hogwarts"],"d":"Mario","dd":["Pokémon","Bob l'éponge","Pat'Patrouille"],"c":"k"},
+{"q":"Une crotte de dinosaure devenue fossile, ça s'appelle un ____.","a":"coprolithe","x":["coprolite"],"d":"dinocaca","dd":["crottosaure","fossilo","pétrifiant"],"c":"k"},
+{"q":"Saturne est tellement légère qu'elle pourrait ____ dans une baignoire géante.","a":"flotter","x":["flotte"],"d":"fondre","dd":["rebondir","rouler","couler"],"c":"b"},
+{"q":"Sur Mars, quand le Soleil se couche, le ciel autour de lui devient ____.","a":"bleu","x":["bleus","bleuté","bleutée"],"d":"vert","dd":["violet","noir","blanc"],"c":"b"},
+{"q":"Uranus est la seule planète qui tourne couchée sur le ____.","a":"côté","x":["flanc"],"d":"dos","dd":["ventre","nez","toit"],"c":"k"},
+{"q":"Dans la Station spatiale, les astronautes voient ____ levers de soleil par jour.","a":"16","x":["seize"],"d":"3","dd":["2","8","24"],"c":"k"},
+{"q":"Sur Pluton, il y a une immense tache pâle en forme de ____.","a":"cœur","x":["coeur"],"d":"étoile","dd":["banane","bonhomme sourire","lune"],"c":"k"},
+{"q":"Dans l'espace, les astronautes mangent des ____ au lieu du pain, à cause des miettes.","a":"tortillas","x":["tortilla","wraps","wrap"],"d":"biscuits soda","dd":["bagels","biscottes","craquelins"],"c":"k"},
+{"q":"En 1971, l'astronaute Alan Shepard a joué au ____ sur la Lune.","a":"golf","d":"baseball","dd":["hockey","frisbee","soccer"],"c":"k"},
+{"q":"Dans la Station spatiale, on récupère de l'eau à boire dans le ____ des astronautes.","a":"pipi","x":["urine"],"y":["sueur"],"d":"jus d'orange","dd":["café","lait","bouillon"],"c":"b"},
+{"q":"Un éclair est environ ____ fois plus chaud que la surface du Soleil.","a":"5","x":["cinq"],"d":"2","dd":["20","50","100"],"c":"b"},
+{"q":"Le record : certains bambous poussent jusqu'à ____ en une seule journée.","a":"91 cm","x":["1 mètre","un mètre","90 cm","3 pieds","presque 1 mètre"],"d":"2 cm","dd":["10 cm","5 mètres","10 mètres"],"c":"b"},
+{"q":"La dionée, une plante carnivore, se referme quand on touche ses poils ____ fois de suite.","a":"deux","x":["2","deux fois"],"d":"trois","dd":["une","cinq","dix"],"c":"b"},
+{"q":"Le plus gros volcan du système solaire se trouve sur ____.","a":"Mars","x":["la planète Mars"],"d":"Vénus","dd":["la Lune","Jupiter","Hawaï"],"c":"k"},
+{"q":"La Grande Tache rouge de Jupiter, c'est une ____ deux fois plus large que la Terre.","a":"tempête","x":["tempêtes","ouragan","orage"],"d":"montagne","dd":["mer de lave","forêt","volcan"],"c":"k"},
+{"q":"Pour dire aux autres où sont les fleurs, les abeilles font une ____.","a":"danse","x":["danse frétillante","danse en huit"],"d":"chanson","dd":["carte","flèche","course"],"c":"k"},
+{"q":"Dans toute sa vie, une abeille fabrique environ ____ de miel.","a":"1/12 de cuillère à thé","x":["un douzième de cuillère à thé","1/12 de cuillère","un douzième de cuillère"],"d":"un pot","dd":["une tasse","une cuillère à soupe","un litre"],"c":"k"},
+{"q":"Les chèvres ont des pupilles en forme de ____.","a":"rectangle","x":["rectangles","barre horizontale","fente horizontale"],"d":"étoile","dd":["cœur","triangle","cercle"],"c":"b"},
+{"q":"Les ancêtres des requins nageaient déjà sur Terre avant qu'il y ait des ____.","a":"arbres","x":["arbre"],"y":["dinosaures","fleurs","oiseaux","mammifères","humains","forêts"],"d":"méduses","dd":["poissons","algues","coquillages"],"c":"b"},
+{"q":"La loutre de mer a une ____ sous le bras pour garder sa roche préférée.","a":"poche","x":["pochette","poche de peau"],"d":"valise","dd":["boîte à lunch","sacoche","fermeture éclair"],"c":"k"},
+{"q":"Le guépard peut pas rugir, mais il peut ____ comme un chat.","a":"ronronner","x":["ronronne"],"d":"aboyer","dd":["hennir","bêler","coasser"],"c":"k"},
+{"q":"La langue du pic-bois est si longue qu'elle fait le tour de son ____.","a":"crâne","x":["cerveau","tête"],"d":"cou","dd":["bec","ventre","aile"],"c":"b"},
+{"q":"Chaque année, la sterne arctique vole de l'Arctique jusqu'en ____, pis revient.","a":"Antarctique","x":["Antarctide"],"d":"Floride","dd":["Hawaï","Chine","Égypte"],"c":"k"},
+{"q":"Beaucoup de papillons monarques nés au Québec passent l'hiver au ____.","a":"Mexique","y":["Floride"],"d":"Nunavut","dd":["Brésil","Japon","Pérou"],"c":"k"},
+{"q":"Certains dinosaures avalaient des ____ pour les aider à digérer.","a":"roches","x":["pierres","cailloux","roche","gastrolithes"],"d":"glaçons","dd":["coquillages","bonbons durs","clous"],"c":"k"},
+{"q":"Le microraptor, un petit dinosaure à plumes, avait ____ ailes.","a":"quatre","x":["4"],"d":"six","dd":["deux","trois","huit"],"c":"k"},
+{"q":"Certains dinosaures à bec de canard avaient jusqu'à ____ dents.","a":"1 000","x":["1000","mille"],"d":"12","dd":["10","20","10 000"],"c":"k"},
+{"q":"En oubliant où ils ont caché leurs glands, les écureuils ____ des chênes.","a":"plantent","x":["font pousser","sèment"],"d":"mangent","dd":["cassent","coupent","peinturent"],"c":"k"},
+{"q":"Les serpents attrapent les odeurs avec leur ____.","a":"langue","x":["langue fourchue"],"y":["nez","narines"],"d":"queue","dd":["peau","yeux","écailles"],"c":"k"},
+{"q":"Le mot « dinosaure » veut dire à peu près « terrible ____ ».","a":"lézard","x":["lézards"],"d":"dragon","dd":["poulet","géant","monstre"],"c":"k"},
+{"q":"Les cochons se roulent dans la boue parce qu'ils peuvent presque pas ____.","a":"transpirer","x":["suer"],"d":"se laver","dd":["se gratter","nager","dormir"],"c":"k"},
+{"q":"Les koalas ont des ____ presque pareilles aux nôtres.","a":"empreintes digitales","x":["empreintes"],"d":"dents","dd":["oreilles","ongles","sourcils"],"c":"k"},
+{"q":"Un escargot peut avoir plus de 10 000 ____.","a":"dents","x":["dent","petites dents"],"d":"yeux","dd":["pattes","cheveux","cœurs"],"c":"b"},
+{"q":"Sous la grenouille de verre, la peau est si transparente qu'on voit battre son ____.","a":"cœur","x":["coeur"],"d":"cerveau","dd":["estomac","nombril","poumon"],"c":"k"},
+{"q":"Chez le manchot empereur, le papa garde l'œuf au chaud sur ses ____.","a":"pieds","x":["pattes","pieds palmés"],"d":"épaules","dd":["ailes","dos","tête"],"c":"k"},
+{"q":"Les hippopotames savent pas ____ : ils marchent au fond de l'eau.","a":"nager","x":["flotter","nager ni flotter"],"d":"plonger","dd":["courir","bâiller","dormir dans l'eau"],"c":"k"},
+{"q":"Vu d'un avion, un arc-en-ciel peut former un ____ complet.","a":"cercle","x":["rond","anneau"],"d":"carré","dd":["triangle","cœur","huit"],"c":"k"},
+{"q":"Les fourmis ont pas de ____ : l'air entre par des petits trous sur leurs côtés.","a":"poumons","x":["poumon"],"y":["nez"],"d":"cœur","dd":["pattes","bouche","cerveau"],"c":"k"},
+{"q":"Un panda géant passe environ ____ heures par jour à manger.","a":"12","x":["douze"],"y":["14","10"],"d":"2","dd":["4","1","20"],"c":"k"},
+{"q":"Le plus grand désert du monde, c'est ____.","a":"l'Antarctique","x":["Antarctique","l'Antarctide","Antarctide"],"d":"le Sahara","dd":["le désert de Gobi","l'Arizona","le Nevada"],"c":"k"},
+{"q":"Le plus petit os de tout ton corps est caché dans ton ____.","a":"oreille","x":["oreilles","oreille moyenne"],"d":"petit orteil","dd":["nez","œil","petit doigt"],"c":"k"},
+{"q":"Un fermier américain a eu le hoquet sans arrêt pendant ____ ans.","a":"68","x":["soixante-huit","67"],"d":"12","dd":["3","25","40"],"c":"k"},
+{"q":"La corne du rhinocéros est faite de la même matière que nos ____.","a":"ongles","x":["ongle"],"y":["cheveux","poils"],"d":"dents","dd":["os","oreilles","muscles"],"c":"k"},
+{"q":"La machine à barbe à papa a été inventée en partie par un ____.","a":"dentiste","x":["dentistes"],"d":"clown","dd":["boulanger","coiffeur","magicien"],"c":"k"},
+{"q":"Les Pop Rocks pétillent dans ta bouche grâce à des bulles de ____ cachées dedans.","a":"gaz carbonique","x":["dioxyde de carbone","CO2","gaz"],"d":"hélium","dd":["oxygène","azote","vapeur d'eau"],"c":"k"},
+{"q":"Les tout premiers oursons en jujube ont été inventés en 1922 en ____.","a":"Allemagne","d":"Suisse","dd":["Belgique","États-Unis","Danemark"],"c":"k"},
+{"q":"Chez les Aztèques, les fèves de cacao servaient de ____.","a":"monnaie","x":["argent","pièces de monnaie","sous"],"d":"billes pour jouer","dd":["savon","peinture pour le visage","balles de jonglerie"],"c":"k"},
+{"q":"Une canneberge bien fraîche peut ____ sur le plancher.","a":"rebondir","x":["rebondit","bondir"],"d":"changer de couleur","dd":["fondre","briller","exploser"],"c":"k"},
+{"q":"À Singapour, c'est interdit de vendre de la ____.","a":"gomme","x":["gomme à mâcher","chewing-gum","gomme balloune"],"d":"barbe à papa","dd":["crème glacée","réglisse","tire d'érable"],"c":"k"},
+{"q":"Le Nutella est né en Italie avec des noisettes parce que le ____ était rationné.","a":"cacao","x":["chocolat","fèves de cacao"],"d":"beurre d'arachide","dd":["sirop d'érable","guimauve","caramel"],"c":"k"},
+{"q":"M. Patate a été le tout premier jouet annoncé à la ____.","a":"télévision","x":["télé","TV"],"d":"radio","dd":["foire agricole","boîte de céréales","cinéma"],"c":"k"},
+{"q":"La pâte Silly Putty est née pendant qu'on cherchait à remplacer le ____.","a":"caoutchouc","x":["caoutchouc naturel"],"d":"plastique","dd":["verre","papier","chewing-gum"],"c":"k"},
+{"q":"Le jeu Serpents et échelles vient de l'____.","a":"Inde","d":"Angleterre","dd":["Chine","Égypte","Grèce"],"c":"k"},
+{"q":"Le jeu Trivial Pursuit a été inventé en 1979 à ____.","a":"Montréal","x":["Montreal"],"d":"Toronto","dd":["New York","Québec","Londres"],"c":"k"},
+{"q":"La poupée Ken porte le nom du ____ de la créatrice de Barbie.","a":"fils","x":["garçon","gars"],"d":"mari","dd":["frère","chien","voisin"],"c":"k"},
+{"q":"Dans son tout premier jeu, en 1981, Mario s'appelait ____.","a":"Jumpman","x":["Jump Man","Jump-Man"],"d":"Barrelman","dd":["Hammer Boy","Mister Moustache","Super Pépé"],"c":"k"},
+{"q":"Le nom Crayola vient en partie d'un mot français : ____.","a":"craie","x":["la craie"],"d":"crayon","dd":["cire","coloré","école"],"c":"k"},
+{"q":"Les oursons en peluche « Teddy » portent le nom d'un ____ américain.","a":"président","x":["président des États-Unis","président américain"],"d":"astronaute","dd":["chanteur","pompier","joueur de baseball"],"c":"k"},
+{"q":"Le mot anglais « zipper » est né en 1923, sur des ____ en caoutchouc.","a":"bottes","x":["bottes de pluie","couvre-chaussures","claques"],"d":"imperméables","dd":["sacs d'école","tentes","pantalons"],"c":"k"},
+{"q":"Le nom Velcro vient de deux mots français : velours pis ____.","a":"crochet","x":["crochets"],"d":"colle","dd":["crocodile","coton","crêpe"],"c":"k"},
+{"q":"Le premier brevet pour une pâte d'arachide a été donné en 1884 à un pharmacien de ____.","a":"Montréal","x":["Montreal"],"d":"Toronto","dd":["Boston","Québec","Atlanta"],"c":"k"},
+{"q":"Alexander Graham Bell voulait qu'on réponde au téléphone en disant « ____ ».","a":"Ahoy","x":["ahoy-hoy","ohé"],"d":"Allô","dd":["Bonjour la ligne","Oyé","Présent"],"c":"k"},
+{"q":"Des joueurs de hockey ont déjà laissé leur ____ manger dans la coupe Stanley.","a":"chien","x":["chiens","pitou"],"d":"chat","dd":["perroquet","poisson rouge","lapin"],"c":"k"},
+{"q":"Au début de la LNH, les gardiens de but avaient pas le droit de se ____ sur la glace.","a":"laisser tomber","x":["coucher","jeter","tomber","étendre"],"d":"moucher","dd":["asseoir pour se reposer","parler entre eux","gratter le nez"],"c":"k"},
+{"q":"Le sport national d'été du Canada, selon la loi, c'est la ____.","a":"crosse","x":["lacrosse"],"d":"balle molle","dd":["natation","pétanque","course à pied"],"c":"k"},
+{"q":"À Churchill, au Manitoba, il y a une ____ pour les ours polaires.","a":"prison","x":["jail","prison à ours","cellules"],"d":"école","dd":["piscine","garderie","patinoire"],"c":"k"},
+{"q":"Chaque année, la Nouvelle-Écosse envoie un gros sapin de Noël à la ville de ____.","a":"Boston","d":"Paris","dd":["New York","Londres","Ottawa"],"c":"k"},
+{"q":"À Vegreville, en Alberta, il y a un ____ géant décoré, haut comme trois étages.","a":"œuf de Pâques","x":["œuf","oeuf","pysanka"],"d":"bonhomme de neige","dd":["chapeau","patin","sapin de Noël"],"c":"k"},
+{"q":"Le drapeau du ____ est le seul drapeau de pays qui est ni carré ni rectangulaire.","a":"Népal","x":["Nepal"],"d":"Suisse","dd":["Bhoutan","Japon","Brésil"],"c":"k"},
+{"q":"Le pays qui a le plus de fuseaux horaires au monde, c'est la ____.","a":"France","d":"Russie","dd":["Chine","Norvège","Grande-Bretagne"],"c":"k"},
+{"q":"Jusqu'en 2025, l'Islande était le seul pays au monde sans ____.","a":"moustiques","x":["maringouins","moustique","maringouin"],"d":"araignées","dd":["mouches","abeilles","vers de terre"],"c":"k"},
+{"q":"L'Afrique du Sud a ____ capitales en même temps.","a":"trois","x":["3"],"d":"deux","dd":["quatre","cinq","sept"],"c":"k"},
+{"q":"Aux Pays-Bas, il y a plus de ____ que d'habitants.","a":"vélos","x":["bicyclettes","bicycles","vélo"],"y":["poules","poulets"],"d":"sabots","dd":["moulins à vent","ponts","bateaux"],"c":"k"},
+{"q":"Le plus gros muscle de ton corps se trouve dans tes ____.","a":"fesses","x":["fessier","fesse","foufounes","derrière","popotin"],"d":"mollets","dd":["épaules","bras","joues"],"c":"k"},
+{"q":"Si on enlève un gros morceau de ton ____, il peut repousser jusqu'à sa taille normale.","a":"foie","d":"cœur","dd":["rein","estomac","cerveau"],"c":"k"},
+{"q":"Les gargouillis de ton ventre ont un nom savant : des ____.","a":"borborygmes","x":["borborygme"],"d":"gastrophonies","dd":["ventriloquies","intestinades","grondouillis"],"c":"k"},
+{"q":"Le chocolat au lait a été inventé en 1875 en ____.","a":"Suisse","d":"Belgique","dd":["France","Angleterre","États-Unis"],"c":"k"},
+{"q":"La vraie réglisse est faite avec la ____ d'une plante.","a":"racine","x":["racines"],"d":"sève","dd":["fleur","écorce","graine"],"c":"k"},
+{"q":"La compagnie qui fabrique le plus de ____ au monde, c'est LEGO.","a":"pneus","x":["pneu"],"d":"boutons","dd":["crayons","toutous","bouchons"],"c":"k"},
+{"q":"Le jeu de cartes Uno a été inventé en 1971 par un ____ de l'Ohio.","a":"barbier","x":["coiffeur","barbière"],"d":"facteur","dd":["dentiste","pompier","boulanger"],"c":"k"},
+{"q":"Le nom Jenga vient d'un mot swahili qui veut dire « ____ ».","a":"construire","x":["bâtir","construis","kujenga"],"d":"tomber","dd":["tour","bois","attention"],"c":"k"},
+{"q":"Le Yahtzee vient d'un couple canadien qui y jouait sur son ____.","a":"yacht","x":["bateau","voilier"],"d":"balcon","dd":["train","chalet","avion"],"c":"k"},
+{"q":"La boîte de conserve a été inventée presque 50 ans avant l'____.","a":"ouvre-boîte","x":["ouvre-boîtes","ouvre-conserve"],"d":"assiette","dd":["ampoule électrique","avion","automobile"],"c":"k"},
+{"q":"Vers 1500, en Chine, les brosses à dents avaient des poils de ____.","a":"cochon","x":["porc","sanglier"],"d":"chat","dd":["mouton","écureuil","lapin"],"c":"k"},
+{"q":"Avant de devenir jaunes pour la télé, les balles de tennis étaient ____.","a":"blanches","x":["blanc","blanche"],"y":["noires"],"d":"rouges","dd":["bleues","vertes","orange"],"c":"k"},
+{"q":"Presque toutes les pierres de curling des Olympiques viennent d'une petite ____ d'Écosse.","a":"île","x":["îlot"],"d":"montagne","dd":["plage","rivière","ferme"],"c":"k"},
+{"q":"En Islande, à Noël, les enfants pas sages trouvent une ____ pourrie dans leur soulier.","a":"patate","x":["pomme de terre"],"d":"banane","dd":["pomme","carotte","clémentine"],"c":"k"},
+{"q":"Le pays qui a le plus d'îles au monde, c'est la ____.","a":"Suède","d":"Grèce","dd":["Norvège","Finlande","Croatie"],"c":"k"},
+{"q":"La feuille d'érable du drapeau canadien a ____ pointes.","a":"11","x":["onze"],"d":"13","dd":["7","9","15"],"c":"k"}
 ];
 const P2P=(()=>{
   if(self.claude?.use||typeof mqtt==='undefined')return null;
@@ -254,13 +544,30 @@ const multTxt=m=>m===3?'Finale · points ×3':m===2?'Points ×2':'Points ×1';
 const promptHTML=q=>esc(q).replace('____','<span class="blank">____</span>');
 const MAXLEN=40,MINOPT=5,ME='hote-joueur';
 const WRITE_S=80,VOTE_S=45,REVEAL_MS=4200,SCORE_S=14;
-const LSK='menteries-vues';
-function pickQs(n){
-  let seen=[];try{seen=JSON.parse(localStorage.getItem(LSK)||'[]')}catch(e){}
-  let pool=BANK.map((_,i)=>i).filter(i=>!seen.includes(i));
-  if(pool.length<n){seen=[];pool=BANK.map((_,i)=>i)}
-  const out=shuffle(pool).slice(0,n);
-  try{localStorage.setItem(LSK,JSON.stringify(seen.concat(out)))}catch(e){}
+// Catégories : le nom affiché se change ici seulement.
+const CATS={a:{n:'Entre adultes',d:'Comme d’habitude.'},k:{n:'P’tits tannants',d:'Avec des enfants de 8 à 12 ans.'}};
+const CATK=['a','k'];
+const inCat=(Q,c)=>c==='k'?(Q.c==='k'||Q.c==='b'):Q.c!=='k';
+const catTag=c=>c==='k'?`<span class="tag">${esc(CATS.k.n)}</span>`:'';
+const catRow=(c,act)=>`<p style="margin-top:16px"><b>Catégorie</b></p><div class="row">${CATK.map((k,i)=>`<button type="button" class="${(c||'a')===k?'':'alt'}" data-a="${act}" data-i="${i}">${esc(CATS[k].n)}</button>`).join('')}</div><p class="small mute">${esc(CATS[c||'a'].d)}</p>`;
+// Mémoire des questions jouées, sur l'appareil qui tient la partie : {id: date}
+const LSK='menteries-jouees',LSK_OLD='menteries-vues';
+const qid=Q=>{let h=5381;const t=norm(Q.q);for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
+let PLAYED=null;
+function loadPlayed(){
+  if(PLAYED)return PLAYED;PLAYED={};
+  try{PLAYED=JSON.parse(localStorage.getItem(LSK)||'{}')||{}}catch(e){PLAYED={}}
+  try{const o=JSON.parse(localStorage.getItem(LSK_OLD)||'null');if(Array.isArray(o)){o.forEach(i=>{const Q=BANK[i];if(Q&&!PLAYED[qid(Q)])PLAYED[qid(Q)]=1});localStorage.removeItem(LSK_OLD);savePlayed()}}catch(e){}
+  return PLAYED;
+}
+function savePlayed(){try{localStorage.setItem(LSK,JSON.stringify(PLAYED))}catch(e){}}
+function pickQs(n,cat){
+  const pl=loadPlayed();
+  const pool=shuffle(BANK.map((Q,i)=>i).filter(i=>inCat(BANK[i],cat||'a')));
+  // jamais jouées d'abord (au hasard), puis les plus anciennes
+  pool.sort((x,y)=>(pl[qid(BANK[x])]||0)-(pl[qid(BANK[y])]||0));
+  const out=shuffle(pool.slice(0,n)),now=Date.now();
+  out.forEach((i,k)=>pl[qid(BANK[i])]=now+k);savePlayed();
   return out;
 }
 // answers: [{k,t}] -> options
@@ -358,10 +665,11 @@ setup:()=>{const n=S.names||['',''];return `${topBar('<button class="ghost" styl
 ${n.length<8?`<button type="button" class="ghost" data-a="addp">+ Ajouter un joueur</button>`:''}
 <p style="margin-top:16px"><b>Longueur</b></p>
 <div class="row">${[[4,'Courte · 4'],[7,'Normale · 7'],[10,'Longue · 10']].map(([k,l])=>`<button type="button" class="${(S.len||7)===k?'':'alt'}" data-a="len" data-i="${k}">${l}</button>`).join('')}</div>
+${catRow(S.cat,'cat')}
 ${S.err?`<p class="err">${esc(S.err)}</p>`:''}
 <p style="margin-top:16px"><button type="submit">C'est parti!</button></p></form></div>`},
 
-lround:()=>{const G=S.g,Q=BANK[G.qs[G.qi]];return `${topBar(`<span class="tag">${multTxt(mult(G.qi+1,G.qs.length))}</span>`)}
+lround:()=>{const G=S.g,Q=BANK[G.qs[G.qi]];return `${topBar(`${catTag(G.cat)}<span class="tag">${multTxt(mult(G.qi+1,G.qs.length))}</span>`)}
 <p class="tag w">Question ${G.qi+1} sur ${G.qs.length}</p>
 <div class="card pop"><div class="prompt">${promptHTML(Q.q)}</div></div>
 <p>Lisez la question à voix haute. Ensuite, chacun écrit sa menterie en cachette.</p>
@@ -423,8 +731,8 @@ function winnerTxt(pl){
 
 // ---------- mode un seul téléphone ----------
 function readNames(){const n=[];for(let i=0;i<(S.names||[]).length;i++){n.push(document.getElementById('pn'+i)?.value??S.names[i])}S.names=n;return n}
-function startLocal(names,len){
-  S.g={pl:names.map(n=>({n,s:0,d:0})),qs:pickQs(len),qi:0,ph:'w',turn:0,ans:{},opts:[],votes:{},rv:[],rs:0};
+function startLocal(names,len,cat){
+  cat=cat||'a';S.g={cat,pl:names.map(n=>({n,s:0,d:0})),qs:pickQs(len,cat),qi:0,ph:'w',turn:0,ans:{},opts:[],votes:{},rv:[],rs:0};
   go('lround');
 }
 function localAfterVotes(){
@@ -450,7 +758,7 @@ async function startHost(restore,selfName){
   go('wait',{msg:'Ouverture de la salle…'});
   const room=await getRoom();
   if(!room){go('home',{err:SITE?'Impossible de charger le module de connexion. Vérifie ta connexion Internet.':'Le mode écran télé marche pas dans cette vue. Joue sur un seul téléphone, ou ouvre la page dans claude.ai.'});return}
-  H=restore||{c:newCode(),ph:'lobby',pl:[],qs:[],qn:0,tot:7,ans:{},redo:{},opts:[],votes:{},rv:[],st:0,t:0,seen:{}};
+  H=restore||{c:newCode(),ph:'lobby',pl:[],qs:[],qn:0,tot:7,cat:'a',ans:{},redo:{},opts:[],votes:{},rv:[],st:0,t:0,seen:{}};
   if(selfName&&!restore){H.self={name:selfName};H.selfPres={};H.pl.push({p:ME,n:selfName,s:0,d:0})}
   if(H.self&&!H.selfPres)H.selfPres={};
   for(let k=0;;k++){
@@ -515,7 +823,7 @@ function hostTick(){
 function hostStart(){
   if(active().length<2)return;
   H.pl=active();H.pl.forEach(p=>{p.s=0;p.d=0});
-  H.qs=pickQs(H.tot);H.qn=0;hostNextQ();
+  H.qs=pickQs(H.tot,H.cat||'a');H.qn=0;hostNextQ();
 }
 function hostNextQ(){
   if(H.qn>=H.tot){H.ph='end';pushHost();render();return}
@@ -534,7 +842,7 @@ function hostToReveal(){
 }
 function hostToScores(){H.pl.forEach(p=>p.s+=p.d);H.ph='scores';H.t=H.tmax=SCORE_S;pushHost();render()}
 function buildState(){
-  const Q=BANK[H.qs[H.qn-1]],s={c:H.c,ph:H.ph,qn:H.qn,tot:H.tot,m:mult(H.qn||1,H.tot),t:H.t,
+  const Q=BANK[H.qs[H.qn-1]],s={c:H.c,ph:H.ph,qn:H.qn,tot:H.tot,k:H.cat||'a',m:mult(H.qn||1,H.tot),t:H.t,
     pl:H.pl.map(p=>({p:p.p,n:p.n,s:p.s,d:p.d,g:p.gone?1:0,ok:H.ph==='write'?(H.ans[p.p]?1:0):H.ph==='vote'?(H.votes[p.p]!==undefined?1:0):0,x:H.redo[p.p]||0}))};
   if(Q&&H.ph!=='lobby'&&H.ph!=='end')s.q=Q.q;
   if(H.ph==='vote')s.o=H.opts.map(o=>o.t);
@@ -562,9 +870,10 @@ function hostView(){
 <div class="card"><h2>Rejoignez la partie</h2>${SITE?`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div id="qr" style="background:#fff;padding:10px;border-radius:12px;line-height:0"></div><p style="flex:1 1 200px">Scannez le code avec votre cell, ou allez sur <b>${esc(location.host+location.pathname.replace(/index\.html$/,''))}</b>, touchez <b>Rejoindre</b> et entrez :</p></div>`:'<p>Sur votre cell, ouvrez cette même page, touchez <b>Rejoindre avec un code</b> et entrez :</p>'}<div class="big" style="color:var(--bad)">${esc(H.c)}</div>
 <p class="mute">${active().length} joueur${active().length>1?'s':''} sur 8 · minimum 2</p><div class="pl" style="color:var(--ink)">${active().map(p=>`<span class="chip" style="background:var(--yel);color:var(--yel-ink)">${esc(p.n)}</span>`).join('')||'<span class="mute">En attente de joueurs…</span>'}</div>
 <p><b>Longueur</b></p><div class="row">${[4,7,10].map(k=>`<button class="${H.tot===k?'':'alt'}" data-a="htot" data-i="${k}">${k} questions</button>`).join('')}</div>
+${catRow(H.cat,'hcat')}
 <p style="margin-top:14px"><button data-a="hstart" ${active().length<2?'disabled':''}>Partir la partie</button></p>
 ${SITE?'<p class="small mute">Gardez cet écran ouvert et allumé pendant toute la partie.</p>':'<p class="small mute">Chaque joueur doit être connecté à Claude et invité sur cette page (bouton Partager).</p>'}</div></div>`;
-  if(H.ph==='write'||H.ph==='vote')return `${topBar(code)}<p class="tag w">Question ${H.qn}/${H.tot} · ${multTxt(mult(H.qn,H.tot))}</p>
+  if(H.ph==='write'||H.ph==='vote')return `${topBar(catTag(H.cat)+code)}<p class="tag w">Question ${H.qn}/${H.tot} · ${multTxt(mult(H.qn,H.tot))}</p>
 <div class="card pop"><div class="prompt">${promptHTML(Q.q)}</div></div>
 <div class="bar"><i id="tbar" style="width:${100*H.t/H.tmax}%"></i></div>
 <p class="disp" style="font-size:26px">${H.ph==='write'?'Écrivez vos menteries sur vos cells!':'Votez pour la vraie réponse!'} <span id="tsec">${H.t}</span> s</p>
@@ -586,6 +895,7 @@ function hostCellView(){
 <div class="big" style="color:var(--bad)">${esc(H.c)}</div>
 <p class="mute">${n} joueur${n>1?'s':''} sur 8, toi compris · minimum 2</p><div class="pl" style="color:var(--ink)">${active().map(p=>`<span class="chip" style="background:var(--yel);color:var(--yel-ink)">${esc(p.n)}</span>`).join('')}</div>
 <p><b>Longueur</b></p><div class="row">${[4,7,10].map(k=>`<button class="${H.tot===k?'':'alt'}" data-a="htot" data-i="${k}">${k} questions</button>`).join('')}</div>
+${catRow(H.cat,'hcat')}
 <p style="margin-top:14px"><button data-a="hstart" ${n<2?'disabled':''}>Partir la partie</button></p>
 <p class="small mute">Garde ton cell allumé avec cette page ouverte : c'est lui qui tient la partie. Si tu changes d'app un instant, la partie t'attend.</p></div>`;
   }
@@ -644,10 +954,10 @@ function playerView(){
   const done=(s.pl||[]).filter(p=>p.ok&&!p.g).length,tot=(s.pl||[]).filter(p=>!p.g).length;
   if(!me&&s.ph!=='lobby')return `${bar}<div class="card"><h2>Partie déjà commencée</h2><p>Tu pourras embarquer à la prochaine partie.</p></div>`;
   switch(s.ph){
-  case 'lobby':return `${bar}<div class="hero">${MOOSE}<h2>T'es dedans!</h2><p>On attend que l'hôte parte la partie.</p></div><div class="pl">${(s.pl||[]).filter(p=>!p.g).map(p=>`<span class="chip ${p.p===P.me?'ok':''}">${esc(p.n)}</span>`).join('')}</div>`;
+  case 'lobby':return `${bar}<div class="hero">${MOOSE}<h2>T'es dedans!</h2><p>On attend que l'hôte parte la partie.</p><p>Catégorie : <b>${esc((CATS[s.k]||CATS.a).n)}</b></p></div><div class="pl">${(s.pl||[]).filter(p=>!p.g).map(p=>`<span class="chip ${p.p===P.me?'ok':''}">${esc(p.n)}</span>`).join('')}</div>`;
   case 'write':
     if(me.ok&&P.editing!==s.qn)return `${bar}${prompt}<div class="card"><p><b>Menterie envoyée :</b> ${esc(P.my[s.qn]||'')}</p><p class="mute">${done}/${tot} joueurs ont écrit.</p><button class="alt" data-a="pedit">Changer ma menterie</button></div>`;
-    return `${bar}<p class="tag w">Question ${s.qn}/${s.tot} · ${multTxt(s.m)}</p>${prompt}<div class="card"><form id="fpw"><label for="plie" class="small mute">Ta menterie</label><input id="plie" maxlength="${MAXLEN}" autocomplete="off" placeholder="Écris quelque chose de crédible" value="${esc(me.x?'':(P.my[s.qn]||''))}">
+    return `${bar}<p class="tag w">Question ${s.qn}/${s.tot} · ${multTxt(s.m)}</p>${s.k==='k'?catTag('k'):''}${prompt}<div class="card"><form id="fpw"><label for="plie" class="small mute">Ta menterie</label><input id="plie" maxlength="${MAXLEN}" autocomplete="off" placeholder="Écris quelque chose de crédible" value="${esc(me.x?'':(P.my[s.qn]||''))}">
 ${me.x?`<p class="err">${me.x===2?MSG_ALSO:MSG_TRUE}</p>`:''}<p><button type="submit">Envoyer</button></p></form></div>`;
   case 'vote':{const mine=norm(P.my[s.qn]||'\u0000');
     return `${bar}${prompt}<p>${P.vote[s.qn]!==undefined?`Vote enregistré. Tu peux changer d'idée. (${done}/${tot})`:'Laquelle est la vraie?'}</p><div class="opts">${(s.o||[]).map((t,i)=>norm(t)===mine?`<button class="opt mine" disabled>${esc(t)} <span class="small">(la tienne)</span></button>`:`<button class="opt ${P.vote[s.qn]===i?'sel':''}" data-a="pv" data-i="${i}">${esc(t)}</button>`).join('')}</div>`}
@@ -670,12 +980,14 @@ app.addEventListener('click',e=>{
   case 'addp':readNames();S.names.push('');render();document.getElementById('pn'+(S.names.length-1))?.focus();break;
   case 'rm':readNames();S.names.splice(i,1);render();break;
   case 'len':readNames();S.len=i;render();break;
+  case 'cat':readNames();S.cat=CATK[i]||'a';render();break;
+  case 'hcat':H.cat=CATK[i]||'a';pushHost();render(true);break;
   case 'lstartw':G.ph='w';G.turn=0;G.ans={};go('lpass');break;
   case 'lme':go(G.ph==='w'?'lwrite':'lvote');break;
   case 'lv':G.votes[G.turn]=i;G.turn++;if(G.turn<G.pl.length)go('lpass');else localAfterVotes();break;
   case 'lnext':if(G.rs<G.rv.length-1){G.rs++;render()}else{G.pl.forEach(p=>p.s+=p.d);go('lscores')}break;
   case 'lnextq':if(G.qi>=G.qs.length-1)go('lend');else{G.qi++;G.pl.forEach(p=>p.d=0);go('lround')}break;
-  case 'lagain':startLocal(G.pl.map(p=>p.n),G.qs.length);break;
+  case 'lagain':startLocal(G.pl.map(p=>p.n),G.qs.length,G.cat);break;
   case 'host':startHost();break;
   case 'hostcellform':go('hostcellform');break;
   case 'hresume':{const h=loadLS(HKEY,20*60000);if(h&&h.H)startHost(h.H);break}
@@ -699,7 +1011,7 @@ app.addEventListener('submit',e=>{
     const n=readNames().map(x=>x.trim().slice(0,14)).filter(Boolean);
     if(n.length<2){S.err='Ça prend au moins 2 joueurs.';render();return}
     if(new Set(n.map(norm)).size!==n.length){S.err='Deux joueurs ont le même nom.';render();return}
-    startLocal(n,S.len||7);
+    startLocal(n,S.len||7,S.cat||'a');
   } else if(f.id==='fw'){
     const G=S.g,Q=BANK[G.qs[G.qi]],t=(document.getElementById('lie').value||'').trim();
     if(!norm(t)){S.err='Écris quelque chose!';render();return}
