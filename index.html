@@ -557,6 +557,8 @@ const multTxt=m=>m===3?'Finale · points ×3':m===2?'Points ×2':'Points ×1';
 const promptHTML=q=>esc(q).replace('____','<span class="blank">____</span>');
 const MAXLEN=40,MINOPT=5,ME='hote-joueur';
 const VER='2026-12-24d'; // change à chaque mise en ligne qui touche aux échanges entre cells
+const FOLLERIES_URL='https://my-manga.github.io/folleries/',FOLLERIES_TXT='Retour à Folleries';
+const folBtn=()=>`<button class="alt" data-a="folleries">${FOLLERIES_TXT}</button>`;
 const SKEY='menteries-reprise'; // dans cet onglet : on était dans une partie (h = hôte, p = joueur)
 const sset=v=>{try{v?sessionStorage.setItem(SKEY,v):sessionStorage.removeItem(SKEY)}catch(e){}};
 const sget=()=>{try{return sessionStorage.getItem(SKEY)}catch(e){return null}};
@@ -669,7 +671,7 @@ home:()=>`<div class="hero">${MOOSE}<h1>Menteries</h1>
 <button data-a="setup">Jouer sur un seul téléphone</button>
 <button class="alt" data-a="host">Créer une partie (écran télé)</button>
 <button class="alt" data-a="hostcellform">Créer une partie, tout le monde sur son cell</button>
-<button class="alt" data-a="joinform">Rejoindre avec un code</button></div>
+<button class="alt" data-a="joinform">Rejoindre avec un code</button>${folBtn()}</div>
 <details><summary>Comment on joue</summary>
 <ol><li>Une question bizarre mais vraie apparaît, avec un trou.</li><li>Chaque joueur écrit en cachette une fausse réponse crédible.</li><li>On mélange les menteries avec la vraie réponse. Tout le monde vote pour celle qu'il pense vraie.</li><li><b>1000 pts</b> si tu trouves la vraie. <b>500 pts</b> par joueur qui tombe dans ta menterie. La 2e moitié vaut double, la finale triple.</li></ol>
 <p class="small mute">Sur un seul téléphone, vous vous le passez. En mode écran télé, chaque joueur rejoint sur son cell avec le code${SITE?', sans compte.':' : il faut que chaque joueur ait un compte Claude et soit invité sur cette page.'}</p></details>
@@ -723,7 +725,7 @@ lscores:()=>{const G=S.g,last=G.qi>=G.qs.length-1;return `${topBar(`<span class=
 
 lend:()=>{const G=S.g;return `<div class="hero">${MOOSE}<h2>${esc(winnerTxt(G.pl))}</h2></div>
 <div class="card">${scoreList(G.pl.map(p=>({n:p.n,s:p.s})),true)}</div>
-<div class="row"><button data-a="lagain">Rejouer, même gang</button><button class="alt" data-a="home">Menu</button></div>`},
+<div class="row"><button data-a="lagain">Rejouer, même gang</button><button class="alt" data-a="home">Menu</button></div><div class="row" style="margin-top:12px">${folBtn()}</div>`},
 
 host:()=>hostView(),
 joinform:()=>`${topBar('<button class="ghost" style="width:auto" data-a="home">Menu</button>')}
@@ -915,7 +917,7 @@ ${H.ph==='vote'?`<div class="opts">${H.opts.map(o=>`<div class="btn opt" style="
   if(H.ph==='scores')return `${topBar(code)}<div class="card"><h2>Pointage après ${H.qn} question${H.qn>1?'s':''}</h2>${scoreList(H.pl)}</div>
 <button data-a="hnext">${H.qn>=H.tot?'Résultats finaux':'Question suivante'} (${H.t} s)</button>`;
   if(H.ph==='end')return `<div class="grid2"><div class="hero">${MOOSE}<h2>${esc(winnerTxt(H.pl))}</h2></div><div class="card">${scoreList(H.pl.map(p=>({n:p.n,s:p.s})),true)}
-<div class="row"><button data-a="hagain">Rejouer avec la même gang</button><button class="alt" data-a="hquit">Fermer la salle</button></div></div></div>`;
+<div class="row"><button data-a="hagain">Rejouer avec la même gang</button><button class="alt" data-a="hquit">Fermer la salle</button></div><div class="row" style="margin-top:12px">${folBtn()}</div></div></div>`;
   return '';
 }
 
@@ -934,7 +936,7 @@ ${verWarn()}<p style="margin-top:14px"><button data-a="hstart" ${n<2?'disabled':
   let extra='';
   if(H.ph==='write'||H.ph==='vote')extra=`<div class="bar"><i id="tbar" style="width:${100*H.t/(H.tmax||1)}%"></i></div><p class="small" style="opacity:.85"><span id="tsec">${H.t}</span> s · Hôte : <button class="ghost" style="width:auto;min-height:40px;padding:6px 14px;font-size:15px" data-a="hskip">Passer à la suite</button></p>`;
   if(H.ph==='scores')extra=`<button data-a="hnext">${H.qn>=H.tot?'Résultats finaux':'Question suivante'}</button>`;
-  if(H.ph==='end')extra=`<div class="row"><button data-a="hagain">Rejouer avec la même gang</button><button class="alt" data-a="hquit">Fermer la partie</button></div>`;
+  if(H.ph==='end')extra=`<div class="row"><button data-a="hagain">Rejouer avec la même gang</button><button class="alt" data-a="hquit">Fermer la partie</button></div><div class="row" style="margin-top:12px">${folBtn()}</div>`;
   return playerView()+extra;
 }
 let wl=null;
@@ -1004,7 +1006,7 @@ ${me.x?`<p class="err">${truthMsg(me.x)}</p>`:''}<p><button type="submit">Envoye
   case 'reveal':return `${bar}${s.rc?revealCard(s.rc,s.q||''):''}`;
   case 'scores':{const r=(s.pl||[]).slice().sort((a,b)=>b.s-a.s),rank=r.findIndex(p=>p.p===P.me)+1;
     return `${bar}<div class="card"><h2>${rank===1?'Tu mènes!':'T’es '+rank+'e'}</h2><p>${me.d?`<span class="pts">+${me.d}</span> cette question. `:'Aucun point cette fois. '}Total : <b>${me.s.toLocaleString('fr-CA')}</b></p>${scoreList(s.pl)}</div>`}
-  case 'end':return `${bar}<div class="hero">${MOOSE}<h2>${esc(winnerTxt(s.pl))}</h2></div><div class="card">${scoreList(s.pl.map(p=>({n:p.n,s:p.s})),true)}</div>`;
+  case 'end':return `${bar}<div class="hero">${MOOSE}<h2>${esc(winnerTxt(s.pl))}</h2></div><div class="card">${scoreList(s.pl.map(p=>({n:p.n,s:p.s})),true)}</div>${H&&H.self?'':`<div class="row">${folBtn()}</div>`}`;
   }
   return bar;
 }
@@ -1044,6 +1046,9 @@ app.addEventListener('click',e=>{
   case 'pretry':if(P){const c=P.code,n=P.name;if(PR)PR.leave().catch(()=>{});PR=null;startPlayer(c,n)}break;
   case 'pleave':if(PR)PR.leave().catch(()=>{});PR=null;P=null;saveLS(PKEY,null);sset(null);go('joinform');break;
   case 'reload':location.reload();break;
+  case 'folleries':{ // quitte proprement la partie, puis va au menu des jeux
+    sset(null);if(HR){HR.leave().catch(()=>{});HR=null;H=null;clearInterval(tick);saveLS(HKEY,null)}if(PR){PR.leave().catch(()=>{});PR=null;saveLS(PKEY,null)}P=null;
+    if(SITE)setTimeout(()=>{location.href=FOLLERIES_URL},150);else{try{window.open(FOLLERIES_URL,'_blank','noopener')}catch(e){}go('home')}break}
   }
 });
 app.addEventListener('submit',e=>{
