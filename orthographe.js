@@ -17,6 +17,7 @@ const Orthographe=(()=>{
   // jamais proposer ces mots comme correction (des enfants jouent aussi)
   const JAMAIS=new Set('con cons conne cul culs merde merdes bite bites pute putes chier chie salope salaud baise baiser foutre nique niquer cochonne sexe sexy pénis vagin seins drogue drogues bière bières vin vins'.split(' '));
   const PLURIEL=new Set('les des mes tes ses ces nos vos leurs plusieurs quelques deux trois quatre cinq six sept huit neuf dix douze vingt trente cent mille certains certaines différents différentes nombreux nombreuses'.split(' '));
+  const OBJET=new Set('je j tu il elle on y ça ca qui nous vous ils elles pis me te se vais vas va veux peux faut les ne n'.split(' '));
   const ALPHA='abcdefghijklmnopqrstuvwxyz'.split('');
   function construire(txt){
     const l=txt.split(/\r?\n/);MOTS=new Set();RANG=new Map();SANS=new Map();
@@ -94,13 +95,14 @@ const Orthographe=(()=>{
   function corriger(texte){
     if(!pret||typeof texte!=='string')return texte;
     const parts=texte.split(/([A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+(?:-[A-Za-zÀ-ÖØ-öø-ÿŒœÆæ]+)*)/);
-    let vu=0,avant='';
+    let vu=0,avant='',avant2='';
     for(let i=1;i<parts.length;i+=2){
       const w=parts[i],sep=parts[i-1]||'';
       let n=w;
       const c=mot(w,vu===0);if(c)n=casse(w,c);
-      if(PLURIEL.has(avant)&&/^\s+$/.test(sep)){const p=pluriel(n);if(p)n=casse(n,p)}
-      parts[i]=n;avant=n.toLowerCase();vu++;
+      // « je les mange » : là, les est un pronom pis le mot suivant un verbe, on y touche pas
+      if(PLURIEL.has(avant)&&/^\s+$/.test(sep)&&!((avant==='les'||avant==='leurs')&&OBJET.has(avant2))){const p=pluriel(n);if(p)n=casse(n,p)}
+      parts[i]=n;avant2=avant;avant=n.toLowerCase();vu++;
     }
     return parts.join('');
   }

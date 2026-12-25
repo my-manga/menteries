@@ -563,7 +563,7 @@ const mult=(qn,tot)=>qn===tot?3:(qn<=Math.ceil((tot-1)/2)?1:2);
 const multTxt=m=>m===3?'Finale · points ×3':m===2?'Points ×2':'Points ×1';
 const promptHTML=q=>esc(q).replace('____','<span class="blank">____</span>');
 const MAXLEN=40,MINOPT=5,ME='hote-joueur';
-const VER='2026-12-25g'; // change à chaque mise en ligne qui touche aux échanges entre cells
+const VER='2026-12-25h'; // change à chaque mise en ligne qui touche aux échanges entre cells
 const FOLLERIES_URL='https://my-manga.github.io/folleries/',FOLLERIES_TXT='Retour à Folleries';
 const folBtn=()=>`<button class="alt" data-a="folleries">${FOLLERIES_TXT}</button>`;
 // ---------- groupe commun : la gang passe d'un jeu à l'autre (js/groupe.js, PROTOCOLE.md du canal des jeux) ----------
@@ -818,7 +818,7 @@ function selfSend(patch){
 function hostPeers(peers,mine){
   if(!H)return;let changed=!!mine;
   if(H.self)peers=[...peers,{peer:ME,isMe:false,presence:{r:'p',n:H.self.name,u:H.self.u||'hote',ver:VER,...H.selfPres}}];
-  const live=new Set();
+  const live=new Set(),no={};
   for(const p of peers){
     const pr=p.presence||{};if(p.isMe||pr.r!=='p'||typeof pr.n!=='string')continue;
     const name=pr.n.trim().slice(0,14);if(!name)continue;
@@ -826,8 +826,9 @@ function hostPeers(peers,mine){
     let pl=H.pl.find(x=>x.p===p.peer);
     if(!pl){pl=(pr.u&&H.pl.find(x=>x.u===pr.u))||H.pl.find(x=>x.gone&&norm(x.n)===norm(name))||null;
       if(pl){movePeer(pl.p,p.peer);pl.p=p.peer;pl.gone=false;changed=true}
-      else if(H.pl.filter(x=>!x.gone).length<8&&!H.pl.some(x=>!x.gone&&norm(x.n)===norm(name))){pl={p:p.peer,n:name,s:0,d:0,u:pr.u||null};H.pl.push(pl);changed=true}
-      else continue}
+      else if(H.pl.some(x=>!x.gone&&norm(x.n)===norm(name))){no[p.peer]='nom';continue}
+      else if(H.pl.filter(x=>!x.gone).length>=8){no[p.peer]='plein';continue}
+      else{pl={p:p.peer,n:name,s:0,d:0,u:pr.u||null};H.pl.push(pl);changed=true}}
     if(pl.gone){pl.gone=false;changed=true}
     if(pr.u&&!pl.u)pl.u=pr.u;
     const ov=pr.ver!==VER;if(!!pl.ov!==ov){pl.ov=ov;changed=true}
@@ -844,6 +845,7 @@ function hostPeers(peers,mine){
     }
   }
   for(const pl of H.pl)if(!pl.gone&&!live.has(pl.p)){pl.gone=true;changed=true}
+  if(JSON.stringify(no)!==JSON.stringify(H.no||{})){H.no=no;changed=true}
   if(changed){
     const act=active();
     if(H.ph==='write'&&act.length&&act.every(p=>H.ans[p.p]))return hostToVote();
@@ -864,6 +866,7 @@ function hostTick(){
   if(!H)return;
   if(H.ph==='write'||H.ph==='vote'||H.ph==='scores'){
     H.t=Math.max(0,H.t-1);
+    if(H.self&&H.ph==='write'&&S.v==='host'&&P)autoSend({ph:'write',t:H.t,qn:H.qn,gm:H.gid||0});
     if(H.t===0){if(H.ph==='write')return hostToVote();if(H.ph==='vote')return hostToReveal();if(H.ph==='scores')return hostNextQ()}
     pushHost();const b=app.querySelector('#tbar');if(b){b.style.width=(100*H.t/H.tmax)+'%';const s=app.querySelector('#tsec');if(s)s.textContent=H.t}else render();
   } else if(H.ph==='reveal'){
@@ -894,7 +897,7 @@ function hostToReveal(){
 }
 function hostToScores(){H.pl.forEach(p=>p.s+=p.d);H.ph='scores';H.t=H.tmax=SCORE_S;pushHost();render()}
 function buildState(){
-  const Q=BANK[H.qs[H.qn-1]],s={c:H.c,ph:H.ph,qn:H.qn,tot:H.tot,k:H.cat||'a',gm:H.gid||0,v:VER,gr:H.gr?[H.gr.id,H.gr.n]:undefined,m:mult(H.qn||1,H.tot),t:H.t,
+  const Q=BANK[H.qs[H.qn-1]],s={c:H.c,ph:H.ph,qn:H.qn,tot:H.tot,k:H.cat||'a',gm:H.gid||0,v:VER,gr:H.gr?[H.gr.id,H.gr.n]:undefined,m:mult(H.qn||1,H.tot),t:H.t,tm:H.tmax,no:H.no&&Object.keys(H.no).length?H.no:undefined,
     pl:H.pl.map(p=>({p:p.p,n:p.n,s:p.s,d:p.d,g:p.gone?1:0,ok:H.ph==='write'?(H.ans[p.p]?1:0):H.ph==='vote'?(H.votes[p.p]!==undefined?1:0):0,x:H.redo[p.p]||0,ov:p.ov?1:0}))};
   if(Q&&H.ph!=='lobby'&&H.ph!=='end')s.q=Q.q;
   if(H.ph==='vote')s.o=H.opts.map(o=>o.t);
@@ -987,10 +990,10 @@ async function startPlayer(code,name,av){
   PR.onPeers(ch=>{
     const me=ch.peers.find(p=>p.sameTab);if(me)P.me=me.peer;
     const h=ch.peers.find(p=>p.presence?.r==='h'&&p.presence.s&&String(p.presence.s.c).toLowerCase()===String(code).toLowerCase());
-    const prev=P.hs;P.hs=h?h.presence.s:null;if(h)P.found=true;newGame(P);
+    const prev=P.hs;P.hs=h?propre(h.presence.s):null;if(h)P.found=true;newGame(P);
     if(GR&&P.hs&&P.hs.ph!=='ferme'){const g=P.hs.gr;if(Array.isArray(g)&&(!P.gr||P.gr.id!==g[0]||P.gr.n!==g[1])){P.gr={id:g[0],n:g[1]};saveLS(PKEY,{code:P.code,name:P.name,u:P.u,gr:P.gr})}if(!P.recu){P.recu=1;GR.effacer()}}
     if(S.v==='wait'&&!P.found)return;
-    if(S.v==='player'||S.v==='wait'){ if(!sameView(prev,P.hs))go('player'); }
+    if(S.v==='player'||S.v==='wait'){ if(!sameView(prev,P.hs))go('player');else updPTimer(P.hs); autoSend(P.hs) }
   });
   PR.presence({r:'p',n:name,u,ver:VER}).catch(()=>{});
   setTimeout(()=>{if(P===moi&&!P.found&&S.v==='wait'){go('player')}},av&&av.suite?40000:10000);
@@ -1025,9 +1028,39 @@ function newGame(p){ // vide les réponses d'une partie précédente
   p.gm=g;p.my={};p.vote={};p.fx={};p.draft=null;p.editing=0;if(p===P)saveMine();
   if(PR&&!(H&&H.self))PR.presence({r:'p',n:p.name,u:p.u,ver:VER,a:null,v:null}).catch(()=>{});
 }
+// le temps qui reste, chez chaque joueur (l'hôte sur son cell a déjà le sien)
+const ptime=s=>H&&H.self||!s.tm?'':`<div class="bar"><i id="ptbar" style="width:${100*Math.max(0,s.t)/s.tm}%"></i></div><p class="small mute" style="margin:4px 0 10px"><span id="ptsec">${Math.max(0,s.t)}</span> s</p>`;
+function updPTimer(s){
+  if(!s||!s.tm)return;const b=app.querySelector('#ptbar');if(b)b.style.width=(100*Math.max(0,s.t)/s.tm)+'%';const t=app.querySelector('#ptsec');if(t)t.textContent=Math.max(0,s.t);
+}
+// à la fin du temps, une menterie commencée part toute seule au lieu d'être perdue
+function autoSend(s){
+  if(!s||s.ph!=='write'||!(s.t<=3)||!P)return;
+  const i=app.querySelector('#plie'),f=app.querySelector('#fpw');if(!i||!f)return;
+  const v=i.value.trim();if(!v||!norm(v))return;
+  const k=s.gm+':'+s.qn+':'+v;if(P.auto===k)return;P.auto=k;
+  if(P.my[s.qn]===fix(v).slice(0,MAXLEN)&&!(P.hs&&(P.hs.pl||[]).some(p=>p.p===P.me&&!p.ok)))return;
+  f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+}
+// L'état de l'hôte arrive par des serveurs publics : on garde seulement des nombres là où il faut des nombres,
+// pis du texte court ailleurs (tout le texte est déjà échappé à l'affichage).
+function propre(s){
+  if(!s||typeof s!=='object')return null;
+  const N=(x,d=0)=>Number.isFinite(+x)?Math.round(+x):d,T=(x,n=200)=>typeof x==='string'?x.slice(0,n):'',L=x=>Array.isArray(x)?x:[];
+  const PH=['lobby','write','vote','reveal','scores','end','ferme'];
+  const o={c:T(s.c,20),ph:PH.includes(s.ph)?s.ph:'lobby',qn:N(s.qn),tot:N(s.tot),k:s.k==='k'?'k':'a',gm:N(s.gm),v:T(s.v,20),m:Number.isFinite(+s.m)?+s.m:1,t:N(s.t),tm:N(s.tm),st:N(s.st),sn:N(s.sn),va:s.va?1:0};
+  if(Array.isArray(s.gr)&&typeof s.gr[0]==='string'&&Number.isInteger(s.gr[1]))o.gr=[s.gr[0].slice(0,20),s.gr[1]];
+  if(s.no&&typeof s.no==='object'){o.no={};for(const [k,v] of Object.entries(s.no).slice(0,20))if(v==='nom'||v==='plein')o.no[String(k).slice(0,60)]=v}
+  if(typeof s.q==='string')o.q=T(s.q,300);
+  if(s.o)o.o=L(s.o).slice(0,20).map(x=>T(x,MAXLEN+10));
+  o.pl=L(s.pl).slice(0,20).filter(p=>p&&typeof p==='object').map(p=>({p:T(p.p,60),n:T(p.n,14),s:N(p.s),d:N(p.d),g:p.g?1:0,ok:p.ok?1:0,x:[1,2,3].includes(p.x)?p.x:0,ov:p.ov?1:0}));
+  if(s.rc&&typeof s.rc==='object'){const r=s.rc;o.rc={t:T(r.t,MAXLEN+10),tr:r.tr?1:0,h:r.h?1:0,p:N(r.p),by:L(r.by).slice(0,20).map(x=>T(x,14)),f:L(r.f).slice(0,20).map(x=>T(x,14)),al:L(r.al).slice(0,10).map(x=>T(x,60))}}
+  return o;
+}
 function sameView(a,b){ // évite de redessiner le champ texte pendant qu'on écrit
   if(!a||!b)return false;
-  if(a.ph!==b.ph||a.qn!==b.qn||a.st!==b.st)return false;
+  if(a.ph!==b.ph||a.qn!==b.qn||a.st!==b.st||a.k!==b.k||a.gm!==b.gm||a.v!==b.v)return false;
+  if(JSON.stringify(a.no||{})!==JSON.stringify(b.no||{}))return false;
   const me=x=>(x.pl||[]).find(p=>p.p===P.me)||{};
   if(me(a).ok!==me(b).ok||me(a).x!==me(b).x)return false;
   if(b.ph==='write'&&(!me(b).ok||P.editing===b.qn))return true;
@@ -1045,15 +1078,18 @@ function playerView(){
   const me=(s.pl||[]).find(p=>p.p===P.me),bar=vbar+topBar(`<span class="tag">${esc(P.name)}${me?' · '+me.s.toLocaleString('fr-CA'):''}</span>`);
   const prompt=s.q?`<div class="card"><div class="prompt">${promptHTML(s.q)}</div></div>`:'';
   const done=(s.pl||[]).filter(p=>p.ok&&!p.g).length,tot=(s.pl||[]).filter(p=>!p.g).length;
-  if(!me&&s.ph!=='lobby')return `${bar}<div class="card"><h2>Partie déjà commencée</h2><p>Tu pourras embarquer à la prochaine partie.</p></div>`;
+  const refus=s.no&&s.no[P.me];
+  if(!me&&refus)return `${bar}<div class="card"><h2>${refus==='nom'?`Le nom « ${esc(P.name)} » est déjà pris`:'La partie est pleine'}</h2><p>${refus==='nom'?'Prends un autre nom pour embarquer.':'C’est 8 joueurs au maximum. Tu pourras embarquer si quelqu’un part.'}</p><div class="row">${refus==='nom'?'<button data-a="pname">Changer de nom</button>':''}<button class="alt" data-a="pleave">Quitter</button></div></div>`;
+  if(!me&&s.ph==='lobby')return `${bar}<div class="card"><h2>On te fait une place…</h2><p>L’hôte t’a pas encore vu. Garde la page ouverte.</p></div>`;
+  if(!me)return `${bar}<div class="card"><h2>Partie déjà commencée</h2><p>Tu pourras embarquer à la prochaine partie.</p></div>`;
   switch(s.ph){
   case 'lobby':return `${bar}<div class="hero">${MOOSE}<h2>T'es dedans!</h2><p>On attend que l'hôte parte la partie.</p><p>Catégorie : <b>${esc((CATS[s.k]||CATS.a).n)}</b></p></div><div class="pl">${(s.pl||[]).filter(p=>!p.g).map(p=>`<span class="chip ${p.p===P.me?'ok':''}">${esc(p.n)}</span>`).join('')}</div>`;
   case 'write':
-    if(me.ok&&P.editing!==s.qn)return `${bar}${prompt}<div class="card"><p><b>Menterie envoyée :</b> ${esc(P.my[s.qn]||'')}</p>${P.fx&&P.fx[s.qn]?'<p class="small mute">J’ai corrigé l’orthographe.</p>':''}<p class="mute">${done}/${tot} joueurs ont écrit.</p><button class="alt" data-a="pedit">Changer ma menterie</button></div>`;
-    return `${bar}<p class="tag w">Question ${s.qn}/${s.tot} · ${multTxt(s.m)}</p>${s.k==='k'?catTag('k'):''}${prompt}<div class="card"><form id="fpw"><label for="plie" class="small mute">Ta menterie</label><input id="plie" maxlength="${MAXLEN}" autocomplete="off" placeholder="Écris quelque chose de crédible" value="${esc(me.x?'':(P.my[s.qn]||(P.draft&&P.draft.qn===s.qn&&P.draft.gm===s.gm?P.draft.t:'')))}">
+    if(me.ok&&P.editing!==s.qn)return `${bar}${ptime(s)}${prompt}<div class="card"><p><b>Menterie envoyée :</b> ${esc(P.my[s.qn]||'')}</p>${P.fx&&P.fx[s.qn]?'<p class="small mute">J’ai corrigé l’orthographe.</p>':''}<p class="mute">${done}/${tot} joueurs ont écrit.</p><button class="alt" data-a="pedit">Changer ma menterie</button></div>`;
+    return `${bar}<p class="tag w">Question ${s.qn}/${s.tot} · ${multTxt(s.m)}</p>${s.k==='k'?catTag('k'):''}${ptime(s)}${prompt}<div class="card"><form id="fpw"><label for="plie" class="small mute">Ta menterie</label><input id="plie" maxlength="${MAXLEN}" autocomplete="off" placeholder="Écris quelque chose de crédible" value="${esc(me.x?'':(P.my[s.qn]||(P.draft&&P.draft.qn===s.qn&&P.draft.gm===s.gm?P.draft.t:'')))}">
 ${me.x?`<p class="err">${truthMsg(me.x)}</p>`:''}<p><button type="submit">Envoyer</button></p></form></div>`;
   case 'vote':{const mine=fold(P.my[s.qn]||'\u0000')||'\u0000';
-    return `${bar}${prompt}<p>${P.vote[s.qn]!==undefined?`Vote enregistré. Tu peux changer d'idée. (${done}/${tot})`:'Laquelle est la vraie?'}</p><div class="opts">${(s.o||[]).map((t,i)=>fold(t)===mine?`<button class="opt mine" disabled>${esc(t)} <span class="small">(la tienne)</span></button>`:`<button class="opt ${P.vote[s.qn]===i?'sel':''}" data-a="pv" data-i="${i}">${esc(t)}</button>`).join('')}</div>`}
+    return `${bar}${ptime(s)}${prompt}<p>${P.vote[s.qn]!==undefined?`Vote enregistré. Tu peux changer d'idée. (${done}/${tot})`:'Laquelle est la vraie?'}</p><div class="opts">${(s.o||[]).map((t,i)=>fold(t)===mine?`<button class="opt mine" disabled>${esc(t)} <span class="small">(la tienne)</span></button>`:`<button class="opt ${P.vote[s.qn]===i?'sel':''}" data-a="pv" data-i="${i}">${esc(t)}</button>`).join('')}</div>`}
   case 'reveal':return `${bar}${s.rc?revealCard(s.rc,s.q||''):''}`;
   case 'scores':{const r=(s.pl||[]).slice().sort((a,b)=>b.s-a.s),rank=r.findIndex(p=>p.p===P.me)+1;
     return `${bar}<div class="card"><h2>${rank===1?'Tu mènes!':'T’es '+rank+'e'}</h2><p>${me.d?`<span class="pts">+${me.d}</span> cette question. `:'Aucun point cette fois. '}Total : <b>${me.s.toLocaleString('fr-CA')}</b></p>${scoreList(s.pl)}</div>`}
@@ -1097,6 +1133,7 @@ app.addEventListener('click',e=>{
   case 'pretry':if(P){const c=P.code,n=P.name;if(PR)PR.leave().catch(()=>{});PR=null;startPlayer(c,n)}break;
   case 'pleave':if(PR)PR.leave().catch(()=>{});PR=null;P=null;saveLS(PKEY,null);sset(null);go('joinform');break;
   case 'reload':location.reload();break;
+  case 'pname':{const c=P&&P.code;if(PR){PR.leave().catch(()=>{});PR=null}saveLS(PKEY,null);sset(null);P=null;lien=null;go('joinform',{jc:c,jn:''});break}
   case 'g_changer':if(S.v==='setup')readNames();S.gc=true;render(true);app.querySelector('.g-jeux')?.scrollIntoView?.({block:'center'});break;
   case 'g_vers':if(GR)changerJeu(b.dataset.i);break;
   case 'pas_sur':if(S.v==='setup')readNames();S.gc=false;render(true);break;
