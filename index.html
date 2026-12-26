@@ -68,7 +68,7 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:900}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
 .pop{animation:pop .45s ease-out}
 @media (prefers-reduced-motion:reduce){.pop{animation:none}.bar i{transition:none}}
-.tv .grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.tv .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}.tv .grid2 .hero svg{max-width:min(100%,44vh)}.tv .grid2 .big{font-size:clamp(40px,5.4vw,84px);margin:8px 0;letter-spacing:1px}.tv .grid2 .card{padding-bottom:0}.tv .grid2 .fx-pied{margin-inline:-20px;padding-inline:20px;background:linear-gradient(transparent,var(--card) 14px)}
 @media(max-width:900px){.tv .grid2{grid-template-columns:minmax(0,1fr)}}
 
 /* groupe commun : « Changer de jeu » */
@@ -77,7 +77,26 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:900}
 .g-carte h2{margin:0}.g-carte p{margin:0}
 .g-btn small{display:block;font-size:14px;font-weight:700;opacity:.8}
 .g-btn[disabled]{opacity:.5}
+/* finition commune : les couleurs de Menteries */
+.fx{--fx-accent:var(--yel);--fx-sur-accent:var(--yel-ink);--fx-carte:var(--card);--fx-encre:var(--ink);--fx-creux:light-dark(#f7eeec,#43201f);--fx-sol:var(--bg);--fx-alerte:#ffe14d;--fx-titre:"Bowlby One",Impact,sans-serif}
+.fx .fx-gang li{font-weight:800}.fx-rang,.fx-marche{letter-spacing:0}
+.fx .pop{animation:none}
+.petithero .moose{width:min(170px,44vw)}
+.top>.fx-fin{display:flex;align-items:center;gap:6px;min-width:0}.top .mini{flex:none}
+.secondes{display:flex;align-items:center;gap:12px;margin:12px 0;font-weight:800}.secondes .bar{flex:1;height:14px;margin:0}.secondes span{flex:none;min-width:6.4em;text-align:right;font-variant-numeric:tabular-nums}
+.opt{text-transform:none;letter-spacing:0;font-weight:900}.opt::first-letter{text-transform:uppercase}
+.reveal .ans{text-transform:none;font-size:clamp(28px,7.6vw,56px)}.reveal .ans::first-letter{text-transform:uppercase}
+.reveal .fx-votants{justify-content:center;margin-top:8px}.reveal .fx-pile{vertical-align:middle}
+.verdict{display:inline-block;padding:9px 18px 10px;border-radius:12px;color:#fff!important;transform:rotate(-3deg);border:4px solid #1a1016}.verdict.t{background:#0f8a4b}.verdict.f{background:#c4261d}
+.fx-anime .reveal .verdict{animation:tampon .38s 1.05s cubic-bezier(.2,1.4,.4,1) both}.fx-anime .reveal .apres{animation:fx-monte .3s 1.45s both}.fx-anime>.reveal{animation:none}
+@keyframes tampon{from{opacity:0;transform:scale(2.6) rotate(9deg)}to{opacity:1;transform:rotate(-3deg)}}
+.big{letter-spacing:1px}.top button.ghost{width:auto;min-height:44px;padding:6px 14px;font-size:16px;border-radius:12px}
+.row>*{flex:1 1 120px}
+/* choix dans une carte : contour, trois de large, comme dans les autres jeux */
+.card .row>button[data-a=len],.card .row>button[data-a=htot],.card .row>button[data-a=cat],.card .row>button[data-a=hcat]{flex:1 1 84px;min-height:50px;padding:6px 4px;font-size:clamp(12.5px,3.5vw,17px);white-space:nowrap}
+.card .row>button.alt{border:2.5px solid light-dark(#e3cfcb,#6a3d3a);box-shadow:none}
 </style>
+<link rel="stylesheet" href="finition.css">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#e0352b">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -90,7 +109,7 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:900}
 </head>
 <body>
 <main id="app" aria-live="polite"><div class="hero"><h1>Menteries</h1><p>Chargement…</p></div></main>
-<script src="lib/mqtt-5.17.0.min.js"></script><script src="lib/qrcode-generator-1.4.4.js"></script><script src="orthographe.js"></script><script src="langues/groupe.fr-CA.js"></script><script src="js/groupe.js"></script>
+<script src="lib/mqtt-5.17.0.min.js"></script><script src="lib/qrcode-generator-1.4.4.js"></script><script src="orthographe.js"></script><script src="langues/groupe.fr-CA.js"></script><script src="js/groupe.js"></script><script src="langues/finition.fr-CA.js"></script><script src="js/finition.js"></script>
 <script>
 const BANK=[
 {"q":"Les wombats font des crottes en forme de ____.","a":"cubes","x":["cube","carrés","carré"],"d":"cœurs","dd":["triangles","étoiles","spirales"],"c":"b"},
@@ -561,6 +580,8 @@ const MSG_ALSO='C’est vrai aussi, mais c’est pas la réponse qu’on cherche
 const shuffle=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const mult=(qn,tot)=>qn===tot?3:(qn<=Math.ceil((tot-1)/2)?1:2);
 const multTxt=m=>m===3?'Finale · points ×3':m===2?'Points ×2':'Points ×1';
+const num2=n=>Number(n)||0,num=n=>num2(n).toLocaleString('fr-CA');
+const F=self.FolleriesFinition,LG='fr-CA',tuilesMenu=()=>F.tuiles(LG,{creer:'hostcellform',joindre:'joinform',tele:'host',un:'setup'},{fort:'',pale:'alt'});
 const promptHTML=q=>esc(q).replace('____','<span class="blank">____</span>');
 const MAXLEN=40,MINOPT=5,ME='hote-joueur';
 const VER='2026-12-25h'; // change à chaque mise en ligne qui touche aux échanges entre cells
@@ -630,7 +651,7 @@ function revealItem(o,f,names,m,Q){
   if(o.truth&&Q&&Q.y&&Q.y.length){const seen=new Set(),al=[];for(const v of Q.y){const n=fold(v);if(!seen.has(n)){seen.add(n);al.push(v)}}it.al=al.slice(0,3)}
   return it;
 }
-const MOOSE=`<svg class="moose" viewBox="0 0 320 260" role="img" aria-label="Un orignal déguisé avec des lunettes et une fausse moustache">
+const MOOSE=`<svg class="moose fx-vit" viewBox="0 0 320 260" role="img" aria-label="Un orignal déguisé avec des lunettes et une fausse moustache">
 <g fill="#7a4a2b"><path d="M60 40c-30 4-48 30-40 52 8 20 34 22 52 14 10 18 28 26 46 24l4-22c-16-2-26-12-30-26 14-8 18-26 8-34-6 10-14 14-22 12 2-10-4-20-18-20z"/><path d="M260 40c30 4 48 30 40 52-8 20-34 22-52 14-10 18-28 26-46 24l-4-22c16-2 26-12 30-26-14-8-18-26-8-34 6 10 14 14 22 12-2-10 4-20 18-20z"/></g>
 <path d="M112 86c10-20 86-20 96 0 18 34 20 70 10 100-8 26-26 58-58 58s-50-32-58-58c-10-30-8-66 10-100z" fill="#9b6238"/>
 <ellipse cx="110" cy="96" rx="22" ry="12" fill="#9b6238" transform="rotate(-25 110 96)"/><ellipse cx="210" cy="96" rx="22" ry="12" fill="#9b6238" transform="rotate(25 210 96)"/>
@@ -652,44 +673,50 @@ hot?.snapshot?.(()=>({S,H:H&&{...H},P:P&&{code:P.code,name:P.name}}));
 
 let lastCellS=null;
 function render(force){
+  {const g=S.v==='host'&&H?H.pl:S.v==='player'?P?.hs?.pl:S.g?.pl;if(g?.length)F.gang(g.map(p=>p.n))}
   if(S.v==='host'&&H&&H.self){
     const s=buildState();
     if(!P||P.code!==H.c)P={code:H.c,my:{},vote:{},found:true};
     P.me=ME;P.name=H.self.name;P.hs=s;newGame(P);
     const sp=H.selfPres||{};if(Array.isArray(sp.a)&&sp.a[2]===s.gm&&P.my[sp.a[0]]===undefined)P.my[sp.a[0]]=sp.a[1];if(Array.isArray(sp.v)&&sp.v[2]===s.gm&&P.vote[sp.v[0]]===undefined)P.vote[sp.v[0]]=sp.v[1];
     if(!force&&lastCellS&&sameView(lastCellS,s)){lastCellS=s;updTimer();return}
-    lastCellS=s;app.className='';app.innerHTML=hostCellView();afterRender();return;
+    lastCellS=s;app.className='fx';app.innerHTML=hostCellView();afterRender();return;
   }
   lastCellS=null;
-  app.className=(H&&S.v==='host')?'tv':'';
+  app.className=(H&&S.v==='host')?'tv fx':'fx';
   const f=VIEWS[S.v]||VIEWS.home;app.innerHTML=f();
   afterRender();
 }
 function updTimer(){
-  if(!H)return;const b=app.querySelector('#tbar');if(b)b.style.width=(100*H.t/(H.tmax||1))+'%';const t=app.querySelector('#tsec');if(t)t.textContent=H.t;
+  if(!H)return;const b=app.querySelector('#tbar');if(b)b.style.width=(100*H.t/(H.tmax||1))+'%';const t=app.querySelector('#tsec');if(t)t.textContent=H.t;pouls();
 }
 function afterRender(){
   const qr=app.querySelector('#qr');
   if(qr&&H&&typeof qrcode!=='undefined'){try{const g=qrcode(0,'M');g.addData(location.origin+location.pathname.replace(/[^/]*$/,'')+'?c='+encodeURIComponent(H.c));g.make();qr.innerHTML=g.createSvgTag({cellSize:4,margin:0});const sv=qr.querySelector('svg');if(sv){sv.style.width='150px';sv.style.height='150px'}}catch(e){qr.remove()}}else if(qr)qr.remove();
   app.querySelector('[autofocus]')?.focus();
+  const e=ecranMent(),neuf=e!==ecranVu;ecranVu=e;F.apres(app,{neuf,type:genreMent(),nb:num});pouls();
+}
+let ecranVu='';
+const GM={lobby:'salon',write:'ecrire',vote:'vote',reveal:'montre',scores:'points',end:'fin'},GL={lwrite:'ecrire',lvote:'vote',lreveal:'montre',lscores:'points',lend:'fin'};
+const etatMent=()=>S.v==='host'&&H?buildState():S.v==='player'?P?.hs:null;
+const genreMent=()=>{const s=etatMent();return s?GM[s.ph]||'menu':GL[S.v]||'menu'};
+const ecranMent=()=>{const s=etatMent(),G=S.g;return s?[S.v,s.ph,s.qn,s.rc?.t].join():[S.v,G&&S.v[0]==='l'?[G.qi,G.turn,G.rs,G.ph].join():''].join()};
+function pouls(){ // sons, annonces et animations de la finition commune
+  const s=etatMent(),G=S.g,un=!s&&G&&S.v[0]==='l';if(!s&&!un)return;const it=s?s.rc:S.v==='lreveal'?G.rv[G.rs]:null,moi=s&&P?(s.pl||[]).find(p=>p.p===P.me):null;
+  F.suivre(app,{jeu:'menteries',role:un?'un':H&&!H.self?'tele':H?'hote':'joueur',type:genreMent(),ecran:ecranMent(),n:(s?s.pl||[]:G.pl).filter(p=>!p.g).length,t:s?num2(s.t):99,tm:s?num2(s.tm):1,m:s?s.m:mult(G.qi+1,G.qs.length),qn:s?s.qn:G.qi+1,etape:1,moi:!!moi,fini:!!moi?.ok,gagnante:!!it&&!!it.tr,double_:F.t(LG,'double'),final_:F.t(LG,'finale')});
 }
 function go(v,extra){S.gc=false;Object.assign(S,extra||{});S.v=v;render();window.scrollTo?.(0,0)}
-function topBar(right){return `<div class="top"><span class="mini">Menteries</span>${right||''}</div>`}
+function topBar(right){return `<header class="top"><span class="mini">Menteries</span><span class="fx-fin">${right||''}${F.bouton(LG)}</span></header>`}
 
 // ---------- vues ----------
 const VIEWS={
 home:()=>`<div class="hero">${MOOSE}<h1>Menteries</h1>
 <p style="max-width:34em">Une question bizarre mais vraie, un trou à remplir. Invente une menterie assez crédible pour piéger ta gang, pis trouve la vraie réponse.</p></div>
-<div class="card"><div class="row" style="flex-direction:column">
-<button data-a="setup">Jouer sur un seul téléphone</button>
-<button class="alt" data-a="host">Créer une partie (écran télé)</button>
-<button class="alt" data-a="hostcellform">Créer une partie, tout le monde sur son cell</button>
-<button class="alt" data-a="joinform">Rejoindre avec un code</button>${folBtn()}</div>
-<details><summary>Comment on joue</summary>
+${suiteHTML()||resumeHTML()}${tuilesMenu()}${folBtn()}
+<div class="card"><details style="margin:0"><summary>Comment on joue</summary>
 <ol><li>Une question bizarre mais vraie apparaît, avec un trou.</li><li>Chaque joueur écrit en cachette une fausse réponse crédible.</li><li>On mélange les menteries avec la vraie réponse. Tout le monde vote pour celle qu'il pense vraie.</li><li><b>1000 pts</b> si tu trouves la vraie. <b>500 pts</b> par joueur qui tombe dans ta menterie. La 2e moitié vaut double, la finale triple.</li></ol>
-<p class="small mute">Sur un seul téléphone, vous vous le passez. En mode écran télé, chaque joueur rejoint sur son cell avec le code${SITE?', sans compte.':' : il faut que chaque joueur ait un compte Claude et soit invité sur cette page.'}</p></details>
-${S.err?`<p class="err">${esc(S.err)}</p>`:''}</div>
-${suiteHTML()||resumeHTML()}`,
+<p class="small mute">Sur un seul téléphone, vous vous le passez. En mode écran télé, chaque joueur rejoint sur son cell avec le code${SITE?', sans compte.':' : il faut que chaque joueur ait un compte Claude et soit invité sur cette page.'}</p>
+<p class="small mute">Les noms et les menteries passent par des serveurs de messages publics. Écris rien de confidentiel.</p></details>${S.err?`<p class="err">${esc(S.err)}</p>`:''}</div>`,
 
 hostcellform:()=>`${topBar('<button class="ghost" style="width:auto" data-a="home">Menu</button>')}
 <div class="card"><h2>Partie sur les cells</h2><p class="mute">Pas de télé : chaque joueur, toi compris, joue sur son cell. Ton cell tient la partie, alors garde-le allumé avec la page ouverte.</p>
@@ -734,17 +761,16 @@ ${revealCard(it,BANK[G.qs[G.qi]].q)}
 
 lscores:()=>{const G=S.g,last=G.qi>=G.qs.length-1;return `${topBar(`<span class="tag w">Après ${G.qi+1} question${G.qi?'s':''}</span>`)}
 <div class="card"><h2>Pointage</h2>${scoreList(G.pl.map(p=>({n:p.n,s:p.s,d:p.d||0})))}</div>
-<button data-a="lnextq">${last?'Résultats finaux':'Question suivante'}</button>`},
+<button data-a="lnextq">${last?'Voir le gagnant':'Question suivante'}</button>`},
 
-lend:()=>{const G=S.g;return `<div class="hero">${MOOSE}<h2>${esc(winnerTxt(G.pl))}</h2></div>
-<div class="card">${scoreList(G.pl.map(p=>({n:p.n,s:p.s})),true)}</div>
-<div class="row"><button data-a="lagain">Rejouer, même gang</button><button class="alt" data-a="home">Menu</button></div><div class="row" style="margin-top:12px">${jeux(G.pl.length,true)}${folBtn()}</div>`},
+lend:()=>{const G=S.g;return `${finale(G.pl)}
+<div class="row" style="margin-top:22px"><button data-a="lagain">Rejouer, même gang</button><button class="alt" data-a="home">Menu</button></div><div class="row" style="margin-top:12px">${jeux(G.pl.length,true)}${folBtn()}</div>`},
 
 host:()=>hostView(),
 change:()=>`<div class="hero">${MOOSE}<h2>${GR?gt(S.va||'va_joueur'):'…'}</h2><p>${GR?gt((S.va||'va_joueur')+'2'):''}</p></div>`,
 joinform:()=>`${topBar('<button class="ghost" style="width:auto" data-a="home">Menu</button>')}
 <div class="card"><h2>Rejoindre</h2><form id="fj">
-<p><label for="jc" class="small mute">Code de la partie (sur la télé)</label> <input id="jc" maxlength="14" autocapitalize="characters" autocomplete="off" value="${esc(S.jc||'')}" ${S.jc?'':'autofocus'}></p>
+<p><label for="jc" class="small mute">Code de la partie</label> <input id="jc" maxlength="14" autocapitalize="characters" autocomplete="off" value="${esc(S.jc||'')}" ${S.jc?'':'autofocus'}></p>
 <p><label for="jn" class="small mute">Ton nom</label><input id="jn" maxlength="14" autocomplete="off" value="${esc(S.jn||'')}"></p>
 ${S.err?`<p class="err">${esc(S.err)}</p>`:''}<button type="submit">Embarquer</button></form></div>`,
 player:()=>playerView(),
@@ -752,16 +778,17 @@ wait:()=>`<div class="hero" style="margin-top:40px">${MOOSE}<p>${esc(S.msg||'Con
 };
 
 function revealCard(it,q){
-  const head=it.tr?'<div class="verdict t">LA VRAIE RÉPONSE!</div>':it.h?'<div class="verdict f">Menterie de la maison</div>':'<div class="verdict f">MENTERIE!</div>';
-  const by=it.tr?'':it.h?'<p class="mute">Écrite par l’orignal.</p>':`<p>Inventée par <b>${esc(it.by.join(', '))}</b>${it.f.length?` · <span class="pts">+${it.p*it.f.length} chacun</span>`:''}</p>`;
-  const f=it.f.length?`<p>${it.tr?'Trouvée par':'Se sont fait avoir'} : <b>${esc(it.f.join(', '))}</b>${it.tr?` · <span class="pts">+${it.p} chacun</span>`:''}</p>`:`<p class="mute">${it.tr?'Personne l’a trouvée!':'Personne est tombé dedans.'}</p>`;
+  const head=it.tr?'<div class="verdict t">La vraie réponse!</div>':it.h?'<div class="verdict f">Menterie de la maison</div>':'<div class="verdict f">Menterie!</div>';
+  const by=it.tr?'':it.h?'<p class="mute">Écrite par l’orignal.</p>':`<p>${F.pile(it.by)} Inventée par <b>${esc(it.by.join(', '))}</b>${it.f.length?` · <span class="pts">+${num(it.p*it.f.length)} chacun</span>`:''}</p>`;
+  const f=it.f.length?`<p>${it.tr?'Trouvée par':'Se sont fait avoir'}${it.tr?` · <span class="pts">+${num(it.p)} chacun</span>`:''}</p>${F.votants(it.f)}`:`<p class="mute">${it.tr?'Personne l’a trouvée!':'Personne est tombé dedans.'}</p>`;
   const al=it.tr&&Array.isArray(it.al)&&it.al.length?`<p class="small">Aussi vrai : ${esc(it.al.join(', '))}</p>`:'';
-  return `<div class="card reveal pop"><p class="small mute">${esc(q).replace('____','…')}</p><div class="ans">${esc(it.t)}</div>${head}${al}${by}${f}</div>`;
+  return `<div class="card reveal"><p class="small mute">${esc(q).replace('____','…')}</p><div class="ans">${esc(it.t)}</div>${head}<div class="apres">${al}${by}${f}</div></div>`;
 }
 function scoreList(rows,final){
-  const r=rows.slice().sort((a,b)=>b.s-a.s);
-  return `<ol class="list ${final?'pod':''}">${r.map((p,i)=>`<li><span>${i+1}. ${esc(p.n)}</span><span>${p.d?`<span class="pts">+${p.d}</span> · `:''}${p.s.toLocaleString('fr-CA')}</span></li>`).join('')}</ol>`;
+  const moi=P&&(S.v==='host'||S.v==='player')?P.me:null;
+  return F.rangs(rows.map(p=>({n:p.n,s:num2(p.s),d:final?0:num2(p.d),k:p.p})),{nb:num,moi});
 }
+const finale=pl=>`<div class="hero petithero">${MOOSE}<h2 class="fx-titre-fin">${esc(winnerTxt(pl))}</h2></div>${F.podium(pl.map(p=>({n:p.n,s:num2(p.s),k:p.p})),{nb:num,moi:P&&(S.v==='host'||S.v==='player')?P.me:null})}`;
 function winnerTxt(pl){
   const top=Math.max(...pl.map(p=>p.s)),w=pl.filter(p=>p.s===top).map(p=>p.n);
   return w.length>1?`Égalité! ${w.join(' et ')}`:`${w[0]} gagne la partie!`;
@@ -871,7 +898,7 @@ function hostTick(){
     pushHost();const b=app.querySelector('#tbar');if(b){b.style.width=(100*H.t/H.tmax)+'%';const s=app.querySelector('#tsec');if(s)s.textContent=H.t}else render();
   } else if(H.ph==='reveal'){
     H.rt=(H.rt||0)+1000;
-    if(H.rt>=REVEAL_MS){H.rt=0;if(H.st<H.rv.length-1){H.st++;pushHost();render()}else hostToScores()}
+    if(H.rt>=(H.rv[H.st].f.length||H.rv[H.st].tr?5200:3600)){H.rt=0;if(H.st<H.rv.length-1){H.st++;pushHost();render()}else hostToScores()}
   }
 }
 function hostStart(){
@@ -919,26 +946,25 @@ function pushHost(){
   });
 }
 function hostView(){
-  const code=`<span class="tag">Code : ${esc(H.c)}</span>`,chips=H.pl.map(p=>`<span class="chip ${p.gone?'off':''} ${(H.ph==='write'&&H.ans[p.p])||(H.ph==='vote'&&H.votes[p.p]!==undefined)?'ok':''}">${esc(p.n)}${H.redo[p.p]?' ✋':''}${p.ov?' ⚠':''}</span>`).join('');
+  const code=`<span class="tag">Code : ${esc(H.c)}</span>`,chips=F.puces(H.pl.map(p=>{const ok=(H.ph==='write'&&H.ans[p.p])||(H.ph==='vote'&&H.votes[p.p]!==undefined);return {n:p.n,absent:p.gone,fait:ok,attend:!ok}}));
   const Q=BANK[H.qs[H.qn-1]];
   if(H.ph==='lobby')return `${topBar(code)}<div class="grid2"><div class="hero">${MOOSE}<h1>Menteries</h1></div>
-<div class="card"><h2>Rejoignez la partie</h2>${SITE?`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div id="qr" style="background:#fff;padding:10px;border-radius:12px;line-height:0"></div><p style="flex:1 1 200px">Scannez le code avec votre cell, ou allez sur <b>${esc(location.host+location.pathname.replace(/index\.html$/,''))}</b>, touchez <b>Rejoindre</b> et entrez :</p></div>`:'<p>Sur votre cell, ouvrez cette même page, touchez <b>Rejoindre avec un code</b> et entrez :</p>'}<div class="big" style="color:var(--bad)">${esc(H.c)}</div>
-<p class="mute">${active().length} joueur${active().length>1?'s':''} sur 8 · minimum 2</p><div class="pl" style="color:var(--ink)">${active().map(p=>`<span class="chip" style="background:var(--yel);color:var(--yel-ink)">${esc(p.n)}${p.ov?' ⚠':''}</span>`).join('')||'<span class="mute">En attente de joueurs…</span>'}</div>
+<div class="card"><h2>Rejoignez la partie</h2>${SITE?`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div id="qr" style="background:#fff;padding:10px;border-radius:12px;line-height:0"></div><p style="flex:1 1 200px">Scannez avec votre cell, ou allez sur ${F.site(location.host+location.pathname.replace(/index\.html$/,''))} pis entrez ce code :</p></div>`:'<p>Sur votre cell, ouvrez cette même page, touchez <b>Rejoindre avec un code</b> et entrez :</p>'}<div class="big" style="color:var(--bad)">${esc(H.c)}</div>
+<p class="mute">${active().length} joueur${active().length>1?'s':''} sur 8 · minimum 2</p>${active().length?F.puces(active().map(p=>({n:p.n+(p.ov?' ⚠':'')})),'creux'):'<p class="mute">En attente de joueurs…</p>'}
 <p><b>Longueur</b></p><div class="row">${[4,7,10].map(k=>`<button class="${H.tot===k?'':'alt'}" data-a="htot" data-i="${k}">${k} questions</button>`).join('')}</div>
 ${catRow(H.cat,'hcat')}
-${enRoute()}${verWarn()}<p style="margin-top:14px"><button data-a="hstart" ${active().length<2?'disabled':''}>Partir la partie</button></p>${jeux(active().length,false)}
-${SITE?'<p class="small mute">Gardez cet écran ouvert et allumé pendant toute la partie.</p>':'<p class="small mute">Chaque joueur doit être connecté à Claude et invité sur cette page (bouton Partager).</p>'}</div></div>`;
+${enRoute()}${verWarn()}${jeux(active().length,false)}
+${SITE?'<p class="small mute">Gardez cet écran ouvert et allumé pendant toute la partie.</p>':'<p class="small mute">Chaque joueur doit être connecté à Claude et invité sur cette page (bouton Partager).</p>'}<div class="fx-pied"><button data-a="hstart" ${active().length<2?'disabled':''}>Partir la partie</button></div></div></div>`;
   if(H.ph==='write'||H.ph==='vote')return `${topBar(catTag(H.cat)+code)}<p class="tag w">Question ${H.qn}/${H.tot} · ${multTxt(mult(H.qn,H.tot))}</p>
 <div class="card pop"><div class="prompt">${promptHTML(Q.q)}</div></div>
-<div class="bar"><i id="tbar" style="width:${100*H.t/H.tmax}%"></i></div>
-<p class="disp" style="font-size:26px">${H.ph==='write'?'Écrivez vos menteries sur vos cells!':'Votez pour la vraie réponse!'} <span id="tsec">${H.t}</span> s</p>
+<div class="secondes" style="font-size:24px"><div class="bar"><i id="tbar" style="width:${100*H.t/H.tmax}%"></i></div><span>Il reste <b id="tsec" data-l="t">${H.t}</b> s</span></div>
+<h2 style="margin:16px 0">${H.ph==='write'?'Écrivez vos menteries sur vos cells!':'Votez pour la vraie réponse!'}</h2>
 ${H.ph==='vote'?`<div class="opts">${H.opts.map(o=>`<div class="btn opt" style="display:flex;align-items:center">${esc(o.t)}</div>`).join('')}</div>`:''}
 <div class="pl">${chips}</div>${verWarn()}<div class="row"><button class="ghost" data-a="hskip">Passer à la suite</button></div>`;
-  if(H.ph==='reveal')return `${topBar(code)}${revealCard(H.rv[H.st],Q.q)}<p class="mute" style="color:inherit;opacity:.8;text-align:center">${H.st+1} / ${H.rv.length}</p>`;
+  if(H.ph==='reveal')return `${topBar(code)}${revealCard(H.rv[H.st],Q.q)}<p class="mute" style="color:inherit;opacity:.8;text-align:center">${H.st+1} / ${H.rv.length}</p><p style="text-align:center"><button class="ghost" style="width:auto" data-a="hskip">${H.st<H.rv.length-1?'Suivante':'Voir le pointage'}</button></p>`;
   if(H.ph==='scores')return `${topBar(code)}<div class="card"><h2>Pointage après ${H.qn} question${H.qn>1?'s':''}</h2>${scoreList(H.pl)}</div>
-<button data-a="hnext">${H.qn>=H.tot?'Résultats finaux':'Question suivante'} (${H.t} s)</button>`;
-  if(H.ph==='end')return `<div class="grid2"><div class="hero">${MOOSE}<h2>${esc(winnerTxt(H.pl))}</h2></div><div class="card">${scoreList(H.pl.map(p=>({n:p.n,s:p.s})),true)}
-<div class="row"><button data-a="hagain">Rejouer avec la même gang</button><button class="alt" data-a="hquit">Fermer la salle</button></div><div class="row" style="margin-top:12px">${jeux(active().length,false)}${folBtn()}</div></div></div>`;
+<button data-a="hnext">${H.qn>=H.tot?'Voir le gagnant':'Question suivante'} (${H.t} s)</button>`;
+  if(H.ph==='end')return `${finale(H.pl)}<div class="row" style="margin-top:22px"><button data-a="hagain">Rejouer avec la même gang</button><button class="alt" data-a="hquit">Fermer la salle</button></div><div class="row" style="margin-top:12px">${jeux(active().length,false)}${folBtn()}</div>`;
   return '';
 }
 
@@ -946,17 +972,18 @@ function hostCellView(){
   const code=`<span class="tag">Code : ${esc(H.c)}</span>`;
   if(H.ph==='lobby'){
     const n=active().length;
-    return `${topBar(code)}<div class="card"><h2>Fais embarquer ta gang</h2>${SITE?`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div id="qr" style="background:#fff;padding:10px;border-radius:12px;line-height:0"></div><p style="flex:1 1 180px">Les autres scannent ce code, ou vont sur <b>${esc(location.host+location.pathname.replace(/index\.html$/,''))}</b>, touchent <b>Rejoindre</b> et entrent :</p></div>`:'<p>Les autres ouvrent cette page, touchent <b>Rejoindre avec un code</b> et entrent :</p>'}
+    return `${topBar()}<div class="card"><h2>Fais embarquer ta gang</h2>${SITE?`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div id="qr" style="background:#fff;padding:10px;border-radius:12px;line-height:0"></div><p style="flex:1 1 180px">Scannez avec votre cell, ou allez sur ${F.site(location.host+location.pathname.replace(/index\.html$/,''))} pis entrez ce code :</p></div>`:'<p>Les autres ouvrent cette page, touchent <b>Rejoindre avec un code</b> et entrent :</p>'}
 <div class="big" style="color:var(--bad)">${esc(H.c)}</div>
-<p class="mute">${n} joueur${n>1?'s':''} sur 8, toi compris · minimum 2</p><div class="pl" style="color:var(--ink)">${active().map(p=>`<span class="chip" style="background:var(--yel);color:var(--yel-ink)">${esc(p.n)}</span>`).join('')}</div>
+<p class="mute">${n} joueur${n>1?'s':''} sur 8, toi compris · minimum 2</p>${F.puces(active().map(p=>({n:p.n})),'creux')}
 <p><b>Longueur</b></p><div class="row">${[4,7,10].map(k=>`<button class="${H.tot===k?'':'alt'}" data-a="htot" data-i="${k}">${k} questions</button>`).join('')}</div>
 ${catRow(H.cat,'hcat')}
-${enRoute()}${verWarn()}<p style="margin-top:14px"><button data-a="hstart" ${n<2?'disabled':''}>Partir la partie</button></p>${jeux(n,false)}
-<p class="small mute">Garde ton cell allumé avec cette page ouverte : c'est lui qui tient la partie. Si tu changes d'app un instant, la partie t'attend.</p></div>`;
+${enRoute()}${verWarn()}<p class="small mute" style="margin-top:14px">Garde ton cell allumé avec cette page ouverte : c'est lui qui tient la partie. Si tu changes d'app un instant, la partie t'attend.</p></div>${jeux(n,false)}
+<div class="fx-pied"><button data-a="hstart" ${n<2?'disabled':''}>Partir la partie</button></div>`;
   }
   let extra='';
-  if(H.ph==='write'||H.ph==='vote')extra=`<div class="bar"><i id="tbar" style="width:${100*H.t/(H.tmax||1)}%"></i></div><p class="small" style="opacity:.85"><span id="tsec">${H.t}</span> s · Hôte : <button class="ghost" style="width:auto;min-height:40px;padding:6px 14px;font-size:15px" data-a="hskip">Passer à la suite</button></p>`;
-  if(H.ph==='scores')extra=`<button data-a="hnext">${H.qn>=H.tot?'Résultats finaux':'Question suivante'}</button>`;
+  if(H.ph==='write'||H.ph==='vote')extra=`<p style="text-align:center;margin-top:20px"><button class="ghost" style="width:auto;min-height:44px;padding:6px 16px;font-size:16px" data-a="hskip">Passer à la suite</button></p>`;
+  if(H.ph==='reveal')extra=`<p style="text-align:center;margin-top:20px"><button class="ghost" style="width:auto;min-height:44px;padding:6px 16px;font-size:16px" data-a="hskip">${H.st<H.rv.length-1?'Suivante':'Voir le pointage'}</button></p>`;
+  if(H.ph==='scores')extra=`<button data-a="hnext">${H.qn>=H.tot?'Voir le gagnant':'Question suivante'}</button>`;
   if(H.ph==='end')extra=`<div class="row"><button data-a="hagain">Rejouer avec la même gang</button><button class="alt" data-a="hquit">Fermer la partie</button></div><div class="row" style="margin-top:12px">${jeux(active().length,false)}${folBtn()}</div>`;
   return playerView()+extra;
 }
@@ -1029,7 +1056,7 @@ function newGame(p){ // vide les réponses d'une partie précédente
   if(PR&&!(H&&H.self))PR.presence({r:'p',n:p.name,u:p.u,ver:VER,a:null,v:null}).catch(()=>{});
 }
 // le temps qui reste, chez chaque joueur (l'hôte sur son cell a déjà le sien)
-const ptime=s=>H&&H.self||!s.tm?'':`<div class="bar"><i id="ptbar" style="width:${100*Math.max(0,s.t)/s.tm}%"></i></div><p class="small mute" style="margin:4px 0 10px"><span id="ptsec">${Math.max(0,s.t)}</span> s</p>`;
+const ptime=s=>{if(!s.tm)return '';const x=H&&H.self?'t':'pt';return `<div class="secondes"><div class="bar"><i id="${x}bar" style="width:${100*Math.max(0,s.t)/s.tm}%"></i></div><span>Il reste <b id="${x}sec" data-l="t">${Math.max(0,s.t)}</b> s</span></div>`};
 function updPTimer(s){
   if(!s||!s.tm)return;const b=app.querySelector('#ptbar');if(b)b.style.width=(100*Math.max(0,s.t)/s.tm)+'%';const t=app.querySelector('#ptsec');if(t)t.textContent=Math.max(0,s.t);
 }
@@ -1076,24 +1103,24 @@ function playerView(){
   const vbar=s.v!==VER&&!(H&&H.self)?`<div class="card"><p class="err">Ton cell pis l’hôte ont pas la même version du jeu. Recharge la page sur les deux appareils.</p><button data-a="reload">Recharger</button></div>`:'';
   if(s.ph==='ferme')return `${topBar()}<div class="hero">${MOOSE}<h2>${s.va&&GR?gt('va_joueur'):'L’hôte a fermé la partie'}</h2><p>${s.va&&GR?gt('va_joueur2'):''}</p></div>`;
   const me=(s.pl||[]).find(p=>p.p===P.me),bar=vbar+topBar(`<span class="tag">${esc(P.name)}${me?' · '+me.s.toLocaleString('fr-CA'):''}</span>`);
-  const prompt=s.q?`<div class="card"><div class="prompt">${promptHTML(s.q)}</div></div>`:'';
+  const tag=`<p class="tag w">Question ${num(s.qn)}/${num(s.tot)} · ${multTxt(s.m)}</p>${s.k==='k'?catTag('k'):''}`,prompt=s.q?`${tag}<div class="card"><div class="prompt">${promptHTML(s.q)}</div></div>`:'';
   const done=(s.pl||[]).filter(p=>p.ok&&!p.g).length,tot=(s.pl||[]).filter(p=>!p.g).length;
   const refus=s.no&&s.no[P.me];
   if(!me&&refus)return `${bar}<div class="card"><h2>${refus==='nom'?`Le nom « ${esc(P.name)} » est déjà pris`:'La partie est pleine'}</h2><p>${refus==='nom'?'Prends un autre nom pour embarquer.':'C’est 8 joueurs au maximum. Tu pourras embarquer si quelqu’un part.'}</p><div class="row">${refus==='nom'?'<button data-a="pname">Changer de nom</button>':''}<button class="alt" data-a="pleave">Quitter</button></div></div>`;
   if(!me&&s.ph==='lobby')return `${bar}<div class="card"><h2>On te fait une place…</h2><p>L’hôte t’a pas encore vu. Garde la page ouverte.</p></div>`;
   if(!me)return `${bar}<div class="card"><h2>Partie déjà commencée</h2><p>Tu pourras embarquer à la prochaine partie.</p></div>`;
   switch(s.ph){
-  case 'lobby':return `${bar}<div class="hero">${MOOSE}<h2>T'es dedans!</h2><p>On attend que l'hôte parte la partie.</p><p>Catégorie : <b>${esc((CATS[s.k]||CATS.a).n)}</b></p></div><div class="pl">${(s.pl||[]).filter(p=>!p.g).map(p=>`<span class="chip ${p.p===P.me?'ok':''}">${esc(p.n)}</span>`).join('')}</div>`;
+  case 'lobby':return `${bar}<div class="hero">${MOOSE}<h2>T'es dedans!</h2><p>On attend que l'hôte parte la partie.</p><p>Catégorie : <b>${esc((CATS[s.k]||CATS.a).n)}</b></p></div>${F.puces((s.pl||[]).filter(p=>!p.g).map(p=>({n:p.n,moi:p.p===P.me})))}`;
   case 'write':
-    if(me.ok&&P.editing!==s.qn)return `${bar}${ptime(s)}${prompt}<div class="card"><p><b>Menterie envoyée :</b> ${esc(P.my[s.qn]||'')}</p>${P.fx&&P.fx[s.qn]?'<p class="small mute">J’ai corrigé l’orthographe.</p>':''}<p class="mute">${done}/${tot} joueurs ont écrit.</p><button class="alt" data-a="pedit">Changer ma menterie</button></div>`;
-    return `${bar}<p class="tag w">Question ${s.qn}/${s.tot} · ${multTxt(s.m)}</p>${s.k==='k'?catTag('k'):''}${ptime(s)}${prompt}<div class="card"><form id="fpw"><label for="plie" class="small mute">Ta menterie</label><input id="plie" maxlength="${MAXLEN}" autocomplete="off" placeholder="Écris quelque chose de crédible" value="${esc(me.x?'':(P.my[s.qn]||(P.draft&&P.draft.qn===s.qn&&P.draft.gm===s.gm?P.draft.t:'')))}">
+    if(me.ok&&P.editing!==s.qn)return `${bar}${prompt}${ptime(s)}<div class="card fx-envoye"><div class="fx-coche" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 17l7 7L26 9"/></svg></div><h2>C’est envoyé!</h2><p><b>${esc(P.my[s.qn]||'')}</b></p>${P.fx&&P.fx[s.qn]?'<p class="small mute">J’ai corrigé l’orthographe.</p>':''}${F.puces((s.pl||[]).filter(p=>!p.g).map(p=>({n:p.n,fait:p.ok,attend:!p.ok})))}<p></p><button class="alt" data-a="pedit">Changer ma menterie</button></div>`;
+    return `${bar}${prompt}${ptime(s)}<div class="card"><form id="fpw"><label for="plie" class="small mute">Ta menterie</label><input id="plie" maxlength="${MAXLEN}" autocomplete="off" placeholder="Écris quelque chose de crédible" value="${esc(me.x?'':(P.my[s.qn]||(P.draft&&P.draft.qn===s.qn&&P.draft.gm===s.gm?P.draft.t:'')))}">
 ${me.x?`<p class="err">${truthMsg(me.x)}</p>`:''}<p><button type="submit">Envoyer</button></p></form></div>`;
   case 'vote':{const mine=fold(P.my[s.qn]||'\u0000')||'\u0000';
-    return `${bar}${ptime(s)}${prompt}<p>${P.vote[s.qn]!==undefined?`Vote enregistré. Tu peux changer d'idée. (${done}/${tot})`:'Laquelle est la vraie?'}</p><div class="opts">${(s.o||[]).map((t,i)=>fold(t)===mine?`<button class="opt mine" disabled>${esc(t)} <span class="small">(la tienne)</span></button>`:`<button class="opt ${P.vote[s.qn]===i?'sel':''}" data-a="pv" data-i="${i}">${esc(t)}</button>`).join('')}</div>`}
+    return `${bar}${prompt}${ptime(s)}<h2 style="margin:18px 0 12px">Laquelle est vraie?</h2><p>${P.vote[s.qn]!==undefined?`Vote enregistré. Tu peux changer d'idée. (${done}/${tot})`:''}</p><div class="opts">${(s.o||[]).map((t,i)=>fold(t)===mine?`<button class="opt mine" disabled>${esc(t)} <span class="small">(la tienne)</span></button>`:`<button class="opt ${P.vote[s.qn]===i?'sel':''}" data-a="pv" data-i="${i}">${esc(t)}</button>`).join('')}</div>`}
   case 'reveal':return `${bar}${s.rc?revealCard(s.rc,s.q||''):''}`;
   case 'scores':{const r=(s.pl||[]).slice().sort((a,b)=>b.s-a.s),rank=r.findIndex(p=>p.p===P.me)+1;
-    return `${bar}<div class="card"><h2>${rank===1?'Tu mènes!':'T’es '+rank+'e'}</h2><p>${me.d?`<span class="pts">+${me.d}</span> cette question. `:'Aucun point cette fois. '}Total : <b>${me.s.toLocaleString('fr-CA')}</b></p>${scoreList(s.pl)}</div>`}
-  case 'end':return `${bar}<div class="hero">${MOOSE}<h2>${esc(winnerTxt(s.pl))}</h2></div><div class="card">${scoreList(s.pl.map(p=>({n:p.n,s:p.s})),true)}</div>${H&&H.self?'':`<div class="row">${folBtn()}</div>`}`;
+    return `${bar}<div class="card"><h2>${!num2(me.s)?'Pointage':r[0].s===me.s?(r[1]&&r[1].s===me.s?'Égalité en tête!':'Tu mènes!'):'T’es '+(r.findIndex(p=>p.s===me.s)+1)+'e'}</h2><p>${me.d?`<span class="pts">+${me.d}</span> cette question. `:'Aucun point cette fois. '}Total : <b>${me.s.toLocaleString('fr-CA')}</b></p>${scoreList(s.pl)}</div>`}
+  case 'end':return `${bar}${finale(s.pl)}<p></p>${H&&H.self?'':`<div class="row">${folBtn()}</div>`}`;
   }
   return bar;
 }
@@ -1124,7 +1151,7 @@ app.addEventListener('click',e=>{
   case 'joinform':go('joinform');break;
   case 'htot':H.tot=i;pushHost();render(true);break;
   case 'hstart':hostStart();break;
-  case 'hskip':if(H.ph==='write')hostToVote();else if(H.ph==='vote')hostToReveal();break;
+  case 'hskip':if(H.ph==='reveal'){H.rt=1e6;hostTick()}else if(H.ph==='write')hostToVote();else if(H.ph==='vote')hostToReveal();break;
   case 'hnext':if(H&&H.ph==='scores')hostNextQ();break;
   case 'hagain':H.ph='lobby';H.qn=0;H.pl=active();H.pl.forEach(p=>{p.s=0;p.d=0});pushHost();render(true);break;
   case 'hquit':if(HR)HR.leave().catch(()=>{});HR=null;H=null;P=null;clearInterval(tick);saveLS(HKEY,null);sset(null);go('home');break;
@@ -1183,6 +1210,7 @@ addEventListener('pagehide',()=>{if(H)pushHost();if(P)saveMine()});
 app.addEventListener('input',e=>{if(e.target&&e.target.id==='plie'&&P&&P.hs){P.draft={qn:P.hs.qn,gm:P.hs.gm,t:e.target.value};saveMine()}});
 
 // ---------- démarrage ----------
+F.installer(app);
 function start(d){
   d=d||{};
   try{if(typeof Orthographe!=='undefined')Orthographe.charger(self.MENTERIES_MOTS||'lib/fr-mots-v1.txt').then(()=>{self.MENTERIES_MOTS=null})}catch(e){}
