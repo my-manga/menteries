@@ -113,7 +113,7 @@ a.g-btn{display:grid;place-items:center;min-height:52px;padding:12px 20px;border
 </head>
 <body>
 <main id="app" aria-live="polite"><div class="hero"><h1>Menteries</h1><p>Chargement…</p></div></main>
-<script src="lib/mqtt-5.17.0.min.js"></script><script src="lib/qrcode-generator-1.4.4.js"></script><script src="orthographe.js"></script><script src="langues/groupe.fr-CA.js"></script><script src="js/groupe.js"></script><script src="langues/finition.fr-CA.js"></script><script src="js/finition.js"></script>
+<script src="lib/mqtt-5.17.0.min.js"></script><script src="lib/qrcode-generator-1.4.4.js"></script><script src="orthographe.js"></script><script src="langues/groupe.fr-CA.js"></script><script src="js/groupe.js"></script><script src="langues/finition.fr-CA.js"></script><script src="js/finition.js"></script><script src="langues/temps.fr-CA.js"></script><script src="js/temps.js"></script>
 <script>
 const BANK=[
 {"q":"Les wombats font des crottes en forme de ____.","a":"cubes","x":["cube","carrés","carré"],"d":"cœurs","dd":["triangles","beignes","spirales"],"c":"b"},
@@ -585,6 +585,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--
 const mult=(qn,tot)=>qn===tot?3:(qn<=Math.ceil((tot-1)/2)?1:2);
 const multTxt=m=>m===3?'Finale · points ×3':m===2?'Points ×2':'Points ×1';
 const num2=n=>Number(n)||0,num=n=>num2(n).toLocaleString('fr-CA');
+const Z=self.FolleriesTemps || { bouton: () => '', bandeau: () => '', arreter() {}, repartir() {}, signaler() {}, court: () => '', reviens: () => '', parti: () => '', partis: () => '', rythme: () => 'n', choisir: r => r, temps: (H, n) => n, choixRythme: () => '', ligneRythme: () => '' }; // pause, « Je reviens » et rythme (js/temps.js)
 const F=self.FolleriesFinition,LG='fr-CA',tuilesMenu=()=>F.tuiles(LG,{creer:'hostcellform',joindre:'joinform',tele:'host',un:'setup'},{fort:'',pale:'alt'});
 const promptHTML=q=>esc(q).replace('____','<span class="blank">____</span>');
 const MAXLEN=40,MINOPT=5,ME='hote-joueur';
@@ -675,8 +676,9 @@ let tick=null,roomNS=null;
 const hot=self.claude?.hot;
 hot?.snapshot?.(()=>({S,H:H&&{...H},P:P&&{code:P.code,name:P.name}}));
 
-let lastCellS=null;
+let lastCellS=null,foyer=null; // foyer : la case où on était en train d'écrire
 function render(force){
+  {const e=document.activeElement;foyer=e&&e.id==='plie'?[e.selectionStart,e.selectionEnd]:null}
   {const g=S.v==='host'&&H?H.pl:S.v==='player'?P?.hs?.pl:S.g?.pl;if(g?.length)F.gang(g.map(p=>p.n))}
   if(S.v==='host'&&H&&H.self){
     const s=buildState();
@@ -698,6 +700,7 @@ function afterRender(){
   const qr=app.querySelector('#qr');
   if(qr&&H&&typeof qrcode!=='undefined'){try{const g=qrcode(0,'M');g.addData(location.origin+location.pathname.replace(/[^/]*$/,'')+'?c='+encodeURIComponent(H.c));g.make();qr.innerHTML=g.createSvgTag({cellSize:4,margin:0});const sv=qr.querySelector('svg');if(sv){sv.style.width='150px';sv.style.height='150px'}}catch(e){qr.remove()}}else if(qr)qr.remove();
   app.querySelector('[autofocus]')?.focus();
+  if(foyer){const e=app.querySelector('#plie');if(e){e.focus({preventScroll:true});try{e.setSelectionRange(foyer[0],foyer[1])}catch(x){}}foyer=null}
   const e=ecranMent(),neuf=e!==ecranVu;ecranVu=e;F.apres(app,{neuf,type:genreMent(),nb:num});pouls();
 }
 let ecranVu='';
@@ -705,9 +708,14 @@ const GM={lobby:'salon',write:'ecrire',vote:'vote',reveal:'montre',scores:'point
 const etatMent=()=>S.v==='host'&&H?buildState():S.v==='player'?P?.hs:null;
 const genreMent=()=>{const s=etatMent();return s?GM[s.ph]||'menu':GL[S.v]||'menu'};
 const ecranMent=()=>{const s=etatMent(),G=S.g;return s?[S.v,s.ph,s.qn,s.rc?.t].join():[S.v,G&&S.v[0]==='l'?[G.qi,G.turn,G.rs,G.ph].join():''].join()};
+const arretable=()=>!!H&&!H.pz&&['write','vote','reveal','scores'].includes(H.ph),bPause=()=>arretable()?Z.bouton(LG,'ghost'):'';
+const bReviens=()=>P&&!P.ab&&!H&&P.hs&&['write','vote','reveal','scores'].includes(P.hs.ph)&&P.hs.pl.some(p=>p.p===P.me)?Z.reviens(LG,'ghost'):'';
+const surPartis=s=>s.pz?'':Z.partis(LG,(s.pl||[]).filter(p=>p.g&&p.ab).map(p=>p.n));
+const ryRow=v=>Z.choixRythme(LG,'',v)?`<p style="margin-top:16px"><b>${Z.t(LG,'rythme')}</b></p><div class="row">${Z.RYTHMES.map(k=>`<button type="button" class="${(v||'n')===k?'':'alt'}" data-a="h_ry" data-i="${k}">${Z.t(LG,'ry_'+k)}</button>`).join('')}</div><p class="small mute">${Z.t(LG,'ry_'+(v||'n')+'_texte')}</p>`:'';
+const surPause=s=>s.pz?Z.bandeau(LG,{hote:!!H,absents:(s.pl||[]).filter(p=>p.g).map(p=>p.n)}):'';
 function pouls(){ // sons, annonces et animations de la finition commune
-  const s=etatMent(),G=S.g,un=!s&&G&&S.v[0]==='l';if(!s&&!un)return;const it=s?s.rc:S.v==='lreveal'?G.rv[G.rs]:null,moi=s&&P?(s.pl||[]).find(p=>p.p===P.me):null;
-  F.suivre(app,{jeu:'menteries',role:un?'un':H&&!H.self?'tele':H?'hote':'joueur',type:genreMent(),ecran:ecranMent(),n:(s?s.pl||[]:G.pl).filter(p=>!p.g).length,t:s?num2(s.t):99,tm:s?num2(s.tm):1,m:s?s.m:mult(G.qi+1,G.qs.length),qn:s?s.qn:G.qi+1,etape:1,moi:!!moi,fini:!!moi?.ok,gagnante:!!it&&!!it.tr,double_:F.t(LG,'double'),final_:F.t(LG,'finale')});
+  const s=etatMent(),G=S.g,un=!s&&G&&S.v[0]==='l';app.classList.toggle('fx-gele',!!(s&&s.pz));if(!s&&!un)return;Z.signaler('menteries',s&&s.pz);const it=s?s.rc:S.v==='lreveal'?G.rv[G.rs]:null,moi=s&&P?(s.pl||[]).find(p=>p.p===P.me):null;
+  F.suivre(app,{jeu:'menteries',role:un?'un':H&&!H.self?'tele':H?'hote':'joueur',type:genreMent(),ecran:ecranMent(),n:(s?s.pl||[]:G.pl).filter(p=>!p.g).length,t:s&&!s.pz?num2(s.t):99,tm:s?num2(s.tm):1,m:s?s.m:mult(G.qi+1,G.qs.length),qn:s?s.qn:G.qi+1,etape:1,moi:!!moi,fini:!!moi?.ok,gagnante:!!it&&!!it.tr,double_:F.t(LG,'double'),final_:F.t(LG,'finale')});
 }
 function go(v,extra){S.gc=false;Object.assign(S,extra||{});S.v=v;render();window.scrollTo?.(0,0)}
 function topBar(right){return `<header class="top"><span class="mini">Menteries</span><span class="fx-fin">${right||''}${F.bouton(LG)}</span></header>`}
@@ -777,7 +785,7 @@ joinform:()=>`${topBar('<button class="ghost" style="width:auto" data-a="home">M
 <p><label for="jc" class="small mute">Code de la partie</label> <input id="jc" maxlength="14" autocapitalize="characters" autocomplete="off" value="${esc(S.jc||'')}" ${S.jc?'':'autofocus'}></p>
 <p><label for="jn" class="small mute">Ton nom</label><input id="jn" maxlength="14" autocomplete="off" value="${esc(S.jn||'')}"></p>
 ${S.err?`<p class="err">${esc(S.err)}</p>`:''}<button type="submit">Embarquer</button></form>${GR&&S.invite?GR.boutonApp({langue:'fr-CA',P:'g-',code:S.jc}):''}</div>`,
-player:()=>playerView(),
+player:()=>playerView()+bReviens(),
 wait:()=>`<div class="hero" style="margin-top:40px">${MOOSE}<p>${esc(S.msg||'Connexion…')}</p></div>`
 };
 
@@ -827,7 +835,7 @@ async function startHost(restore,selfName,ap){
   go('wait',{msg:'Ouverture de la salle…'});
   const room=await getRoom();
   if(!room){go('home',{err:SITE?'Impossible de charger le module de connexion. Vérifie ta connexion Internet.':'Le mode écran télé marche pas dans cette vue. Joue sur un seul téléphone, ou ouvre la page dans claude.ai.'});return}
-  H=restore||{c:newCode(),ph:'lobby',pl:[],qs:[],qn:0,tot:7,cat:'a',ans:{},redo:{},opts:[],votes:{},rv:[],st:0,t:0,seen:{}};
+  H=restore||{c:newCode(),ph:'lobby',pl:[],qs:[],qn:0,tot:7,cat:'a',ry:Z.rythme(),ans:{},redo:{},opts:[],votes:{},rv:[],st:0,t:0,seen:{}};
   if(ap&&!restore){H.c=String(ap.c||H.c).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,14)||H.c;H.cat=['a','k'].includes(ap.cat)?ap.cat:'a';H.gr=ap.gr||null;H.so=GR&&GR.soir(ap.so);H.att={l:Array.isArray(ap.pl)?ap.pl:[],fin:Date.now()+45000}}
   if(GR&&!H.gr)H.gr=GR.neuf();
   if(selfName&&!restore){H.self={name:selfName,u:(ap&&ap.k)||uid()};H.selfPres={};H.pl.push({p:ME,n:selfName,s:0,d:0,u:H.self.u})}
@@ -849,18 +857,24 @@ function selfSend(patch){
 function hostPeers(peers,mine){
   if(!H)return;let changed=!!mine;
   if(H.self)peers=[...peers,{peer:ME,isMe:false,presence:{r:'p',n:H.self.name,u:H.self.u||'hote',ver:VER,...H.selfPres}}];
-  const live=new Set(),no={};
+  const live=new Set(),no={},ici=new Set(peers.map(p=>p.peer));
   for(const p of peers){
     const pr=p.presence||{};if(p.isMe||pr.r!=='p'||typeof pr.n!=='string')continue;
     const name=pr.n.trim().slice(0,14);if(!name)continue;
     live.add(p.peer);
     let pl=H.pl.find(x=>x.p===p.peer);
-    if(!pl){pl=(pr.u&&H.pl.find(x=>x.u===pr.u))||H.pl.find(x=>x.gone&&norm(x.n)===norm(name))||null;
+    if(pr.ab&&H.ph!=='lobby'){ // « Je reviens » : comme un joueur déconnecté, personne l'attend; sa réponse et ses points restent
+      pl=pl||(pr.u&&H.pl.find(x=>x.u===pr.u));if(!pl)continue;
+      if(pl.p!==p.peer){movePeer(pl.p,p.peer);pl.p=p.peer;changed=true}
+      if(!pl.gone||!pl.ab){pl.gone=true;pl.ab=1;changed=true}
+      continue}
+    if(pr.ab){if(pl){H.pl=H.pl.filter(x=>x!==pl);changed=true}continue} // au salon, il rembarque en revenant
+    if(!pl){pl=(pr.u&&H.pl.find(x=>x.u===pr.u))||H.pl.find(x=>x.gone&&!(x.ab&&ici.has(x.p))&&norm(x.n)===norm(name))||null;
       if(pl){movePeer(pl.p,p.peer);pl.p=p.peer;pl.gone=false;changed=true}
-      else if(H.pl.some(x=>!x.gone&&norm(x.n)===norm(name))){no[p.peer]='nom';continue}
+      else if(H.pl.some(x=>(!x.gone||x.ab)&&norm(x.n)===norm(name))){no[p.peer]='nom';continue}
       else if(H.pl.filter(x=>!x.gone).length>=8){no[p.peer]='plein';continue}
       else{pl={p:p.peer,n:name,s:0,d:0,u:pr.u||null};H.pl.push(pl);changed=true}}
-    if(pl.gone){pl.gone=false;changed=true}
+    if(pl.gone){pl.gone=false;changed=true}pl.ab=0;
     if(pr.u&&!pl.u)pl.u=pr.u;
     const ov=pr.ver!==VER;if(!!pl.ov!==ov){pl.ov=ov;changed=true}
     const Q=BANK[H.qs[H.qn-1]];
@@ -879,8 +893,8 @@ function hostPeers(peers,mine){
   if(JSON.stringify(no)!==JSON.stringify(H.no||{})){H.no=no;changed=true}
   if(changed){
     const act=active();
-    if(H.ph==='write'&&act.length&&act.every(p=>H.ans[p.p]))return hostToVote();
-    if(H.ph==='vote'&&act.length&&act.every(p=>H.votes[p.p]!==undefined))return hostToReveal();
+    if(!H.pz&&H.ph==='write'&&act.length&&act.every(p=>H.ans[p.p]))return hostToVote();
+    if(!H.pz&&H.ph==='vote'&&act.length&&act.every(p=>H.votes[p.p]!==undefined))return hostToReveal();
     pushHost();render(!!mine);
   }
 }
@@ -893,8 +907,10 @@ function movePeer(a,b){ // un joueur revenu avec une nouvelle connexion garde sa
   for(const o of H.opts||[])o.by=o.by.map(x=>x===a?b:x);
   for(const r of H.rv||[])if(r.byP)r.byP=r.byP.map(x=>x===a?b:x);
 }
+let gel=0;
 function hostTick(){
   if(!H)return;
+  if(H.pz){if(++gel%60===0)pushHost();return} // sur pause : rien avance; une longue pause fait pas vieillir la reprise
   if(H.ph==='write'||H.ph==='vote'||H.ph==='scores'){
     H.t=Math.max(0,H.t-1);
     if(H.self&&H.ph==='write'&&S.v==='host'&&P)autoSend({ph:'write',t:H.t,qn:H.qn,gm:H.gid||0});
@@ -902,7 +918,7 @@ function hostTick(){
     pushHost();const b=app.querySelector('#tbar');if(b){b.style.width=(100*H.t/H.tmax)+'%';const s=app.querySelector('#tsec');if(s)s.textContent=H.t}else render();
   } else if(H.ph==='reveal'){
     H.rt=(H.rt||0)+1000;
-    if(H.rt>=(H.rv[H.st].f.length||H.rv[H.st].tr?5200:3600)){H.rt=0;if(H.st<H.rv.length-1){H.st++;pushHost();render()}else hostToScores()}
+    if(H.rt>=Z.temps(H,H.rv[H.st].f.length||H.rv[H.st].tr?5200:3600,'l')){H.rt=0;if(H.st<H.rv.length-1){H.st++;pushHost();render()}else hostToScores()}
   }
 }
 function hostStart(){
@@ -913,23 +929,23 @@ function hostStart(){
 }
 function hostNextQ(){
   if(H.qn>=H.tot){if(H.ph!=='end'&&GR)H.so=GR.victoire(H.so,H.pl);H.ph='end';pushHost();render();return}
-  H.qn++;H.ph='write';H.ans={};H.redo={};H.seen={};H.votes={};H.opts=[];H.rv=[];H.st=0;H.t=H.tmax=WRITE_S;H.pl.forEach(p=>p.d=0);
+  H.qn++;H.ph='write';H.ans={};H.redo={};H.seen={};H.votes={};H.opts=[];H.rv=[];H.st=0;H.t=H.tmax=Z.temps(H,WRITE_S,'e');H.pl.forEach(p=>p.d=0);
   pushHost();render();
 }
 function hostToVote(){
   const Q=BANK[H.qs[H.qn-1]];
   H.opts=buildOptions(Q,Object.entries(H.ans).map(([k,t])=>({k,t})));
-  H.ph='vote';H.t=H.tmax=VOTE_S;pushHost();render();
+  H.ph='vote';H.t=H.tmax=Z.temps(H,VOTE_S,'v');pushHost();render();
 }
 function hostToReveal(){
   const m=mult(H.qn,H.tot),sc=scoreRound(H.opts,H.votes,m),nm=k=>(H.pl.find(p=>p.p===k)||{n:'?'}).n;
   H.pl.forEach(p=>p.d=sc.delta[p.p]||0);
   H.rv=sc.order.map(i=>revealItem(H.opts[i],sc.fooled[i],nm,m,BANK[H.qs[H.qn-1]]));H.st=0;H.rt=0;H.ph='reveal';pushHost();render();
 }
-function hostToScores(){H.pl.forEach(p=>p.s+=p.d);H.ph='scores';H.t=H.tmax=SCORE_S;pushHost();render()}
+function hostToScores(){H.pl.forEach(p=>p.s+=p.d);H.ph='scores';H.t=H.tmax=Z.temps(H,SCORE_S,'l');pushHost();render()}
 function buildState(){
-  const Q=BANK[H.qs[H.qn-1]],s={c:H.c,ph:H.ph,qn:H.qn,tot:H.tot,k:H.cat||'a',gm:H.gid||0,v:VER,gr:H.gr?[H.gr.id,H.gr.n]:undefined,m:mult(H.qn||1,H.tot),t:H.t,tm:H.tmax,no:H.no&&Object.keys(H.no).length?H.no:undefined,
-    pl:H.pl.map(p=>({p:p.p,n:p.n,s:p.s,d:p.d,g:p.gone?1:0,ok:H.ph==='write'?(H.ans[p.p]?1:0):H.ph==='vote'?(H.votes[p.p]!==undefined?1:0):0,x:H.redo[p.p]||0,ov:p.ov?1:0}))};
+  const Q=BANK[H.qs[H.qn-1]],s={c:H.c,ph:H.ph,qn:H.qn,tot:H.tot,k:H.cat||'a',gm:H.gid||0,v:VER,gr:H.gr?[H.gr.id,H.gr.n]:undefined,m:mult(H.qn||1,H.tot),t:H.t,tm:H.tmax,ry:H.ry||'n',pz:H.pz?1:undefined,no:H.no&&Object.keys(H.no).length?H.no:undefined,
+    pl:H.pl.map(p=>({p:p.p,n:p.n,s:p.s,d:p.d,g:p.gone?1:0,ab:p.gone&&p.ab?1:undefined,ok:H.ph==='write'?(H.ans[p.p]?1:0):H.ph==='vote'?(H.votes[p.p]!==undefined?1:0):0,x:H.redo[p.p]||0,ov:p.ov?1:0}))};
   if(Q&&H.ph!=='lobby'&&H.ph!=='end')s.q=Q.q;
   if(H.ph==='end'&&H.so)s.so=H.so;
   if(H.ph==='vote')s.o=H.opts.map(o=>o.t);
@@ -957,17 +973,17 @@ function hostView(){
 <div class="card"><h2>Rejoignez la partie</h2>${SITE?`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div id="qr" style="background:#fff;padding:10px;border-radius:12px;line-height:0"></div><p style="flex:1 1 200px">Scannez avec votre cell, ou allez sur ${F.site(FOLLERIES_URL.replace(/^https?:\/\//,''))} pis entrez ce code :</p></div>`:'<p>Sur votre cell, ouvrez cette même page, touchez <b>Rejoindre avec un code</b> et entrez :</p>'}<div class="big codegros">${esc(H.c)}</div>
 <p class="mute">${active().length} joueur${active().length>1?'s':''} sur 8 · minimum 2</p>${active().length?F.puces(active().map(p=>({n:p.n+(p.ov?' ⚠':'')})),'creux'):'<p class="mute">En attente de joueurs…</p>'}
 <p><b>Longueur</b></p><div class="row">${[4,7,10].map(k=>`<button class="${H.tot===k?'':'alt'}" data-a="htot" data-i="${k}">${k} questions</button>`).join('')}</div>
-${catRow(H.cat,'hcat')}
+${catRow(H.cat,'hcat')}${ryRow(H.ry)}
 ${enRoute()}${verWarn()}${jeux(active().length,false)}
 ${SITE?'<p class="small mute">Gardez cet écran ouvert et allumé pendant toute la partie.</p>':'<p class="small mute">Chaque joueur doit être connecté à Claude et invité sur cette page (bouton Partager).</p>'}<div class="fx-pied"><button data-a="hstart" ${active().length<2?'disabled':''}>Partir la partie</button></div></div></div>`;
-  if(H.ph==='write'||H.ph==='vote')return `${topBar(catTag(H.cat)+code)}<p class="tag w">Question ${H.qn}/${H.tot} · ${multTxt(mult(H.qn,H.tot))}</p>
+  if(H.ph==='write'||H.ph==='vote')return `${topBar(catTag(H.cat)+code+bPause())}${surPause(buildState())}${surPartis(buildState())}<p class="tag w">Question ${H.qn}/${H.tot} · ${multTxt(mult(H.qn,H.tot))}</p>
 <div class="card pop"><div class="prompt">${promptHTML(Q.q)}</div></div>
-<div class="secondes" style="font-size:24px"><div class="bar"><i id="tbar" style="width:${100*H.t/H.tmax}%"></i></div><span>Il reste <b id="tsec" data-l="t">${H.t}</b> s</span></div>
+<div class="secondes" style="font-size:24px"><div class="bar"><i id="tbar" style="width:${100*H.t/H.tmax}%"></i></div><span>${H.pz?esc(Z.court(LG)):`Il reste <b id="tsec" data-l="t">${H.t}</b> s`}</span></div>
 <h2 style="margin:16px 0">${H.ph==='write'?'Écrivez vos menteries sur vos cells!':'Votez pour la vraie réponse!'}</h2>
 ${H.ph==='vote'?`<div class="opts">${H.opts.map(o=>`<div class="btn opt" style="display:flex;align-items:center">${esc(o.t)}</div>`).join('')}</div>`:''}
 <div class="pl">${chips}</div>${verWarn()}<div class="row"><button class="ghost" data-a="hskip">Passer à la suite</button></div>`;
-  if(H.ph==='reveal')return `${topBar(code)}${revealCard(H.rv[H.st],Q.q)}<p class="mute" style="color:inherit;opacity:.8;text-align:center">${H.st+1} / ${H.rv.length}</p><p style="text-align:center"><button class="ghost" style="width:auto" data-a="hskip">${H.st<H.rv.length-1?'Suivante':'Voir le pointage'}</button></p>`;
-  if(H.ph==='scores')return `${topBar(code)}<div class="card"><h2>Pointage après ${H.qn} question${H.qn>1?'s':''}</h2>${scoreList(H.pl)}</div>
+  if(H.ph==='reveal')return `${topBar(code+bPause())}${surPause(buildState())}${surPartis(buildState())}${revealCard(H.rv[H.st],Q.q)}<p class="mute" style="color:inherit;opacity:.8;text-align:center">${H.st+1} / ${H.rv.length}</p><p style="text-align:center"><button class="ghost" style="width:auto" data-a="hskip">${H.st<H.rv.length-1?'Suivante':'Voir le pointage'}</button></p>`;
+  if(H.ph==='scores')return `${topBar(code+bPause())}${surPause(buildState())}${surPartis(buildState())}<div class="card"><h2>Pointage après ${H.qn} question${H.qn>1?'s':''}</h2>${scoreList(H.pl)}</div>
 <button data-a="hnext">${H.qn>=H.tot?'Voir le gagnant':'Question suivante'} (${H.t} s)</button>`;
   if(H.ph==='end')return `${finale(H.pl,H.so)}<div class="row" style="margin-top:22px"><button data-a="hagain">Rejouer avec la même gang</button><button class="alt" data-a="hquit">Fermer la salle</button></div><div class="row" style="margin-top:12px">${jeux(active().length,false)}${folBtn()}</div>`;
   return '';
@@ -981,7 +997,7 @@ function hostCellView(){
 <div class="big codegros">${esc(H.c)}</div>
 <p class="mute">${n} joueur${n>1?'s':''} sur 8, toi compris · minimum 2</p>${F.puces(active().map(p=>({n:p.n})),'creux')}
 <p><b>Longueur</b></p><div class="row">${[4,7,10].map(k=>`<button class="${H.tot===k?'':'alt'}" data-a="htot" data-i="${k}">${k} questions</button>`).join('')}</div>
-${catRow(H.cat,'hcat')}
+${catRow(H.cat,'hcat')}${ryRow(H.ry)}
 ${enRoute()}${verWarn()}<p class="small mute" style="margin-top:14px">Garde ton cell allumé avec cette page ouverte : c'est lui qui tient la partie. Si tu changes d'app un instant, la partie t'attend.</p></div>${jeux(n,false)}
 <div class="fx-pied"><button data-a="hstart" ${n<2?'disabled':''}>Partir la partie</button></div>`;
   }
@@ -1014,20 +1030,21 @@ async function startPlayer(code,name,av){
   if(!room){go('joinform',{err:SITE?'Impossible de charger le module de connexion. Vérifie ta connexion Internet.':'Le mode multi marche pas dans cette vue. Il faut ouvrir la page dans claude.ai, connecté et invité.'});return}
   try{PR=await room.join(roomName(code),'player')}catch(e){go('joinform',{err:'Impossible de rejoindre ('+(e?.message||e?.code||'erreur')+'). Vérifie ta connexion pis réessaie.'});return}
   const prevP=loadLS(PKEY,20*60000);const u=(av&&av.k)||(prevP&&prevP.code===code&&prevP.name===name&&prevP.u)||uid();
-  P={code,name,u,hs:null,me:null,my:{},vote:{},found:false,gr:(av&&av.gr)||(prevP&&prevP.code===code&&prevP.gr)||null};
+  P={code,name,u,hs:null,me:null,my:{},vote:{},found:false,gr:(av&&av.gr)||(prevP&&prevP.code===code&&prevP.gr)||null,ab:(av&&av.ab)||(prevP&&prevP.code===code&&prevP.name===name&&prevP.ab)||0};
   const mm=loadMine(code,name);if(mm){P.gm=mm.gm;P.my=mm.my||{};P.vote=mm.vote||{};P.fx=mm.fx||{};P.draft=mm.draft}
   const moi=P;
-  if(SITE)saveLS(PKEY,{code,name,u,gr:P.gr});sset('p');wake();
+  if(SITE)saveLS(PKEY,{code,name,u,gr:P.gr,ab:P.ab});sset('p');wake();
   if(GR&&PR.clients)lien=GR.lier(PR.clients,code,'joueur',{jeu:JEU,gr:()=>moi.gr,hote:()=>!!moi.hs&&moi.hs.ph!=='ferme',suivre:x=>{if(P===moi)suivreGang(x)}});
   PR.onPeers(ch=>{
     const me=ch.peers.find(p=>p.sameTab);if(me)P.me=me.peer;
     const h=ch.peers.find(p=>p.presence?.r==='h'&&p.presence.s&&String(p.presence.s.c).toLowerCase()===String(code).toLowerCase());
     const prev=P.hs;P.hs=h?propre(h.presence.s):null;if(h)P.found=true;newGame(P);
-    if(GR&&P.hs&&P.hs.ph!=='ferme'){const g=P.hs.gr;if(Array.isArray(g)&&(!P.gr||P.gr.id!==g[0]||P.gr.n!==g[1])){P.gr={id:g[0],n:g[1]};saveLS(PKEY,{code:P.code,name:P.name,u:P.u,gr:P.gr})}if(!P.recu){P.recu=1;GR.effacer()}}
+    if(GR&&P.hs&&P.hs.ph!=='ferme'){const g=P.hs.gr;if(Array.isArray(g)&&(!P.gr||P.gr.id!==g[0]||P.gr.n!==g[1])){P.gr={id:g[0],n:g[1]};saveLS(PKEY,{code:P.code,name:P.name,u:P.u,gr:P.gr,ab:P.ab})}if(!P.recu){P.recu=1;GR.effacer()}}
+    if(SITE&&P.hs&&P.hs.pz)saveLS(PKEY,{code:P.code,name:P.name,u:P.u,gr:P.gr,ab:P.ab});
     if(S.v==='wait'&&!P.found)return;
-    if(S.v==='player'||S.v==='wait'){ if(!sameView(prev,P.hs))go('player');else updPTimer(P.hs); autoSend(P.hs) }
+    if(S.v==='player'||S.v==='wait'){ if(!sameView(prev,P.hs)){if(S.v==='player'&&prev&&P.hs&&prev.ph===P.hs.ph&&prev.qn===P.hs.qn&&prev.st===P.hs.st)render();else go('player')}else updPTimer(P.hs); autoSend(P.hs) }
   });
-  PR.presence({r:'p',n:name,u,ver:VER}).catch(()=>{});
+  PR.presence({r:'p',n:name,u,ver:VER,...(P.ab&&{ab:1})}).catch(()=>{});
   setTimeout(()=>{if(P===moi&&!P.found&&S.v==='wait'){go('player')}},av&&av.suite?40000:10000);
 }
 function changerJeu(id){ // id null : l'hôte passe par la page Folleries pour choisir
@@ -1045,14 +1062,14 @@ function changerJeu(id){ // id null : l'hôte passe par la page Folleries pour c
   go('change',{va:'va_hote'});setTimeout(()=>GR.aller(id||'folleries'),1300); // le temps que la gang l'apprenne
 }
 function suivreGang(x){
-  GR.deposer({jeu:x.j,role:'j',c:P.code,n:P.name,k:P.u,gr:{id:x.g,n:x.n},cat:P.hs&&P.hs.k});
+  GR.deposer({jeu:x.j,role:'j',c:P.code,n:P.name,k:P.u,ab:P.ab,gr:{id:x.g,n:x.n},cat:P.hs&&P.hs.k});
   const pr=PR;PR=null;saveLS(PKEY,null);sset(null);P=null;lien=null;
   go('change',{va:'va_joueur'});if(pr)pr.leave().catch(()=>{});setTimeout(()=>GR.aller(x.j),500+Math.random()*500);
 }
 function demarrerSuite(s){
   S.cat=['a','k'].includes(s.cat)?s.cat:'a';if(s.n)S.jn=s.n;
   if(s.role==='u'){GR.effacer();S.so=GR.soir(s.so);S.names=(s.gang||[]).slice(0,8);while(S.names.length<2)S.names.push('');go('setup');return}
-  if(s.role==='j'){startPlayer(String(s.c||'').toUpperCase(),s.n,{k:s.k,gr:s.gr,suite:1});return}
+  if(s.role==='j'){startPlayer(String(s.c||'').toUpperCase(),s.n,{k:s.k,gr:s.gr,ab:s.ab,suite:1});return}
   startHost(null,s.role==='h'?s.n:null,s);
 }
 function newGame(p){ // vide les réponses d'une partie précédente
@@ -1061,13 +1078,13 @@ function newGame(p){ // vide les réponses d'une partie précédente
   if(PR&&!(H&&H.self))PR.presence({r:'p',n:p.name,u:p.u,ver:VER,a:null,v:null}).catch(()=>{});
 }
 // le temps qui reste, chez chaque joueur (l'hôte sur son cell a déjà le sien)
-const ptime=s=>{if(!s.tm)return '';const x=H&&H.self?'t':'pt';return `<div class="secondes"><div class="bar"><i id="${x}bar" style="width:${100*Math.max(0,s.t)/s.tm}%"></i></div><span>Il reste <b id="${x}sec" data-l="t">${Math.max(0,s.t)}</b> s</span></div>`};
+const ptime=s=>{if(!s.tm)return '';const x=H&&H.self?'t':'pt';return `<div class="secondes"><div class="bar"><i id="${x}bar" style="width:${100*Math.max(0,s.t)/s.tm}%"></i></div><span>${s.pz?esc(Z.court(LG)):`Il reste <b id="${x}sec" data-l="t">${Math.max(0,s.t)}</b> s`}</span></div>`};
 function updPTimer(s){
   if(!s||!s.tm)return;const b=app.querySelector('#ptbar');if(b)b.style.width=(100*Math.max(0,s.t)/s.tm)+'%';const t=app.querySelector('#ptsec');if(t)t.textContent=Math.max(0,s.t);
 }
 // à la fin du temps, une menterie commencée part toute seule au lieu d'être perdue
 function autoSend(s){
-  if(!s||s.ph!=='write'||!(s.t<=3)||!P)return;
+  if(!s||s.pz||s.ph!=='write'||!(s.t<=3)||!P)return;
   const i=app.querySelector('#plie'),f=app.querySelector('#fpw');if(!i||!f)return;
   const v=i.value.trim();if(!v||!norm(v))return;
   const k=s.gm+':'+s.qn+':'+v;if(P.auto===k)return;P.auto=k;
@@ -1080,19 +1097,20 @@ function propre(s){
   if(!s||typeof s!=='object')return null;
   const N=(x,d=0)=>Number.isFinite(+x)?Math.round(+x):d,T=(x,n=200)=>typeof x==='string'?x.slice(0,n):'',L=x=>Array.isArray(x)?x:[];
   const PH=['lobby','write','vote','reveal','scores','end','ferme'];
-  const o={c:T(s.c,20),ph:PH.includes(s.ph)?s.ph:'lobby',qn:N(s.qn),tot:N(s.tot),k:s.k==='k'?'k':'a',gm:N(s.gm),v:T(s.v,20),m:Number.isFinite(+s.m)?+s.m:1,t:N(s.t),tm:N(s.tm),st:N(s.st),sn:N(s.sn),va:s.va?1:0};
+  const o={c:T(s.c,20),ph:PH.includes(s.ph)?s.ph:'lobby',qn:N(s.qn),tot:N(s.tot),k:s.k==='k'?'k':'a',gm:N(s.gm),v:T(s.v,20),m:Number.isFinite(+s.m)?+s.m:1,t:N(s.t),tm:N(s.tm),st:N(s.st),sn:N(s.sn),va:s.va?1:0,pz:s.pz?1:0,ry:['r','v'].includes(s.ry)?s.ry:'n'};
   if(Array.isArray(s.gr)&&typeof s.gr[0]==='string'&&Number.isInteger(s.gr[1]))o.gr=[s.gr[0].slice(0,20),s.gr[1]];
   if(s.no&&typeof s.no==='object'){o.no={};for(const [k,v] of Object.entries(s.no).slice(0,20))if(v==='nom'||v==='plein')o.no[String(k).slice(0,60)]=v}
   if(typeof s.q==='string')o.q=T(s.q,300);
   if(GR&&GR.soir(s.so))o.so=GR.soir(s.so);
   if(s.o)o.o=L(s.o).slice(0,20).map(x=>T(x,MAXLEN+10));
-  o.pl=L(s.pl).slice(0,20).filter(p=>p&&typeof p==='object').map(p=>({p:T(p.p,60),n:T(p.n,14),s:N(p.s),d:N(p.d),g:p.g?1:0,ok:p.ok?1:0,x:[1,2,3].includes(p.x)?p.x:0,ov:p.ov?1:0}));
+  o.pl=L(s.pl).slice(0,20).filter(p=>p&&typeof p==='object').map(p=>({p:T(p.p,60),n:T(p.n,14),s:N(p.s),d:N(p.d),g:p.g?1:0,ab:p.ab?1:0,ok:p.ok?1:0,x:[1,2,3].includes(p.x)?p.x:0,ov:p.ov?1:0}));
   if(s.rc&&typeof s.rc==='object'){const r=s.rc;o.rc={t:T(r.t,MAXLEN+10),tr:r.tr?1:0,h:r.h?1:0,p:N(r.p),by:L(r.by).slice(0,20).map(x=>T(x,14)),f:L(r.f).slice(0,20).map(x=>T(x,14)),al:L(r.al).slice(0,10).map(x=>T(x,60))}}
   return o;
 }
 function sameView(a,b){ // évite de redessiner le champ texte pendant qu'on écrit
   if(!a||!b)return false;
-  if(a.ph!==b.ph||a.qn!==b.qn||a.st!==b.st||a.k!==b.k||a.gm!==b.gm||a.v!==b.v)return false;
+  if(a.ph!==b.ph||a.qn!==b.qn||a.st!==b.st||a.k!==b.k||a.gm!==b.gm||a.v!==b.v||!a.pz!==!b.pz||a.ry!==b.ry)return false;
+  const loin=x=>JSON.stringify((x.pl||[]).map(p=>b.pz?p.g:p.ab)); if(loin(a)!==loin(b))return false; // le bandeau dit qui manque
   if(JSON.stringify(a.no||{})!==JSON.stringify(b.no||{}))return false;
   const me=x=>(x.pl||[]).find(p=>p.p===P.me)||{};
   if(me(a).ok!==me(b).ok||me(a).x!==me(b).x)return false;
@@ -1108,7 +1126,8 @@ function playerView(){
   if(!s)return `${topBar()}<div class="card"><h2>Aucune partie trouvée</h2><p>Personne a ouvert de salle avec le code <b>${esc(P?.code)}</b>, ou l'écran télé est fermé.</p><div class="row"><button data-a="pretry">Réessayer</button><button class="alt" data-a="pleave">Changer de code</button></div></div>`;
   const vbar=s.v!==VER&&!(H&&H.self)?`<div class="card"><p class="err">Ton cell pis l’hôte ont pas la même version du jeu. Recharge la page sur les deux appareils.</p><button data-a="reload">Recharger</button></div>`:'';
   if(s.ph==='ferme')return `${topBar()}<div class="hero">${MOOSE}<h2>${s.va&&GR?gt('va_joueur'):'L’hôte a fermé la partie'}</h2><p>${s.va&&GR?gt('va_joueur2'):''}</p></div>`;
-  const me=(s.pl||[]).find(p=>p.p===P.me),bar=vbar+topBar(`<span class="tag">${esc(P.name)}${me?' · '+me.s.toLocaleString('fr-CA'):''}</span>`);
+  if(P.ab)return `${topBar(`<span class="tag">${esc(P.name)}</span>`)}${surPause(s)}${Z.parti(LG)}`;
+  const me=(s.pl||[]).find(p=>p.p===P.me),bar=vbar+topBar(`<span class="tag">${esc(P.name)}${me?' · '+me.s.toLocaleString('fr-CA'):''}</span>${bPause()}`)+surPause(s)+(P.ab?'':surPartis(s));
   const tag=`<p class="tag w">Question ${num(s.qn)}/${num(s.tot)} · ${multTxt(s.m)}</p>${s.k==='k'?catTag('k'):''}`,prompt=s.q?`${tag}<div class="card"><div class="prompt">${promptHTML(s.q)}</div></div>`:'';
   const done=(s.pl||[]).filter(p=>p.ok&&!p.g).length,tot=(s.pl||[]).filter(p=>!p.g).length;
   const refus=s.no&&s.no[P.me];
@@ -1116,7 +1135,7 @@ function playerView(){
   if(!me&&s.ph==='lobby')return `${bar}<div class="card"><h2>On te fait une place…</h2><p>L’hôte t’a pas encore vu. Garde la page ouverte.</p></div>`;
   if(!me)return `${bar}<div class="card"><h2>Partie déjà commencée</h2><p>Tu pourras embarquer à la prochaine partie.</p></div>`;
   switch(s.ph){
-  case 'lobby':return `${bar}<div class="hero">${MOOSE}<h2>T'es dedans!</h2><p>On attend que l'hôte parte la partie.</p><p>Catégorie : <b>${esc((CATS[s.k]||CATS.a).n)}</b></p></div>${F.puces((s.pl||[]).filter(p=>!p.g).map(p=>({n:p.n,moi:p.p===P.me})))}`;
+  case 'lobby':return `${bar}<div class="hero">${MOOSE}<h2>T'es dedans!</h2><p>On attend que l'hôte parte la partie.</p><p>Catégorie : <b>${esc((CATS[s.k]||CATS.a).n)}</b></p>${Z.ligneRythme(LG,s.ry)}</div>${F.puces((s.pl||[]).filter(p=>!p.g).map(p=>({n:p.n,moi:p.p===P.me})))}`;
   case 'write':
     if(me.ok&&P.editing!==s.qn)return `${bar}${prompt}${ptime(s)}<div class="card fx-envoye"><div class="fx-coche" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 17l7 7L26 9"/></svg></div><h2>C’est envoyé!</h2><p><b>${esc(P.my[s.qn]||'')}</b></p>${P.fx&&P.fx[s.qn]?'<p class="small mute">J’ai corrigé l’orthographe.</p>':''}${F.puces((s.pl||[]).filter(p=>!p.g).map(p=>({n:p.n,fait:p.ok,attend:!p.ok})))}<p></p><button class="alt" data-a="pedit">Changer ma menterie</button></div>`;
     return `${bar}${prompt}${ptime(s)}<div class="card"><form id="fpw"><label for="plie" class="small mute">Ta menterie</label><input id="plie" maxlength="${MAXLEN}" autocomplete="off" placeholder="Écris quelque chose de crédible" value="${esc(me.x?'':(P.my[s.qn]||(P.draft&&P.draft.qn===s.qn&&P.draft.gm===s.gm?P.draft.t:'')))}">
@@ -1157,8 +1176,13 @@ app.addEventListener('click',e=>{
   case 'joinform':go('joinform');break;
   case 'htot':H.tot=i;pushHost();render(true);break;
   case 'hstart':hostStart();break;
-  case 'hskip':if(H.ph==='reveal'){H.rt=1e6;hostTick()}else if(H.ph==='write')hostToVote();else if(H.ph==='vote')hostToReveal();break;
-  case 'hnext':if(H&&H.ph==='scores')hostNextQ();break;
+  case 'reviens':if(P&&PR&&!H){P.ab=1;if(SITE)saveLS(PKEY,{code:P.code,name:P.name,u:P.u,gr:P.gr,ab:1});PR.presence({ab:1}).catch(()=>{});go('player')}break;
+  case 'rembarque':if(P&&PR){P.ab=0;if(SITE)saveLS(PKEY,{code:P.code,name:P.name,u:P.u,gr:P.gr,ab:0});PR.presence({ab:null}).catch(()=>{});go('player')}break;
+  case 'h_ry':H.ry=Z.choisir(b.dataset.i);pushHost();render(true);break;
+  case 'pause':if(arretable()){Z.arreter(H);pushHost();render(true)}break;
+  case 'repartir':if(H&&H.pz){Z.repartir(H);hostPeers(lastPeers,true)}break;
+  case 'hskip':if(H.pz)break;if(H.ph==='reveal'){H.rt=1e6;hostTick()}else if(H.ph==='write')hostToVote();else if(H.ph==='vote')hostToReveal();break;
+  case 'hnext':if(H&&!H.pz&&H.ph==='scores')hostNextQ();break;
   case 'hagain':H.ph='lobby';H.qn=0;H.pl=active();H.pl.forEach(p=>{p.s=0;p.d=0});pushHost();render(true);break;
   case 'hquit':if(HR)HR.leave().catch(()=>{});HR=null;H=null;P=null;clearInterval(tick);saveLS(HKEY,null);sset(null);go('home');break;
   case 'pv':{const s=P.hs;P.vote[s.qn]=i;saveMine();sendMine({v:[s.qn,i,s.gm]});render(true);break}
