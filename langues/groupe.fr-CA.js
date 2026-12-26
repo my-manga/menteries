@@ -22,5 +22,12 @@ gang_texte: 'Choisis le prochain jeu, tout le monde va suivre.',
 gang_un: 'Choisis le prochain jeu, vos noms vont suivre.',
 gang_code: 'Code {code}',
 sans: 'Jouer à {jeu}, sans la gang',
+pas_reseau: 'Pas de réseau. Vérifie Internet pis réessaie.',
+soir: 'Classement de la soirée',
+soir_texte: '{n} parties, tous les jeux ensemble.',
+victoires: '{n} victoire|{n} victoires',
+soir_tete: 'En tête ce soir : {noms}, {n} victoire.|En tête ce soir : {noms}, {n} victoires.',
+app_ouvrir: 'Ouvrir dans l’application',
+app_absente: 'L’application est pas sur ce cell. Joue ici, c’est pareil.',
 laisser: 'Laisser la gang'
 };

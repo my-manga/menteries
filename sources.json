@@ -1030,9 +1030,9 @@
   "note": "vérifié : Olympus Mons, sur Mars, environ 3 fois l'Everest"
  },
  {
-  "q": "La Grande Tache rouge de Jupiter, c'est une ____ deux fois plus large que la Terre.",
+  "q": "La Grande Tache rouge de Jupiter, c'est une ____ plus large que la Terre.",
   "src": "https://www.nasa.gov/solar-system/jupiters-great-red-spot-a-swirling-mystery/",
-  "note": "vérifié : NASA, tempête géante deux fois plus large que la Terre"
+  "note": "vérifié : NASA, la tache rétrécit; autour d'une fois et quart la largeur de la Terre depuis 2014"
  },
  {
   "q": "Pour dire aux autres où sont les fleurs, les abeilles font une ____.",
@@ -1310,9 +1310,9 @@
   "note": "vérifié : France 12 fuseaux (13 avec l'heure d'été à Saint-Pierre-et-Miquelon), Russie et É.-U. 11"
  },
  {
-  "q": "Jusqu'en 2025, l'Islande était le seul pays au monde sans ____.",
+  "q": "Jusqu'en 2025, l'Islande était un des seuls endroits au monde sans ____.",
   "src": "https://www.livescience.com/animals/mosquitos/are-there-any-countries-with-no-mosquitoes",
-  "note": "vérifié : 3 moustiques trouvés à Kjós en octobre 2025; l'Islande était le seul pays sans moustiques"
+  "note": "vérifié : NPR, octobre 2025; l'Antarctique était l'autre endroit"
  },
  {
   "q": "L'Afrique du Sud a ____ capitales en même temps.",
@@ -1403,5 +1403,15 @@
   "q": "La feuille d'érable du drapeau canadien a ____ pointes.",
   "src": "https://www.canada.ca/en/canadian-heritage/services/flag-canada-description.html",
   "note": "vérifié : feuille stylisée à 11 pointes (un modèle à 13 pointes avait été abandonné)"
+ },
+ {
+  "q": "Dans un dictionnaire de 1571, le mot aztèque qui a donné « avocat » (le fruit) veut aussi dire ____.",
+  "src": "https://www.wordorigins.org/big-list-entries/avocado-guacamole",
+  "note": "nuancé : seul le dictionnaire de Molina (1571) donne ce sens; wordorigins.org/big-list-entries/avocado-guacamole"
+ },
+ {
+  "q": "Le Canada pis le Danemark se sont longtemps « battus » pour une île : les Canadiens y laissaient une bouteille de ____.",
+  "src": "https://en.wikipedia.org/wiki/Whisky_War",
+  "note": "vérifié : whisky côté canadien, schnaps côté danois"
  }
 ]
