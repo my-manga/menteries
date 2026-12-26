@@ -1,6 +1,6 @@
 // Menteries : garde une copie du jeu pour l'ouvrir sans Internet.
 // Réseau d'abord : en ligne, on prend toujours la dernière version publiée.
-const V='menteries-20261225235105';
+const V='menteries-20261226043419';
 const CORE=['./','index.html','manifest.webmanifest','lib/mqtt-5.17.0.min.js','lib/qrcode-generator-1.4.4.js','orthographe.js','lib/fr-mots-v1.txt','langues/groupe.fr-CA.js','js/groupe.js','finition.css','langues/finition.fr-CA.js','js/finition.js','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('menteries-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

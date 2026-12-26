@@ -9,50 +9,52 @@
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#e0352b,#1f0a0b);--bg2:light-dark(#c42a21,#2c1012);
---card:light-dark(#ffffff,#351719);--ink:light-dark(#1d1212,#fff4ef);--mute:light-dark(#6b5a58,#d9b9b3);
---on:#fff;--yel:#ffcf33;--yel-ink:#2a1a00;--line:light-dark(#ecd9d6,#5a2c2f);--good:light-dark(#0f8a4b,#47d38a);--bad:light-dark(#c4261d,#ff7a70)}
+/* couleurs « Soirée » : corail, comme sur la page Folleries */
+--bg:light-dark(#ff6a55,#190a3d);--bg2:light-dark(#b52c1c,#0d0424);
+--card:light-dark(#ffffff,#2f1a63);--ink:light-dark(#1d0b45,#ffffff);--mute:light-dark(#5b5180,#c9bdf0);
+--on:light-dark(#1d0b45,#ffffff);--yel:#d6e83e;--yel-ink:#1d0b45;--line:light-dark(#d5d0ea,#5a4598);--good:light-dark(#0f7a43,#47d38a);--bad:light-dark(#c4261d,#ff9a90);
+--btn:light-dark(#1d0b45,#ff6a55);--btn-ink:light-dark(#ffffff,#1d0b45);--btn2:light-dark(#b52c1c,#9c2616);--titre-jeu:light-dark(#1d0b45,#ff6a55);--creux:light-dark(#f3f0fb,#3d2678)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--on);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;
-background-image:radial-gradient(circle at 15% 10%,rgba(255,255,255,.08) 0 18%,transparent 19%),radial-gradient(circle at 90% 85%,rgba(0,0,0,.10) 0 22%,transparent 23%)}
+background-image:radial-gradient(circle at 15% 10%,rgba(255,255,255,.1) 0 18%,transparent 19%),radial-gradient(circle at 90% 85%,light-dark(rgba(255,255,255,.1),rgba(255,255,255,.05)) 0 22%,transparent 23%)}
 #app{max-width:760px;margin:0 auto;padding:18px 16px 40px}
 #app.tv{max-width:1240px}
 h1,h2,.disp{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
-h1{font-size:clamp(44px,12vw,84px);letter-spacing:.5px;text-shadow:0 4px 0 var(--bg2)}
+h1{font-size:clamp(44px,12vw,84px);letter-spacing:.5px;color:var(--titre-jeu)}
 h2{font-size:clamp(26px,6vw,40px)}
 p{margin:.4em 0}
 .card{background:var(--card);color:var(--ink);border-radius:22px;padding:20px;box-shadow:0 8px 0 var(--bg2);margin:14px 0}
 .mute{color:var(--mute)}.small{font-size:14px}
-button,.btn{font:800 18px Nunito,sans-serif;border:0;border-radius:16px;min-height:52px;padding:12px 20px;cursor:pointer;background:var(--yel);color:var(--yel-ink);box-shadow:0 5px 0 #b88a00;width:100%;transition:transform .08s}
-button:active{transform:translateY(3px);box-shadow:0 2px 0 #b88a00}
+button,.btn{font:800 18px Nunito,sans-serif;border:0;border-radius:16px;min-height:52px;padding:12px 20px;cursor:pointer;background:var(--btn);color:var(--btn-ink);box-shadow:0 5px 0 var(--btn2);width:100%;transition:transform .08s}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--btn2)}
 button.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 3px currentColor}
 button.alt{background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--bg2)}
 button:disabled{opacity:.45;cursor:not-allowed}
-button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:3px}
+button:focus-visible,input:focus-visible{outline:4px solid var(--on);outline-offset:3px}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
-input{font:700 18px Nunito,sans-serif;width:100%;padding:14px 16px;border-radius:14px;border:3px solid var(--line);background:light-dark(#fff,#24100f);color:var(--ink)}
+input{font:700 18px Nunito,sans-serif;width:100%;padding:14px 16px;border-radius:14px;border:3px solid var(--line);background:light-dark(#fff,#190a3d);color:var(--ink)}input::placeholder{font-size:.84em}
 .hero{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:6px;padding-top:6px}
 .moose{width:min(300px,70vw);height:auto;filter:drop-shadow(0 8px 0 rgba(0,0,0,.18))}
 .prompt{font-family:"Bowlby One",sans-serif;font-size:clamp(22px,5.4vw,34px);line-height:1.2;color:var(--ink)}
 .tv .prompt{font-size:clamp(30px,4vw,56px)}
-.blank{display:inline-block;min-width:3.2em;border-bottom:5px solid var(--yel);color:transparent}
+.blank{display:inline-block;min-width:3.2em;border-bottom:5px solid light-dark(#ff6a55,#d6e83e);color:transparent}
 .tag{display:inline-block;background:var(--yel);color:var(--yel-ink);font-weight:900;border-radius:999px;padding:4px 12px;font-size:15px}
-.tag.w{background:rgba(255,255,255,.18);color:var(--on)}
+.tag.w{background:light-dark(rgba(255,255,255,.4),rgba(255,255,255,.16));color:var(--on)}
 .opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .opt{text-align:left;background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--bg2);font-size:19px;text-transform:uppercase;letter-spacing:.3px}
-.opt.sel{background:var(--yel);color:var(--yel-ink);box-shadow:0 5px 0 #b88a00}
-.opt.mine{opacity:.4}
+.opt.sel{background:var(--yel);color:var(--yel-ink);box-shadow:0 5px 0 #8b9a12}
+.opt.mine,.opt.mine:disabled{opacity:1;background:transparent;color:var(--on);box-shadow:inset 0 0 0 2px currentColor}
 .tv .opt{font-size:26px;cursor:default}
 .list{display:grid;gap:8px;padding:0;margin:8px 0;list-style:none}
-.list li{display:flex;align-items:center;gap:10px;justify-content:space-between;background:light-dark(#f7eeec,#43201f);border-radius:12px;padding:10px 14px;font-weight:800}
+.list li{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--creux);border-radius:12px;padding:10px 14px;font-weight:800}
 .pl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.chip{background:rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;font-weight:800}
+.chip{background:light-dark(rgba(255,255,255,.4),rgba(255,255,255,.16));border-radius:999px;padding:6px 14px;font-weight:800}
 .chip.ok{background:var(--yel);color:var(--yel-ink)}
 .chip.off{opacity:.45;text-decoration:line-through}
-.bar{height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;background:var(--yel);transition:width 1s linear}
+.bar{height:10px;background:light-dark(rgba(29,11,69,.22),rgba(255,255,255,.18));border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:light-dark(#1d0b45,#ff6a55);transition:width 1s linear}
 .reveal{text-align:center}
 .reveal .ans{font-family:"Bowlby One",sans-serif;font-size:clamp(30px,8vw,60px);line-height:1.1;text-transform:uppercase;margin:10px 0}
 .verdict{font-family:"Bowlby One",sans-serif;font-size:clamp(22px,5vw,36px)}
@@ -78,11 +80,11 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:900}
 .g-btn small{display:block;font-size:14px;font-weight:700;opacity:.8}
 .g-btn[disabled]{opacity:.5}
 /* finition commune : les couleurs de Menteries */
-.fx{--fx-accent:var(--yel);--fx-sur-accent:var(--yel-ink);--fx-carte:var(--card);--fx-encre:var(--ink);--fx-creux:light-dark(#f7eeec,#43201f);--fx-sol:var(--bg);--fx-alerte:#ffe14d;--fx-titre:"Bowlby One",Impact,sans-serif}
+.fx{--fx-accent:var(--yel);--fx-sur-accent:var(--yel-ink);--fx-carte:var(--card);--fx-encre:var(--ink);--fx-creux:var(--creux);--fx-sol:var(--bg);--fx-alerte:light-dark(#7d0c22,#ffb3a6);--fx-ligne:light-dark(#d6e83e,#a98bff);--fx-titre:"Bowlby One",Impact,sans-serif}
 .fx .fx-gang li{font-weight:800}.fx-rang,.fx-marche{letter-spacing:0}
 .fx .pop{animation:none}
-.petithero .moose{width:min(170px,44vw)}
-.top>.fx-fin{display:flex;align-items:center;gap:6px;min-width:0}.top .mini{flex:none}
+.petithero h2{color:var(--titre-jeu)}.petithero .moose{width:min(170px,44vw)}
+.top{flex-wrap:wrap}.top .tag{white-space:nowrap}.top>.fx-fin{display:flex;align-items:center;gap:6px;min-width:0}.top .mini{flex:none}
 .secondes{display:flex;align-items:center;gap:12px;margin:12px 0;font-weight:800}.secondes .bar{flex:1;height:14px;margin:0}.secondes span{flex:none;min-width:6.4em;text-align:right;font-variant-numeric:tabular-nums}
 .opt{text-transform:none;letter-spacing:0;font-weight:900}.opt::first-letter{text-transform:uppercase}
 .reveal .ans{text-transform:none;font-size:clamp(28px,7.6vw,56px)}.reveal .ans::first-letter{text-transform:uppercase}
@@ -90,15 +92,16 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:900}
 .verdict{display:inline-block;padding:9px 18px 10px;border-radius:12px;color:#fff!important;transform:rotate(-3deg);border:4px solid #1a1016}.verdict.t{background:#0f8a4b}.verdict.f{background:#c4261d}
 .fx-anime .reveal .verdict{animation:tampon .38s 1.05s cubic-bezier(.2,1.4,.4,1) both}.fx-anime .reveal .apres{animation:fx-monte .3s 1.45s both}.fx-anime>.reveal{animation:none}
 @keyframes tampon{from{opacity:0;transform:scale(2.6) rotate(9deg)}to{opacity:1;transform:rotate(-3deg)}}
-.big{letter-spacing:1px}.top button.ghost{width:auto;min-height:44px;padding:6px 14px;font-size:16px;border-radius:12px}
+.big{letter-spacing:1px;color:var(--titre-jeu)}.hero h1{max-width:100%}.big.codegros,.tv .grid2 .big.codegros{margin:14px 0 10px;padding:12px 10px 13px;border-radius:14px;background:var(--yel);color:var(--yel-ink);text-align:center;line-height:1.1}
+#qr{margin:10px auto 0}h2+div>#qr+p{text-align:center}.tv #qr+p{text-align:left}.top button.ghost{width:auto;min-height:44px;padding:6px 14px;font-size:16px;border-radius:12px}
 .row>*{flex:1 1 120px}
 /* choix dans une carte : contour, trois de large, comme dans les autres jeux */
 .card .row>button[data-a=len],.card .row>button[data-a=htot],.card .row>button[data-a=cat],.card .row>button[data-a=hcat]{flex:1 1 84px;min-height:50px;padding:6px 4px;font-size:clamp(12.5px,3.5vw,17px);white-space:nowrap}
-.card .row>button.alt{border:2.5px solid light-dark(#e3cfcb,#6a3d3a);box-shadow:none}
+.card .row>button.alt{border:2.5px solid light-dark(#d5d0ea,#6a55ad);box-shadow:none}
 </style>
 <link rel="stylesheet" href="finition.css">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#e0352b">
+<meta name="theme-color" content="#ff6a55">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Menteries">
@@ -949,7 +952,7 @@ function hostView(){
   const code=`<span class="tag">Code : ${esc(H.c)}</span>`,chips=F.puces(H.pl.map(p=>{const ok=(H.ph==='write'&&H.ans[p.p])||(H.ph==='vote'&&H.votes[p.p]!==undefined);return {n:p.n,absent:p.gone,fait:ok,attend:!ok}}));
   const Q=BANK[H.qs[H.qn-1]];
   if(H.ph==='lobby')return `${topBar(code)}<div class="grid2"><div class="hero">${MOOSE}<h1>Menteries</h1></div>
-<div class="card"><h2>Rejoignez la partie</h2>${SITE?`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div id="qr" style="background:#fff;padding:10px;border-radius:12px;line-height:0"></div><p style="flex:1 1 200px">Scannez avec votre cell, ou allez sur ${F.site(location.host+location.pathname.replace(/index\.html$/,''))} pis entrez ce code :</p></div>`:'<p>Sur votre cell, ouvrez cette même page, touchez <b>Rejoindre avec un code</b> et entrez :</p>'}<div class="big" style="color:var(--bad)">${esc(H.c)}</div>
+<div class="card"><h2>Rejoignez la partie</h2>${SITE?`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div id="qr" style="background:#fff;padding:10px;border-radius:12px;line-height:0"></div><p style="flex:1 1 200px">Scannez avec votre cell, ou allez sur ${F.site(location.host+location.pathname.replace(/index\.html$/,''))} pis entrez ce code :</p></div>`:'<p>Sur votre cell, ouvrez cette même page, touchez <b>Rejoindre avec un code</b> et entrez :</p>'}<div class="big codegros">${esc(H.c)}</div>
 <p class="mute">${active().length} joueur${active().length>1?'s':''} sur 8 · minimum 2</p>${active().length?F.puces(active().map(p=>({n:p.n+(p.ov?' ⚠':'')})),'creux'):'<p class="mute">En attente de joueurs…</p>'}
 <p><b>Longueur</b></p><div class="row">${[4,7,10].map(k=>`<button class="${H.tot===k?'':'alt'}" data-a="htot" data-i="${k}">${k} questions</button>`).join('')}</div>
 ${catRow(H.cat,'hcat')}
@@ -973,7 +976,7 @@ function hostCellView(){
   if(H.ph==='lobby'){
     const n=active().length;
     return `${topBar()}<div class="card"><h2>Fais embarquer ta gang</h2>${SITE?`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div id="qr" style="background:#fff;padding:10px;border-radius:12px;line-height:0"></div><p style="flex:1 1 180px">Scannez avec votre cell, ou allez sur ${F.site(location.host+location.pathname.replace(/index\.html$/,''))} pis entrez ce code :</p></div>`:'<p>Les autres ouvrent cette page, touchent <b>Rejoindre avec un code</b> et entrent :</p>'}
-<div class="big" style="color:var(--bad)">${esc(H.c)}</div>
+<div class="big codegros">${esc(H.c)}</div>
 <p class="mute">${n} joueur${n>1?'s':''} sur 8, toi compris · minimum 2</p>${F.puces(active().map(p=>({n:p.n})),'creux')}
 <p><b>Longueur</b></p><div class="row">${[4,7,10].map(k=>`<button class="${H.tot===k?'':'alt'}" data-a="htot" data-i="${k}">${k} questions</button>`).join('')}</div>
 ${catRow(H.cat,'hcat')}
